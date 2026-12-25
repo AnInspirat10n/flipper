@@ -167,9 +167,46 @@ render(true)
 window.addEventListener('beforeinstallprompt',e=>{install=e})
 if('serviceWorker' in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('./sw.js').catch(()=>{})
 render(true)
-if(candidate||saved())refresh(candidate)
-function poll(){if(!document.hidden&&mode!=='file'&&saved())refresh()}
-setInterval(poll,30000)
-document.addEventListener('visibilitychange',poll)
+// HIDDEN: if(candidate||saved())refresh(candidate)
+// HIDDEN: function poll(){if(!document.hidden&&mode!=='file'&&saved())refresh()}
+// HIDDEN: setInterval(poll,30000)
+// HIDDEN: document.addEventListener('visibilitychange',poll)
+// HIDDEN: setInterval(poll,30000)
+let nextPoll=0, failures=0, checking=false, nextUpdate=0
+function scheduleSync(){
+ if(document.hidden||busy||candidate||mode==='file'||!saved()||Date.now()<nextPoll)return
+ nextPoll=Infinity
+ refresh().finally(()=>{
+   failures=err?failures+1:0
+   nextPoll=Date.now()+(failures&&failures<=6?5000:30000)
+ })
+}
+function idleForUpdate(){
+ return !document.hidden&&!busy&&!candidate&&!location.hash&&mode!=='file'&&!$('sheet').open&&!q&&!document.activeElement?.matches('input,textarea,select')
+}
+const liveCode=document.currentScript.textContent,liveCSS=document.querySelector('style').textContent
+async function checkUpdate(){
+ if(checking||location.protocol!=='https:'||Date.now()<nextUpdate||!idleForUpdate())return
+ checking=true;nextUpdate=Date.now()+300000
+ try{
+  const url=new URL('./index.html',location.href)
+  url.searchParams.set('build',String(Date.now()))
+  const res=await fetch(url,{cache:'no-store',credentials:'omit',redirect:'error'})
+  if(!res.ok)return
+  const html=(await res.text()).replace(/\r\n?/g,'\n')
+  const js=html.match(/<script[>]([\s\S]*?)<\/script>/)?.[1],css=html.match(/<style[>]([\s\S]*?)<\/style>/)?.[1]
+  if(!js?.includes('function checkUpdate()')||!css||!idleForUpdate())return
+  if(js!==liveCode||css!==liveCSS)location.replace(url.href)
+ }catch{}finally{checking=false}
+}
+if(location.search.startsWith('?build='))history.replaceState(null,'',location.pathname+location.hash)
+function resumeSync(){nextPoll=0;checkUpdate();scheduleSync()}
+setInterval(scheduleSync,1000)
+setInterval(checkUpdate,60000)
+// HIDDEN: document.addEventListener('visibilitychange',poll)
+document.addEventListener('visibilitychange',resumeSync)
+window.addEventListener('online',resumeSync)
+checkUpdate()
+if(candidate)refresh(candidate);else scheduleSync()
 window.addEventListener('hashchange',()=>{if(location.hash.startsWith('#connect=')){candidate=location.hash.slice(9);history.replaceState(null,'',location.pathname);refresh(candidate)}})
 </script></html>
