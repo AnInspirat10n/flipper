@@ -196,8 +196,47 @@ async function command(op,label){
  }catch{alert(L('Result unknown. Check Telegram before retrying.','Результат неизвестен. Перед повтором проверь Telegram.'))}
  finally{sending=false;pull.hidden=true;await refresh()}
 }
+let pendingPush=location.hash.match(/^#notice=(history|\d+\.\d+)$/)?.[1]
+if(pendingPush)history.replaceState(null,'',location.pathname)
+function openPush(){
+ if(!pendingPush||mode!=='live'||dialog.open||sending)return
+ const id=pendingPush;pendingPush=null;acct=0;tab=id==='history'?4:2;render(true)
+ if(tab===2){
+ const i=data.offers.findIndex(x=>x.a+'.'+x.lid===id)
+ if(i>=0)inspect('offers',i)
+ else $('view').insertAdjacentHTML('afterbegin','<p>'+L('This offer is no longer active.','Это предложение больше не активно.')+'</p>')
+ }
+}
+navigator.serviceWorker?.addEventListener('message',e=>{
+ if(e.data?.notice&&/^(history|\d+\.\d+)$/.test(e.data.notice)){pendingPush=e.data.notice;refresh()}
+})
+async function pushSetup(b){
+ if(b.disabled||mode!=='live'||!data?.pushKey)return
+ const c=saved(),enable=!data.pushOn
+ const note=$('note')
+ b.disabled=true;note.textContent=L('Connecting…','Подключение…')
+ try{
+ if(enable&&await Notification.requestPermission()!=='granted')throw Error()
+ const reg=await navigator.serviceWorker.ready
+ let sub=await reg.pushManager.getSubscription()
+ const raw=v=>Uint8Array.from(atob(v.replace(/-/g,'+').replace(/_/g,'/')),ch=>ch.charCodeAt(0))
+ const appKey=raw(data.pushKey)
+ if(enable&&sub&&String(new Uint8Array(sub.options.applicationServerKey))!==String(appKey)){await sub.unsubscribe();sub=null}
+ if(enable&&!sub)sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:appKey})
+ if(!c||saved()?.token!==c.token||mode!=='live')throw Error()
+ const enc=new TextEncoder(),iv=crypto.getRandomValues(new Uint8Array(12))
+ const key=await crypto.subtle.importKey('raw',Uint8Array.from(c.secret.match(/../g),h=>parseInt(h,16)),'AES-GCM',false,['encrypt'])
+ const bytes=await crypto.subtle.encrypt({name:'AES-GCM',iv,additionalData:enc.encode('Flipper/action/1')},key,enc.encode(JSON.stringify({ticket:data.ticket,sub:enable?sub.toJSON():null})))
+ const response=await fetch('https://'+c.host+'/push',{method:'POST',headers:{Authorization:'Bearer '+c.token,'ngrok-skip-browser-warning':'1'},body:btoa(String.fromCharCode(...iv,...new Uint8Array(bytes))),cache:'no-store',credentials:'omit',redirect:'error',signal:AbortSignal.timeout(20000)})
+ if(!response.ok||!(await response.json()).accepted)throw Error()
+ if(!enable&&sub)await sub.unsubscribe()
+ data.pushOn=enable
+ if(b.isConnected){settings();$('note').textContent=enable?L('Test push sent. Check notifications.','Тестовый пуш отправлен. Проверь уведомления.'):L('Disabled','Отключено')}
+ }catch{note.textContent=L('Check Android Chrome permissions and PC connection. Try again.','Проверь разрешения Chrome на Android и соединение с ПК. Повтори попытку.')}
+ finally{b.disabled=false;refresh()}
+}
 function settings(){
-modal(L('Settings','Настройки'),'<p>'+(mode==='live'&&data?.controls?L('Controls enabled','Управление включено'):L('View only · Enable with MOBILE.bat → 6','Просмотр · Включить управление через MOBILE.bat → 6'))+'</p>'+btn('clearImages',L('Clear image cache','Очистить кэш картинок'),'full')+btn('lang',ru?'English':'Русский','full')+btn('connect',I('link')+L('Pair with PC','Подключить ПК'),'full')+btn('import',I('file')+L('Open snapshot','Открыть снимок'),'full')+(install?btn('install',L('Install','Установить'),'full'):'')+btn('test',I('bell')+L('Test notification','Тест уведомления'),'full')+(saved()||data?btn('forget',L('Disconnect','Отключить'),'full quiet'):'')+'<p id="note"></p>'+label('Steam Flipper · 3.77'))
+modal(L('Settings','Настройки'),'<p>'+(mode==='live'&&data?.controls?L('Controls enabled','Управление включено'):L('View only · Enable with MOBILE.bat → 6','Просмотр · Включить управление через MOBILE.bat → 6'))+'</p>'+btn('clearImages',L('Clear image cache','Очистить кэш картинок'),'full')+btn('lang',ru?'English':'Русский','full')+btn('connect',I('link')+L('Pair with PC','Подключить ПК'),'full')+btn('import',I('file')+L('Open snapshot','Открыть снимок'),'full')+(install?btn('install',L('Install','Установить'),'full'):'')+(mode==='live'&&data?.pushKey?btn('webpush',I('bell')+(data.pushOn?L('Disable bot notifications','Отключить пуши бота'):L('Enable bot notifications','Включить пуши бота')),'full cta'):'')+btn('test',I('bell')+L('Local notification test','Локальный тест'),'full')+(saved()||data?btn('forget',L('Disconnect','Отключить'),'full quiet'):'')+'<p id="note"></p>'+label('Steam Flipper · 3.79'))
 }
 function connect(){
 modal(L('Pair with PC','Подключение ПК'),'<p>'+L('Paste the private link from MOBILE.bat within five minutes.','Вставь личную ссылку из MOBILE.bat в течение пяти минут.')+'</p><input type="password" id="link" autocomplete="off" placeholder="https://…/flipper/#connect=…">'+btn('pair',L('Connect','Подключить'),'cta full'))
@@ -237,7 +276,7 @@ if(id!==epoch)return
 const next=check(JSON.parse(new TextDecoder().decode(res)))
 if(Math.abs(Date.now()/1000-next.ts)>300)throw Error('clock')
 const first=!data||mode!=='live'
-data=next;mode='live';if(first)header()
+data=next;mode='live';if(first)header();openPush()
 }catch(e){
 if(id!==epoch)return
 err=e.message==='expired'?L('Pairing expired. Scan a new QR from the PC.','Код истёк. Сканируй новый QR с ПК.'):e.message==='clock'?L('Check the time on your phone and PC.','Проверь время на ПК и телефоне.'):L('Cannot reach the bot. Check MOBILE.bat and your connection.','Бот недоступен. Проверь окно MOBILE.bat и соединение.')
@@ -273,12 +312,17 @@ if(a==='pair'){const value=$('link').value.trim().split('#connect=').pop();$('sh
 if(a==='reload')return refresh(candidate)
 if(a==='import'){$('sheet').close();return $('file').click()}
 if(a==='install'){await install?.prompt();install=null;return settings()}
+if(a==='webpush')return pushSetup(e.target.closest('button'))
 if(a==='test'){
 try{if(await Notification.requestPermission()!=='granted')throw Error()
 await (await navigator.serviceWorker.ready).showNotification('Steam Flipper',{body:L('Notifications work','Уведомления работают')})
 }catch{if($('note'))$('note').textContent=L('Allow notifications in Chrome.','Разреши уведомления в Chrome.')}return}
 if(a==='forget')return modal(L('Disconnect this phone?','Отключить этот телефон?'),'<p>'+L('Remove local access. The bot keeps running.','Удалить доступ на телефоне. Бот продолжит работу.')+'</p>'+btn('yes',L('Disconnect','Отключить'),'cta full')+btn('close',L('Cancel','Отмена'),'full'))
-if(a==='yes'){localStorage.removeItem(storage);reset()}
+// HIDDEN: if(a==='yes'){localStorage.removeItem(storage);reset()}
+if(a==='yes'){
+ try{const sub=await (await navigator.serviceWorker.getRegistration())?.pushManager.getSubscription();if(sub)await sub.unsubscribe()}catch{}
+ localStorage.removeItem(storage);reset()
+}
 if(a==='lang'){ru=!ru;localStorage.sfLang=ru?'ru':'en';$('sheet').close();err=''}
 if(a==='home'){tab=part=acct=0;q=''}
 if(a.startsWith('acct'))acct=acct===+a.slice(4)?0:+a.slice(4)
