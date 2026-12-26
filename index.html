@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#0e1118"><meta name="referrer" content="no-referrer">
-<link rel="manifest" href="./app.webmanifest"><title>Flipper</title>
+<link rel="manifest" href="./app.webmanifest"><title>Steam Flipper</title>
 <style>
 *{box-sizing:border-box}body{margin:0 auto;background:#0e1118;color:#f6f5f4;max-width:980px;font:15px/1.45 system-ui,sans-serif;--accent:#ffa77c;--muted:#a9a9b5;--panel:#1b1c23;--line:#303039;--green:#73dfba;color-scheme:dark;padding:0 18px calc(110px + env(safe-area-inset-bottom))}button,input,select{color:inherit;font:inherit;border:0;border-radius:14px;background:#262731;padding:12px;min-width:0}button{cursor:pointer;transition:background .18s,transform .15s;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:600}button:active{transform:scale(.96)}button:hover{background:#353641}button:disabled{opacity:.55}button:focus-visible,input:focus-visible{outline:2px solid var(--accent)}header,footer,.row,.between,.entry{display:flex;align-items:center;gap:10px}.between,header{justify-content:space-between}header{padding:18px 0}.round{border:1px solid var(--line);background:var(--panel);width:42px;height:42px;border-radius:50%;padding:0;font-size:13px}.brand,.brand:hover{background:none;padding:0}.brand svg{width:181px;max-width:48vw}.snap{transform-origin:5px 16px;animation:snap 1.12s cubic-bezier(.3,.04,.3,1) both}@keyframes snap{0%,100%{transform:rotate(-4deg)}34%{transform:rotate(-14deg)}47%,64%{transform:rotate(1deg)}55%{transform:rotate(-2deg)}78%{transform:rotate(-6deg)}}.icon{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}.big{width:30px;height:30px}.muted,small,p{color:var(--muted)}small{font-size:12px}p{line-height:1.6;margin:8px 0 16px}h1,h2,h3{letter-spacing:-.04em;margin:0;line-height:1.15}h1{font-size:clamp(27px,5vw,41px)}h2{font-size:21px;margin:21px 0 13px}h3{font-size:17px}.accent{color:var(--accent)}.green{color:var(--green)}.cta,.cta:hover{background:var(--accent);color:#28160e}.full{width:100%;margin-top:10px}.box,.entry,.wallet{border:1px solid var(--line);border-radius:20px;padding:17px;background:var(--panel);margin:10px 0}.entry{width:100%;text-align:left;font-weight:500;justify-content:flex-start;padding:12px;gap:12px;margin:7px 0;border-radius:16px}.entry small,.wallet small{display:block;margin-top:4px}.grow{flex:1;min-width:0;overflow-wrap:anywhere}.end{text-align:right;font-size:14px;font-variant-numeric:tabular-nums}.art{width:55px;aspect-ratio:1.25;display:grid;place-items:center;background:linear-gradient(130deg,#343039,#24242b);border-radius:11px;color:#ffbe97;overflow:hidden;flex:none}.art img{width:100%;grid-area:1/1;object-fit:contain}.art svg{grid-area:1/1}.wallets{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}.wallet{display:block;text-align:left;overflow-wrap:anywhere;font-weight:500;padding:14px 12px}.wallet b{display:block;font-size:clamp(18px,4vw,25px);letter-spacing:-.045em;margin-top:6px}.chosen{border:1px solid var(--accent);color:var(--accent);background:#352820}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.stats button{flex-direction:column;gap:1px}.stats b{font-size:21px}.stats small{font-weight:500}nav{background:#16171ff5;border:1px solid var(--line);border-radius:24px;position:fixed;bottom:calc(10px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:min(610px,96%);padding:6px;display:grid;grid-template-columns:repeat(5,1fr);box-shadow:0 8px 36px #0007;backdrop-filter:blur(16px);z-index:3}nav button{background:none;color:var(--muted);gap:4px;font-size:11px;padding:10px 0;border-radius:18px;flex-direction:column}nav .current{color:var(--accent);background:#ffa77c14}.current svg{animation:hop .32s ease-out}@keyframes hop{50%{transform:translateY(-3px)}}.arrive{animation:appear .32s ease-out}@keyframes appear{from{transform:translateY(7px);opacity:0}}.pill{font-size:12px;border-radius:30px;padding:6px 10px;background:#ffffff09;display:inline-flex;gap:7px;align-items:center}.dot{width:7px;height:7px;background:currentColor;border-radius:50%}.hero{background:radial-gradient(ellipse at 70% 4%,#57372f55,transparent 58%),linear-gradient(150deg,#22222c,#191920);padding:clamp(18px,5vw,36px);max-width:620px;margin:3vh auto 12px}.hero h1{max-width:420px}.hero p{max-width:460px}.linkArt{position:relative;display:flex;align-items:center;justify-content:center;gap:15px;height:114px;margin:0 auto 15px}.tile{width:72px;height:72px;display:grid;place-items:center;border:1px solid #ffc9ac4a;background:linear-gradient(145deg,#443837,#24212a);border-radius:22px;box-shadow:0 8px 30px #0003;color:var(--accent);transform:rotate(-7deg)}.tile:last-child{transform:rotate(8deg);color:var(--green);background:linear-gradient(145deg,#31423f,#1d262b);border-color:#96ebcd42}.wire{display:flex;gap:7px;color:var(--accent)}.wire i{animation:pulse 1.9s ease infinite}.wire i:nth-child(2){animation-delay:.24s}.wire i:nth-child(3){animation-delay:.48s}@keyframes pulse{0%,68%,100%{opacity:.25}35%{opacity:1;transform:scale(1.35)}}.step{display:flex;gap:12px;align-items:center;margin:15px 0}.step b{border-radius:50%;background:#ffffff0b;min-width:28px;height:28px;display:grid;place-items:center;color:var(--accent)}.step span{font-size:14px}.sub{max-width:620px;margin:auto}.line{padding:10px 0;border-bottom:1px solid var(--line)}.line:last-child{border:0}.warn{color:#ffc795;background:#442b20;padding:12px;border-radius:12px;margin:10px 0}.tabs{display:flex;gap:6px;overflow:auto;margin:12px 0}.tabs button{padding:8px 13px;white-space:nowrap;font-size:13px}.tabs .chosen{border:0}.quiet{background:none;color:var(--muted);font-size:13px}dialog{border:1px solid var(--line);background:#1b1c24;color:white;max-width:470px;width:94%;border-radius:23px;padding:19px;max-height:86dvh;overflow:auto;overflow-wrap:anywhere}dialog::backdrop{background:#05060acc;backdrop-filter:blur(5px)}dialog[open]{animation:appear .26s}.label{letter-spacing:.13em;text-transform:uppercase;font-size:11px;font-weight:700;color:var(--accent)}input{width:100%;background:#14151b;border:1px solid #363640}.spin{animation:spin 1s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}@media(max-width:400px){body{padding-inline:12px}.row{gap:7px}.round{width:38px;height:38px}.entry{gap:8px;padding:10px;font-size:14px}.art{width:43px}.end{font-size:13px}.stats button{padding:10px 4px}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 html,body{overscroll-behavior-y:contain}body{--accent:#6adfff;--line:#25394f;--panel:#142134;--muted:#a2b7ce;background:#09121f;padding-bottom:calc(76px + env(safe-area-inset-bottom))}
@@ -55,6 +55,78 @@ button[data-a^=reset]:not(.brand,.entry,.trade){color:#c0d8ed;background:transpa
 #sheet[open]{padding-top:0!important}
 #sheet>.between:first-child{box-shadow:0 -22px #121b29}
 #sheet .focusItem small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+
+.receipt{padding:18px;border-radius:17px;background:linear-gradient(125deg,#123b3b,#162c43);border:1px solid #32625f}
+.receipt>.between:first-child{color:#8cf2c8;margin-bottom:18px}
+.receipt>b{display:block;font-size:30px;font-weight:700;letter-spacing:-.7px;margin:0 0 12px}
+.receipt>.between:last-child{padding-top:12px;border-top:1px dashed #598086}
+.receipt .between{flex-wrap:wrap}
+.trade{grid-template-columns:22px 48px minmax(0,1fr) 20% 20% 13%}
+.trade strong.minus{color:#ff8589}.trade strong.plus{color:#88edbe}
+.analysisGem article,.saleReview{border-top:1px solid #466078;padding:9px 0}.saleReview{color:#ffd4a4}
+.analysisGem article .between{flex-wrap:wrap}.analysisGem article strong{color:var(--mint)}
+@media(max-width:820px){.trade{grid-template-columns:14px 36px minmax(0,1fr) auto;grid-template-areas:"sign img name price" "dates dates dates dates" "sold sold sold sold"} .trPrice{max-width:85px}.trade strong{font-size:17px}}
+html,body,#top{background:#100e19;color:#f4efff}
+body{--action:#c5a5ff;--ink:#221333;--selected:#472678;--mint:#dbc5ff;--accent:#ccb0ff;--panel:#211b32;--muted:#c0b5d5;--line:#423450}
+#top{display:flex;justify-content:space-between;align-items:center;gap:6px}
+#connection{font-size:11px;text-align:right;line-height:1.35;flex:1;margin-right:5px}
+#connection small{display:block;color:#bbaed0;font-size:10px}
+.brand em{color:#c4a4ff!important}
+#bottom nav{background:#191526;border-color:#433653}
+#bottom nav button{position:relative;color:#c0b4d7}
+#bottom nav button.current{background:linear-gradient(180deg,#462770,#25173e);color:#e6d3ff;border-color:#bc8eff}
+.count{position:absolute;top:3px;left:57%;background:#fd98c4;color:#311125;min-width:19px;border-radius:20px;padding:1px 5px;font-size:11px}
+button:not(.entry,.trade,.brand,.openLot,nav button,.round,.wallet){color:#e7d9ff;background:#38294f;border-color:#705097;font-weight:650}
+button.chosen:not(.brand,.entry,.trade),.tabs button.chosen:not(.brand,.entry,.trade),button.cta:not(.entry,.trade,.brand),.pages button.chosen:not(.brand,.entry,.trade){background:linear-gradient(120deg,#ad7bff,#d3a6ff);color:#200d39;border-color:#c49cff}
+button[data-a^=reset]:not(.brand,.entry,.trade){color:#ffc49b;border-color:#975d53;background:#412538}
+button.entry,.groupBox,.wallets .wallet,.depth,.metrics>div,.mine,.advanced,#sheet,#reportPane{background:#211c31;border-color:#423650}
+#sheet>.between:first-child{background:#211c31;box-shadow:0 -22px #211c31}
+#sheet button[data-a=close],#reportPane button[data-a=closeReport]{background:transparent!important;outline:none!important;box-shadow:none;border:0!important;color:#e4d7ff}
+#sheet button[data-a=close]:focus-visible{color:#ffb5d8}
+#sheet .focusItem .art,.offerBox .art,.entry .art,.trade .art,.art{box-shadow:none!important;border:none!important;background:transparent!important;border-radius:0!important}
+.art img{object-fit:contain!important;background:none!important;border-radius:0!important;mix-blend-mode:normal;filter:none}
+.art img+svg,.art:has(img)>svg{visibility:hidden}
+.offerBox{background:linear-gradient(125deg,#282037,#1b1729);border-radius:18px;border:1px solid #463757;margin:10px 0;overflow:hidden;padding:13px;touch-action:pan-y}
+button.openLot{display:block;width:100%;text-align:left;background:none;border:none;padding:0;white-space:normal;margin:0}
+.openLot>.between,.step>.row{gap:6px;flex-wrap:wrap}
+.openLot>.between>strong{font-size:13px;font-weight:800;letter-spacing:.35px;color:#d4adff}
+.phase{font-size:11px;padding:5px 9px;border-radius:10px;background:#42336c;color:#e0d1ff;font-weight:700;line-height:1.4;margin-left:auto}
+.phase.hot{background:#553041;color:#ffc9a1}
+.phase:before{content:"";display:inline-block;width:6px;height:6px;transform:rotate(45deg);background:currentColor;margin:0 6px 1px 0}
+.quote{font-size:18px;font-weight:550;font-variant-numeric:tabular-nums;letter-spacing:-.4px;margin:6px 0;color:#c6bbd7}
+.quote b{color:#f3eaff;font-size:20px}
+.product{display:flex;align-items:center;gap:11px;margin:10px 0}
+.product .art{width:62px;height:56px;flex:none}
+.product .grow{min-width:0;overflow-wrap:anywhere;line-height:1.35;font-size:16px}
+.badges{display:flex;flex-wrap:wrap;gap:4px}
+.badges span.owner{background:#4b326c;color:#e6c6ff}
+.badges span{font-size:11px;font-weight:620;max-width:100%;overflow-wrap:anywhere}
+.lotButtons,.step>.row{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+.lotButtons>*{flex:1 1 auto}
+.lotButtons button,.steamBtn,.step button{border:0!important;padding:10px 12px;border-radius:12px;min-height:42px;font-weight:720;font-size:13px;display:inline-flex;justify-content:center;align-items:center;gap:7px;margin:0;line-height:1.35}
+.steamBtn{color:#d2c1ff;background:#37294d;text-decoration:none}
+.steamBtn .icon{width:18px;height:18px}
+#results>.steamBtn,.lotButtons a:not(.guard),#sheet>.steamBtn{width:100%;margin-top:3px}
+#results>.steamBtn{margin:0 0 12px}
+button.relist:not(.brand,.entry,.trade),button.approve:not(.brand,.entry,.trade),button[data-a=confirmPurchase]:not(.brand,.entry,.trade){background:linear-gradient(110deg,#ab80ff,#d1a5ff);color:#251041}
+button.keep:not(.brand,.entry,.trade){background:#254346;color:#a6f1d9}
+button.decline:not(.entry,.trade,.brand),button[data-a=close].full{background:#572943;color:#ffbfd9}
+button.secondary:not(.brand,.entry,.trade){background:#48336d;color:#e9d8ff}
+.guard{background:linear-gradient(120deg,#ffc27d,#ff9e92);color:#42172a}
+.step,.working{padding:12px 10px;background:#312344;border-radius:13px;white-space:pre-line;font-size:14px}
+.step button{flex:1}.working{color:#e8c5ff}
+#feedbackToast{position:fixed;bottom:calc(88px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:max-content;max-width:min(90vw,540px);background:#473064;color:#fff4ff;padding:13px 18px;font-size:14px;box-shadow:0 9px 36px #08051099;border:1px solid #956ac7;z-index:2000;border-radius:15px;pointer-events:none}
+#reportPane[open]{margin:0 auto;position:fixed;top:5dvh;max-height:90dvh;display:flex;flex-direction:column;gap:6px;overflow:auto;padding:12px}
+#reportPane textarea{min-height:56px;max-height:18dvh;flex:1 1 124px}
+#reportPane p{min-height:0;flex:0 1 auto;margin:0}
+#reportPane button[data-a=saveReport]{flex-shrink:0;margin:4px 0}
+#pull,.picker,.picker button:not(.chosen,.brand,.entry,.trade),input,select,textarea{background:#2a213d;color:#e3d6fd}
+#feedbackToast:empty{display:none}
+#top button[data-a=settings],button[data-a=filterMenu],button[data-a=historyFilters]{color:#e9d0ff!important;background:#493264!important;border:1px solid #7750a4!important}
+.receipt{background:linear-gradient(125deg,#4c3066,#28203e);border-color:#8158a9}
+.entry .between,.metrics b,.entry .priceLine,.depth summary span{color:#dec3ff}
+@media(min-width:840px){.offerBox{padding:18px}.lotButtons a:not(.guard){width:auto}.offerBox .product{margin:12px 0}.lotButtons{max-width:720px}}
+@media(max-width:375px){#top .brand span{font-size:16px}#top .brand svg{width:29px}#top{padding-inline:9px}.offerBox{padding:11px}.lotButtons button,.steamBtn{font-size:12px;padding:9px}.focusItem .art{width:38px!important}.focusItem b{font-size:15px}}
 </style>
 <span id="pull" hidden></span><dialog id="reportPane"></dialog><header id="top"></header><main id="view"></main><footer id="bottom"></footer><dialog id="sheet"></dialog><input type="file" id="file" accept=".json,application/json" hidden>
 <script>
@@ -65,7 +137,8 @@ const I=(k,c='')=>'<svg aria-hidden="true" class="icon '+c+'" viewBox="0 0 24 24
 // HIDDEN: const logo='<svg viewBox="0 0 195 54" aria-label="Steam Flipper"><g transform="rotate(-5 43 29)"><rect x="4" y="18" width="79" height="27" rx="4" fill="#ffa77c"/><text x="43" y="39" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" font-weight="bold" letter-spacing="-1.2" fill="#20141b">Steam</text><g class="snap">'+Array.from({length:5},(_,k)=>'<path fill="#ffa77c" d="M'+(4+k*16)+' 16l5-7h11l-5 7z"/>').join('')+'</g></g><text x="89" y="39" fill="#fff6ef" font-size="31" font-family="Arial,sans-serif" letter-spacing="-1.6" font-weight="bold">Flipper</text></svg>'
 const mark='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="17" fill="#132b46"/><path fill="#66dbff" d="M9 34 22 13h20V6l14 13-14 13v-7H27l-6 9z"/><path fill="#65efcb" d="M55 30 42 51H22v7L8 45l14-13v7h15l6-9z"/></svg>',logo=mark+'<span>Steam<em>Flipper</em></span>'
 let ru=localStorage.sfLang==='ru',data=null,tab=0,acct=0,part=0,q='',busy=false,err='',mode='',epoch=0,install=null
-const L=(en,r)=>ru?r:en,esc=x=>String(x??'').replace(/[<>"'&]/g,c=>'&#'+c.charCodeAt(0)+';'),money=x=>x==null?'—':Number(x).toLocaleString(ru?'ru-RU':'en-US',{minimumFractionDigits:2,maximumFractionDigits:2})+' ₽',time=x=>x?new Date(x*1000).toLocaleString(ru?'ru-RU':'en-GB',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'}):'—'
+// HIDDEN: const L=(en,r)=>ru?r:en,esc=x=>String(x??'').replace(/[<>"'&]/g,c=>'&#'+c.charCodeAt(0)+';'),money=x=>x==null?'—':Number(x).toLocaleString(ru?'ru-RU':'en-US',{minimumFractionDigits:2,maximumFractionDigits:2})+' ₽',time=x=>x?new Date(x*1000).toLocaleString(ru?'ru-RU':'en-GB',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'}):'—'
+const L=(en,r)=>ru?r:en,esc=x=>String(x??'').replace(/[<>"'&]/g,c=>'&#'+c.charCodeAt(0)+';'),money=x=>x==null?'—':Number(x).toLocaleString(ru?'ru-RU':'en-US',{minimumFractionDigits:2,maximumFractionDigits:2})+' ₽',time=fmtDate
 const btn=(a,t,c='',extra='')=>'<button data-a="'+a+'" class="'+c+'" '+extra+'>'+t+'</button>',round=(a,i,t)=>btn(a,I(i),'round','aria-label="'+t+'"'),label=x=>'<div class="label">'+x+'</div>',line=(l,r)=>'<div class="between line"><span class="muted">'+l+'</span><b class="end">'+r+'</b></div>'
 const keys=['home','market','inbox','queue','history'],titles=()=>ru?['Обзор','Рынок','Входящие','Очередь','История']:['Overview','Market','Inbox','Queue','History']
 const storage='sfConnection1', saved=()=>JSON.parse(localStorage.getItem(storage)||'null')
@@ -77,35 +150,43 @@ paths.settings='M10 2h4l.6 2.4 2 .9 2.2-1.1 2.9 3-1.2 2.1.9 2.1 2 .5v3.2l-2.5.6-
 function header(){
 document.documentElement.lang=ru?'ru':'en'
 // HIDDEN: $('top').innerHTML=btn('home',logo,'brand','aria-label="Steam Flipper"')+'<div class="row">'+btn('lang',ru?'EN':'RU','round')+(data?round('reload','sync',L('Refresh','Обновить')):'')+round('settings','settings',L('Settings','Настройки'))+'</div>'
-$('top').innerHTML=btn('home',logo,'brand','aria-label="Steam Flipper"')+round('settings','settings',L('Settings','Настройки'))
+// HIDDEN: $('top').innerHTML=btn('home',logo,'brand','aria-label="Steam Flipper"')+round('settings','settings',L('Settings','Настройки'))
+$('top').innerHTML=btn('home',logo,'brand','aria-label="Steam Flipper"')+'<div id="connection"></div>'+round('settings','settings',L('Settings','Настройки'))
 }
 function warn(){return err?'<div role="alert" class="warn">'+esc(err)+'</div>':''}
 function render(anim=false){
 if(anim||!$('top').children.length)header()
 const v=$('view')
 if(anim){v.classList.remove('arrive');void v.offsetWidth;v.classList.add('arrive')}
-$('bottom').innerHTML=data?'<nav>'+titles().map((t,i)=>btn('tab'+i,I(keys[i])+t,tab===i?'current':'')).join('')+'</nav>':''
+// HIDDEN: $('bottom').innerHTML=data?'<nav>'+titles().map((t,i)=>btn('tab'+i,I(keys[i])+t,tab===i?'current':'')).join('')+'</nav>':''
+$('bottom').innerHTML=data?'<nav>'+[2,1,0,3,4].map(i=>btn('tab'+i,I(keys[i])+titles()[i]+(i===2&&pendingCount()?'<b class="count">'+pendingCount()+'</b>':''),tab===i?'current':'')).join('')+'</nav>':''
 if(!data){
-// HIDDEN: v.innerHTML='<section class="box hero"><div class="linkArt"><div class="tile">'+I('pc','big')+'</div><div class="wire"><i class="dot"></i><i class="dot"></i><i class="dot"></i></div><div class="tile">'+I('phone','big')+'</div></div>'+label(L('Desktop • Android','Компьютер • Android'))+'<h1 style="margin-top:9px">'+L('Connect your bot','Подключи бота')+'</h1><p>'+L('Your balances, listings and activity in one place. Keep your phone’s VPN on.','Балансы, лоты и события в одном месте. VPN на телефоне можно оставить включённым.')+'</p>'+[L('Run Steam Flipper 3.71 on your PC.','Запусти Steam Flipper 3.71 на ПК.'),L('Open MOBILE.bat. Choose 1 for ngrok or 4 for a temporary test.','Открой MOBILE.bat. Выбери 1 для ngrok или 4 для временного теста.'),L('Scan the QR with your phone camera. Open the link in Chrome.','Сканируй QR камерой телефона. Открой ссылку в Chrome.')].map((x,i)=>'<div class="step"><b>'+(i+1)+'</b><span>'+x+'</span></div>').join('')+warn()+btn(saved()?'reload':'connect',I(busy?'sync':'link',busy?'spin':'')+(busy?L('Connecting…','Подключение…'):saved()?L('Reconnect','Подключиться снова'):L('Enter pairing link','Вставить ссылку с ПК')),'full cta')+btn('import',I('file')+L('Open snapshot','Открыть снимок'),'full')+'</section><div class="sub"><center><small>'+L('Read only · Trading stays in Telegram','Только просмотр · Управление в Telegram')+'</small></center></div>'
+// HIDDEN: v.innerHTML='<section class="box hero"><div class="linkArt"><div class="tile">'+I('pc','big')+'</div><div class="wire"><i class="dot"></i><i class="dot"></i><i class="dot"></i></div><div class="tile">'+I('phone','big')+'</div></div>'+label(L('Desktop • Android','Компьютер • Android'))+'<h1 style="margin-top:9px">'+L('Connect your bot','Подключи бота')+'</h1><p>'+L('Your balances, listings and activity in one place. Keep your phone’s VPN on.','Балансы, лоты и события в одном месте. VPN на телефоне можно оставить включённым.')+'</p>'+[L('Run Steam Flipper 3.71 on your PC.','Запусти Steam Flipper 3.71 на ПК.'),L('Open MOBILE.bat. Choose 1 for ngrok or 4 for a temporary test.','Открой MOBILE.bat. Выбери 1 для ngrok или 4 для временного теста.'),L('Scan the QR with your phone camera. Open the link in Chrome.','Сканируй QR камерой телефона. Открой ссылку в Chrome.')].map((x,i)=>'<div class="step"><b>'+(i+1)+'</b><span>'+x+'</span></div>').join('')+warn()+btn(saved()?'reload':'connect',I(busy?'sync':'link',busy?'spin':'')+(busy?L('Connecting…','Подключение…'):saved()?L('Reconnect','Подключиться снова'):L('Enter pairing link','Вставить ссылку с ПК')),'full cta')+btn('import',I('file')+L('Open snapshot','Открыть снимок'),'full')+'</section><div class="sub"><center><small>'+L('Read only | Trading stays in Telegram','Только просмотр | Управление в Telegram')+'</small></center></div>'
 v.innerHTML='<center class="loader">'+mark+'<h2>'+(busy?L('Connecting…','Подключение…'):L('Connect to PC','Подключение к ПК'))+'</h2>'+(busy?'<div class="pulse" role="progressbar"></div>':warn()+ (saved()?btn('reload',L('Reconnect','Повторить'),'full cta'):'')+'<p>'+L('Open MOBILE.bat on PC and scan the QR code.','Открой MOBILE.bat на ПК и отсканируй QR-код.')+'</p>'+btn('connect',L('Pair by link','Вставить ссылку'),'full')+btn('import',L('Open snapshot','Открыть снимок'),'full'))+'</center>'
 return}
 const accounts=data.accounts, profiles=data.profiles.filter(matches),lots=data.lots.filter(matches), offers=data.offers.filter(matches),queue=data.queue.map(id=>data.profiles.find(r=>r.id===id)).filter(r=>r&&matches(r))
 const live=mode==='live'&&!err
 const status=mode==='file'?L('Snapshot','Снимок'):err?L('Offline','Нет связи'):data.status==='online'?L('Connected','На связи'):data.status==='pause'?L('Bot paused','Бот на паузе'):L('Sleeping','Спит')
-let h='<div class="between"><span class="pill '+(live&&data.status==='online'?'green':'accent')+'"><i class="dot"></i>'+status+'</span><small>'+time(data.ts)+'</small></div>'+warn()
+// HIDDEN: let h='<div class="between"><span class="pill '+(live&&data.status==='online'?'green':'accent')+'"><i class="dot"></i>'+status+'</span><small>'+time(data.ts)+'</small></div>'+warn()
+$('connection').innerHTML='<span class="'+(live?'green':'accent')+'">'+status+'</span><small>'+fmtDate(data.ts)+'</small>'
+let h=warn()
 if(tab===0){
-h+='<div class="wallets">'+accounts.map(a=>btn('acct'+a.id,esc(a.name)+'<b>'+money(a.balance)+'</b><small>'+time(a.at)+'</small>','wallet '+(acct===a.id?'chosen':''))).join('')+'</div><div class="stats">'+[[1,profiles.filter(p=>p.active).length,L('Active','Активны')],[5,lots.length,L('Listings','Лоты')],[2,offers.length,titles()[2]]].map(([n,x,t])=>btn('tab'+n,'<b>'+x+'</b><small>'+t+'</small>')).join('')+'</div>'
+h+='<div class="wallets">'+accounts.map(a=>btn('acct'+a.id,esc(a.name)+'<b>'+money(a.balance)+'</b><small>'+time(a.at)+'</small>','wallet '+(acct===a.id?'chosen':''))).join('')+'</div><div class="stats">'+[[1,profiles.filter(p=>p.active).length,L('Active','Активны')],[5,lots.length,L('Listings','Лоты')],[2,offers.length+(data.buys||[]).filter(matches).length,titles()[2]]].map(([n,x,t])=>btn('tab'+n,'<b>'+x+'</b><small>'+t+'</small>')).join('')+'</div>'
 // HIDDEN: h+='<h2>'+L('Recent checks','Последние проверки')+'</h2>'+rows(profiles.filter(p=>p.at).sort((a,b)=>b.at-a.at).slice(0,8),'profiles')
 // HIDDEN: h+='<h2>'+L('Needs your attention','Требуют внимания')+'</h2>'+rows(offers,'offers')+'<details><summary>'+L('Recent checks','Последние проверки')+'</summary>'+rows(profiles.filter(p=>p.at).sort((a,b)=>b.at-a.at).slice(0,8),'profiles')+'</details>'
-h+='<h2>'+L('Needs your attention','Требуют внимания')+'</h2>'+rows(offers,'offers')+btn('tab6',I('sync')+recentTitle(),'full')
+// HIDDEN: h+='<h2>'+L('Needs your attention','Требуют внимания')+'</h2>'+buyRows(offers)+btn('tab6',I('sync')+recentTitle(),'full')
+h+=inboxRows(offers)+btn('tab6',I('sync')+recentTitle(),'full')
 }else{
 // HIDDEN: h+='<h2>'+titles()[tab]+'</h2><div class="tabs">'+[{id:0,name:L('All','Все')},...accounts].map(a=>btn('select'+a.id,esc(a.name),acct===a.id?'chosen':'')).join('')+'</div>'
-h+='<h2>'+(tab===6?recentTitle():titles()[tab])+'</h2><div class="tabs">'+[{id:0,name:L('All','Все')},...accounts].map(a=>btn('select'+a.id,esc(a.name),acct===a.id?'chosen':'')).join('')+'</div>'
+// HIDDEN: h+='<h2>'+(tab===6?recentTitle():titles()[tab])+'</h2><div class="tabs">'+[{id:0,name:L('All','Все')},...accounts].map(a=>btn('select'+a.id,esc(a.name),acct===a.id?'chosen':'')).join('')+'</div>'
+if(tab===2)h+='<h2>Inbox</h2><div class="tabs">'+accounts.map(a=>btn('accountFilter:'+a.id,esc(a.name)+(inboxAccounts.has(a.id)?' ×':''),inboxAccounts.has(a.id)?'chosen':'')).join('')+'</div>'
+else h+='<h2>'+(tab===6?recentTitle():titles()[tab])+'</h2><div class="tabs">'+[{id:0,name:L('All','Все')},...accounts].map(a=>btn('select'+a.id,esc(a.name),acct===a.id?'chosen':'')).join('')+'</div>'
 if(tab===1){
 h+='<input id="query" type="search" placeholder="'+L('Search items or gems...','Предмет или гем...')+'" value="'+esc(q)+'"><div class="tabs">'+[L('Profiles','Профили'),L('My listings','Мои лоты')].map((x,i)=>btn('part'+i,x,part===i?'chosen':'')).join('')+'</div><div id="results"></div>'
 // HIDDEN: }else if(tab===2)h+='<p>'+L('Recent SELL cards. Confirm availability and act in Telegram.','Карточки SELL. Проверяй актуальность и подтверждай действия в Telegram.')+'</p>'+rows(offers,'offers')
-// HIDDEN: }else if(tab===2)h+='<p>'+(mode==='live'&&data.controls?L('Open a SELL offer to review the price.','Открой предложение SELL для проверки цены.'):L('View only · Actions in Telegram','Просмотр · Действия в Telegram'))+'</p>'+rows(offers,'offers')
-}else if(tab===2)h+=(mode==='live'&&data.controls?'':accessGuide())+rows(offers,'offers')
+// HIDDEN: }else if(tab===2)h+='<p>'+(mode==='live'&&data.controls?L('Open a SELL offer to review the price.','Открой предложение SELL для проверки цены.'):L('View only | Actions in Telegram','Просмотр | Действия в Telegram'))+'</p>'+rows(offers,'offers')
+// HIDDEN: }else if(tab===2)h+=(mode==='live'&&data.controls?'':accessGuide())+buyRows(offers)
+}else if(tab===2)h+=(mode==='live'&&data.controls?'':accessGuide())+inboxRows(offers)
 else if(tab===3)h+='<p>'+L('Manual checks waiting to run','Ручные проверки в очереди')+'</p>'+rows(queue,'profiles')+'<h2>'+L('Relists in progress','Перевыставления в работе')+'</h2>'+rows(offers.filter(x=>['running','waiting','submitted'].includes(x.status)),'offers')
 // HIDDEN: else h+='<p>'+L('Latest 100 bot events','Последние 100 событий бота')+'</p>'+rows(data.history.filter(matches),'history')
 else if(tab===6)h+=rows(profiles.filter(p=>p.at).sort((a,b)=>b.at-a.at),'profiles')
@@ -120,7 +201,7 @@ const account=a=>esc(data.accounts.find(x=>x.id===Number(a))?.name||'—')
 const kinds={sell:'SELL',listings:'TRACK',buyorder:'BUY ORDER',counter:'COUNTER',sale:'SOLD'}
 // HIDDEN: function results(){
 // HIDDEN: let key=part?'lots':'profiles',list=data[key].filter(x=>matches(x)&&(x.name+' '+(x.filter||'')).toLowerCase().includes(q.toLowerCase()))
-// HIDDEN: $('results').innerHTML=(part?data.accounts.filter(a=>!acct||acct===a.id).map(a=>'<p>'+esc(a.name)+' · '+(a.complete?L('Complete','Полный список'):L('Partial or pending','Неполный список или ожидание'))+' · '+time(a.checked)+'</p>').join(''):'')+rows(list,key)
+// HIDDEN: $('results').innerHTML=(part?data.accounts.filter(a=>!acct||acct===a.id).map(a=>'<p>'+esc(a.name)+' | '+(a.complete?L('Complete','Полный список'):L('Partial or pending','Неполный список или ожидание'))+' | '+time(a.checked)+'</p>').join(''):'')+rows(list,key)
 // HIDDEN: }
 
 let filters={}
@@ -150,7 +231,7 @@ function readFilters(){
  f[k]=v
  }
  if(f.low>f.high){$('found').textContent=L('Invalid range','Проверь диапазон');return}
- $('found').textContent=L('Matches','Найдено')+' · '+filtered(f).length
+ $('found').textContent=L('Matches','Найдено')+' | '+filtered(f).length
  return f
 }
 function searchMatch(x){return matches(x)&&[x.name,x.filter,hero(x),quality(x),x.kind&&typeName(x)].join(' ').toLowerCase().includes(q.trim().toLowerCase())}
@@ -162,12 +243,16 @@ function filtered(f){
 }
 function results(){
  if(part){
-// HIDDEN:  $('results').innerHTML=data.accounts.filter(a=>!acct||acct===a.id).map(a=>'<p>'+esc(a.name)+' · '+(a.complete?L('Complete','Полный список'):L('Partial or pending','Неполный список или ожидание'))+' · '+time(a.checked)+'</p>').join('')+rows(data.lots.filter(searchMatch),'lots')
- $('results').innerHTML='<p>'+L('Your active Steam listings. Prices are what buyers pay.','Твои лоты в Steam. Указана цена для покупателя.')+'</p>'+data.accounts.filter(a=>matches({a:a.id})&&!a.complete).map(a=>'<small>'+esc(a.name)+' · '+L('Steam has not verified the full list yet.','Steam пока не подтвердил полный список.')+'</small>').join('')+rows(data.lots.filter(searchMatch),'lots')
+// HIDDEN:  $('results').innerHTML=data.accounts.filter(a=>!acct||acct===a.id).map(a=>'<p>'+esc(a.name)+' | '+(a.complete?L('Complete','Полный список'):L('Partial or pending','Неполный список или ожидание'))+' | '+time(a.checked)+'</p>').join('')+rows(data.lots.filter(searchMatch),'lots')
+// HIDDEN:  $('results').innerHTML='<p>'+L('Your active Steam listings. Prices are what buyers pay.','Твои лоты в Steam. Указана цена для покупателя.')+'</p>'+data.accounts.filter(a=>matches({a:a.id})&&!a.complete).map(a=>'<small>'+esc(a.name)+' | '+L('Steam has not verified the full list yet.','Steam пока не подтвердил полный список.')+'</small>').join('')+rows(data.lots.filter(searchMatch),'lots')
+ const ls=data.lots.filter(searchMatch)
+ const pending=data.accounts.filter(a=>matches({a:a.id})&&!a.complete)
+ $('results').innerHTML=pending.map(a=>'<p class="hint">'+esc(a.name)+' | '+(!a.checked?L('Waiting for the first Steam snapshot','Ожидаем первые данные Steam'):L('Partial data','Неполные данные')+' | '+fmtDate(a.checked))+'</p>').join('')+(ls.length?rows(ls,'lots'):pending.length?'':rows([],'lots'))
  return
  }
  const list=filtered(filters),n=Object.keys(filters).length
- $('results').innerHTML='<p>'+L('Bot rules for tracking, buying and selling.','Правила бота для отслеживания, покупки и продажи.')+'</p><div class="between">'+btn('filterMenu',I('filter')+L('Filters','Фильтры')+(n?' · '+n:''))+(n?btn('resetFilters',L('Reset','Сбросить')):'')+'<small>'+list.length+' / '+data.profiles.filter(matches).length+'</small></div>'+rows(list,'profiles')
+// HIDDEN:  $('results').innerHTML='<p>'+L('Bot rules for tracking, buying and selling.','Правила бота для отслеживания, покупки и продажи.')+'</p><div class="between">'+btn('filterMenu',I('filter')+L('Filters','Фильтры')+(n?' | '+n:''))+(n?btn('resetFilters',L('Reset','Сбросить')):'')+'<small>'+list.length+' / '+data.profiles.filter(matches).length+'</small></div>'+rows(list,'profiles')
+ $('results').innerHTML='<div class="between">'+btn('filterMenu',I('filter')+L('Filters','Фильтры')+(n?' | '+n:''))+(n?btn('resetFilters',L('Reset','Сбросить')):'')+'<small>'+list.length+' / '+data.profiles.filter(matches).length+'</small></div>'+rows(list,'profiles')
 }
 function art(n){
 const src=data.images?.[n]
@@ -178,30 +263,35 @@ return '<div class="art">'+I(/kinetic|gem/i.test(n)?'gem':'box')+(typeof src==='
 // HIDDEN: return '<span class="tag" style="color:'+(({Inscribed:'#ffab63',Autographed:'#6ae4a2',Corrupted:'#ff797d',Standard:'#73cdff'})[q]||'#cdaaff')+'">'+esc(q)+'</span>'+esc(String(n).startsWith(q+' ')?String(n).slice(q.length+1):n)
 // HIDDEN: }
 // HIDDEN: function rows(xs,k){
-// HIDDEN: return xs.map(x=>btn('item:'+k+':'+data[k].indexOf(x),art(x.name)+'<div class="grow">'+tagged(x.name,quality(x))+(x.hero&&x.hero!=='?'?'<small>'+esc(x.hero)+'</small>':'')+'<small>'+account(x.a)+' · '+esc(kinds[x.kind]||x.kind||x.status||L('Listed','Выставлен'))+(x.active===false?' · '+L('Off','Выкл'):'')+'</small>'+(x.filter?'<small>'+esc(x.filter)+'</small>':'')+'</div><div class="end">'+(x.price!=null?money(x.price):'')+'<small>'+(x.target?'→ '+money(x.target):x.net!=null?money(x.net):time(x.at))+'</small></div>','entry')).join('')||'<div class="box muted">'+L('Nothing to show yet','Пока пусто')+'</div>'
+// HIDDEN: return xs.map(x=>btn('item:'+k+':'+data[k].indexOf(x),art(x.name)+'<div class="grow">'+tagged(x.name,quality(x))+(x.hero&&x.hero!=='?'?'<small>'+esc(x.hero)+'</small>':'')+'<small>'+account(x.a)+' | '+esc(kinds[x.kind]||x.kind||x.status||L('Listed','Выставлен'))+(x.active===false?' | '+L('Off','Выкл'):'')+'</small>'+(x.filter?'<small>'+esc(x.filter)+'</small>':'')+'</div><div class="end">'+(x.price!=null?money(x.price):'')+'<small>'+(x.target?'→ '+money(x.target):x.net!=null?money(x.net):time(x.at))+'</small></div>','entry')).join('')||'<div class="box muted">'+L('Nothing to show yet','Пока пусто')+'</div>'
 // HIDDEN: }
 function badges(x){
  const gem=x.gem||/^Kinetic:/.test(x.name)
-// HIDDEN:  const values=[gem?'Gem':'Item',gem?'':quality(x),x.hero,...(x.tags||[]).filter(v=>!gem||v!=='Inscribed')].filter(v=>v&&!['Other','?','Misc','обычный','обычное'].includes(v))
+// HIDDEN: // HIDDEN:  const values=[gem?'Gem':'Item',gem?'':quality(x),x.hero,...(x.tags||[]).filter(v=>!gem||v!=='Inscribed')].filter(v=>v&&!['Other','?','Misc','обычный','обычное'].includes(v))
+// HIDDEN:  const values=[gem?'Gem':'Item',gem?'':quality(x),x.hero,...(x.tags||[]).map(cleanTag).filter(v=>!gem||v!=='Inscribed')].filter(v=>v&&!['Other','?','Misc','обычный','обычное'].includes(v))
+// HIDDEN:  const values=[gem?'':quality(x),x.hero,gem?'Gem':'Item',...(x.tags||[]).filter(v=>!gem||v!=='Inscribed')].filter(v=>v&&!['Other','?','Misc','обычный','обычное'].includes(v))
  const values=[gem?'':quality(x),x.hero,gem?'Gem':'Item',...(x.tags||[]).filter(v=>!gem||v!=='Inscribed')].filter(v=>v&&!['Other','?','Misc','обычный','обычное'].includes(v))
  return '<div class="badges">'+[...new Set(values)].map(v=>'<span class="'+esc(v)+'">'+esc(v)+'</span>').join('')+'</div>'
 }
 function rows(xs,k){
  return xs.map(x=>{
- const status=k==='lots'?L('Listed','Выставлен'):k==='profiles'?typeName(x)+(x.active?'':' · '+L('Profile off','Профиль выключен')):k==='offers'?x.status==='running'?x.phase:x.status:x.kind
- return btn('item:'+k+':'+data[k].indexOf(x),art(x.name)+'<div class="grow"><div class="between"><strong class="flag">'+esc(status)+'</strong><strong>'+account(x.a)+'</strong></div><b>'+esc(x.name)+'</b>'+badges(x)+(x.filter?'<small>'+esc(x.filter)+'</small>':'')+'<div class="priceLine">'+(x.price!=null?money(x.price):'')+(x.target?' → '+money(x.target):x.net!=null?' ('+money(x.net)+')':'')+(x.at?'<small>'+time(x.at)+'</small>':'')+'</div></div>','entry')
+ const status=k==='lots'?L('Listed','Выставлен'):k==='profiles'?typeName(x)+(x.active?'':' | '+L('Profile off','Профиль выключен')):k==='offers'?x.status==='running'?x.phase:x.status:x.kind
+// HIDDEN:  return btn('item:'+k+':'+data[k].indexOf(x),art(x.name)+'<div class="grow"><div class="between"><strong class="flag">'+esc(status)+'</strong><strong>'+account(x.a)+'</strong></div><b>'+esc(x.name)+'</b>'+badges(x)+(x.filter?'<small>'+esc(x.filter)+'</small>':'')+'<div class="priceLine">'+(x.price!=null?money(x.price):'')+(x.target?' → '+money(x.target):x.net!=null?' ('+money(x.net)+')':'')+(x.at?'<small>'+time(x.at)+'</small>':'')+'</div></div>','entry')
+ return btn('item:'+k+':'+data[k].indexOf(x),art(x.name)+'<div class="grow"><div class="between"><strong class="flag">'+esc(status)+'</strong></div><b>'+esc(x.name)+'</b>'+badges(x)+(x.filter?'<small>'+esc(x.filter)+'</small>':'')+'<div class="priceLine">'+(x.price!=null?money(x.price):'')+(x.target?' → '+money(x.target):x.net!=null?' ('+money(x.net)+')':'')+(x.at?'<small>'+time(x.at)+'</small>':'')+'</div></div>','entry')+(k==='lots'?steamLink(x):'')
  }).join('')||'<div class="emptyState">'+L('Nothing here yet','Здесь пока пусто')+'</div>'
 }
 function accessGuide(){return '<div class="groupBox">'+L('View only. To allow changes on this phone, open MOBILE.bat on your PC, select 6 and enter YES. This allows real relists.','Только просмотр. Чтобы разрешить этому телефону менять профили и перевыставлять лоты, открой MOBILE.bat на ПК, выбери 6 и введи YES.')+'</div>'}
 
-// HIDDEN: function modal(title,body){$('sheet').innerHTML='<div class="between"><h3>'+title+'</h3>'+round('close','close',L('Close','Закрыть'))+'</div>'+body;if(!$('sheet').open)$('sheet').showModal()}
-function modal(title,body){$('sheet').innerHTML='<div class="between"><h3>'+title+'</h3>'+round('close','close',L('Close','Закрыть'))+'</div>'+body;dialog.scrollTop=0;enhanceChoices();if(!$('sheet').open)$('sheet').showModal()}
+// HIDDEN: function modal(title,body){openMarker=null;$('sheet').innerHTML='<div class="between"><h3>'+title+'</h3>'+round('close','close',L('Close','Закрыть'))+'</div>'+body;if(!$('sheet').open)$('sheet').showModal()}
+function modal(title,body){openMarker=null;$('sheet').innerHTML='<div class="between"><h3>'+title+'</h3>'+round('close','close',L('Close','Закрыть'))+'</div>'+body;dialog.scrollTop=0;enhanceChoices();if(!$('sheet').open)$('sheet').showModal()}
 function inspect(k,i){
 const x=data[k][i]
-// HIDDEN: let h='<p>'+account(x.a)+' · '+esc(x.filter||x.status||x.kind||'')+'</p>'
+// HIDDEN: let h='<p>'+account(x.a)+' | '+esc(x.filter||x.status||x.kind||'')+'</p>'
 if(k==='offers'&&x.marker)sendNote({op:'seen',key:x.marker}).catch(()=>{})
-let h='<div class="groupBox"><div class="between"><b>'+account(x.a)+'</b><span class="flag">'+esc(k==='profiles'?typeName(x):x.status||x.kind||L('Listed','Выставлен'))+'</span></div>'+badges(x)+'</div>'
-if(x.heading)h+='<b>'+esc(x.heading)+'</b>'
+// HIDDEN: let h='<div class="groupBox"><div class="between"><b>'+account(x.a)+'</b><span class="flag">'+esc(k==='profiles'?typeName(x):x.status||x.kind||L('Listed','Выставлен'))+'</span></div>'+badges(x)+'</div>'
+let h=k==='offers'?'<div class="between"><b>'+esc(brief(x))+'</b><span class="phase hot">'+esc(stage(x))+'</span></div>':k==='profiles'?'<small>'+esc(typeName(x))+'</small>':''
+// HIDDEN: if(x.heading)h+='<b>'+esc(x.heading)+'</b>'
+if(k==='offers'&&x.detail&&x.status==='requote')h+='<p>'+L('New recommendation. Your listing is unchanged.','Новая цена на рассмотрение. Лот пока без изменений.')+'</p>'
 // HIDDEN: if(x.at)h+=line(L('Updated','Обновлено'),time(x.at))
 if(k!=='profiles'&&x.at)h+=line(L('Updated','Обновлено'),time(x.at))
 // HIDDEN: if(x.price!=null)h+=line(k==='profiles'?(x.kind==='sell'?L('Floor','Минимум'):L('Limit','Лимит')):L('Buyer pays','Платит покупатель'),money(x.price))
@@ -210,9 +300,9 @@ if(x.net!=null)h+=line(L('You receive','К получению'),money(x.net))
 if(x.target)h+=line(L('Proposed','Предложено'),money(x.target))
 if(k==='profiles'){
 // HIDDEN: h+=line(L('Profile','Профиль'),'#'+x.id)+line(L('Interval','Интервал'),(x.interval%60===0?x.interval/60+L(' h',' ч'):x.interval+L(' min',' мин')))
-h+='<div class="metrics"><div><small>'+(x.kind==='sell'?L('Minimum sale price','Минимальная цена продажи'):L('Price limit','Лимит цены'))+'</small><b>'+money(x.price)+'</b></div><div><small>'+L('Check every','Интервал проверок')+'</small><b>'+(x.interval%60===0?x.interval/60+L(' h',' ч'):x.interval+L(' min',' мин'))+'</b></div></div><small>'+L('Last check','Проверка')+' · '+fmtDate(x.at)+'</small>'
+h+='<div class="metrics"><div><small>'+(x.kind==='sell'?L('Minimum sale price','Минимальная цена продажи'):L('Price limit','Лимит цены'))+'</small><b>'+money(x.price)+'</b></div><div><small>'+L('Check every','Интервал проверок')+'</small><b>'+(x.interval%60===0?x.interval/60+L(' h',' ч'):x.interval+L(' min',' мин'))+'</b></div></div><small>'+L('Last check','Проверка')+' | '+fmtDate(x.at)+'</small>'
 if(x.kinetic)h+=line('Kinetic','≥ '+x.kinetic)
-// HIDDEN: if(x.book?.length)h+='<h2>'+L('Steam positions','Позиции Steam')+'</h2><small>'+time(x.bookAt)+'</small>'+x.book.map(([mine,p],n)=>line('#'+(n+1),mine?'<span class="green">'+L('Yours','Твой')+' · '+money(p)+'</span>':money(p))).join('')+'</details>'
+// HIDDEN: if(x.book?.length)h+='<h2>'+L('Steam positions','Позиции Steam')+'</h2><small>'+time(x.bookAt)+'</small>'+x.book.map(([mine,p],n)=>line('#'+(n+1),mine?'<span class="green">'+L('Yours','Твой')+' | '+money(p)+'</span>':money(p))).join('')+'</details>'
 // Position details follow the controls.
 }
 // HIDDEN: modal(esc(x.name),h)
@@ -225,16 +315,23 @@ if(mode==='live'&&data.controls&&r){
  if(data.features>=381)h+='<details class="depth"><summary>'+L('Change check interval','Изменить интервал')+'</summary><label>'+L('Minutes','Минуты')+'<input id="minutes" inputmode="numeric" value="'+esc(r.interval)+'"></label>'+btn('do:interval',L('Save interval','Сохранить интервал'),'full cta')+'</details>'
  if(r.kind==='sell')h+='<details class="depth"><summary>'+L('Change minimum sale price','Изменить минимум продажи')+'</summary><label>'+L('Buyer pays at least, ₽','Покупатель платит не меньше, ₽')+'<input id="amount" inputmode="decimal" value="'+esc(r.price??'')+'"></label>'+btn('do:floor',L('Save minimum','Сохранить минимум'),'full cta')+'</details>'
  if(r.kind==='listings')h+='<select id="kin">'+[0,1,2,3,4,5].map(v=>'<option value="'+v+'" '+(v===(r.kinetic||0)?'selected':'')+'>'+(v?'Kinetic ≥ '+v:L('Off','Выкл'))+'</option>').join('')+'</select>'+btn('do:kinetic',L('Apply Kinetic','Применить Kinetic'),'full')
- }else if(k==='offers'&&x.actionable)h+=btn('do:relist',L('Relist','Перевыставить')+' · '+money(x.target),'full cta')+btn('do:keep',L('Keep price','Оставить цену'),'full')
+// HIDDEN:  }else if(k==='offers'&&x.actionable)h+=btn('do:relist',L('Relist','Перевыставить')+' | '+money(x.target),'full cta')+btn('do:keep',L('Keep price','Оставить цену'),'full')
+ }
 }
 // HIDDEN: modal('<div class="focusItem">'+art(x.name)+'<div>'+tagged(x.name,quality(x))+(x.hero&&x.hero!=='?'?'<small>'+esc(x.hero)+'</small>':'')+'</div></div>',h)
-if(mode==='live'&&data.controls&&k==='offers'&&x.actionable&&r&&data.features>=380)h+='<div class="groupBox"><label>'+L('Custom buyer price, ₽','Своя цена для покупателя, ₽')+'<input id="customPrice" inputmode="decimal"></label>'+btn('do:custom',L('Relist at my price','Перевыставить по своей цене'),'full')+'</div>'
+// HIDDEN: if(mode==='live'&&data.controls&&k==='offers'&&x.actionable&&r&&data.features>=380)h+='<div class="groupBox"><label>'+L('Custom buyer price, ₽','Своя цена для покупателя, ₽')+'<input id="customPrice" inputmode="decimal"></label>'+btn('do:custom',L('Relist at my price','Перевыставить по своей цене'),'full')+'</div>'
+if(k==='offers')h+='<div data-key="'+x.marker+'"><div class="offerActions">'+offerActions(x)+'</div></div>'
+if(mode==='live'&&data.controls&&k==='offers'&&x.status==='open'&&x.actionable&&r&&data.features>=380)h+='<div class="groupBox"><label>'+L('Custom buyer price, ₽','Своя цена для покупателя, ₽')+'<input id="customPrice" inputmode="decimal"></label>'+btn('do:custom',L('Relist at my price','Перевыставить по своей цене'),'full')+'</div>'
 if(!data.controls&&mode==='live'&&['profiles','offers'].includes(k))h+=accessGuide()
 // HIDDEN: modal('<div class="focusItem">'+art(x.name)+'<div><b>'+esc(x.name)+'</b></div></div>',h)
 h+=gemPanel(x)
 if(k==='profiles'||k==='lots')h+=positionPanel(x)
 if(!data.images?.[x.name])h+='<small>'+L('No Steam image yet. Check the item, then refresh.','Нет изображения Steam. Проверь предмет и обнови экран.')+'</small>'
-modal('<div class="focusItem">'+art(x.name)+'<div><b>'+esc(x.name)+'</b><small>'+esc(x.filter||'')+'</small></div></div>',h)
+// HIDDEN: modal('<div class="focusItem">'+art(x.name)+'<div><b>'+esc(x.name)+'</b><small>'+esc(x.filter||'')+'</small></div></div>',h)
+if(['lots','profiles'].includes(k))h+=steamLink(x)
+modal('<div class="focusItem">'+art(x.name)+'<div><b>'+esc(x.name)+'</b>'+badges(x)+'<small>'+esc(x.filter||'')+'</small></div></div>',h)
+openMarker=k==='offers'?x.marker:null
+if(openMarker)selected={r,x,token:saved()?.token}
 loadMemo(x)
 }
 let selected,sending=false,touch
@@ -263,30 +360,32 @@ document.addEventListener('touchend',async e=>{
  if(d>76){pull.textContent=L('Updating…','Обновление…');try{await refresh()}finally{pull.hidden=true}}
  pull.hidden=true
 })
-async function command(op,label){
+async function command(op,label,approved=false){
  if(sending||mode!=='live')return
  const {r,x,token}=selected,c=saved()
- if(!c||token!==c.token||!data.ticket)return alert(L('Reconnect','Переподключись'))
+ if(!c||token!==c.token||!data.ticket)return message(L('Reconnect','Переподключись'))
  let value=Math.round(x.target*100)||0,custom
  if(op==='custom'){
  const v=$('customPrice').value.trim().replace(',','.')
- if(!/^\d+([.]\d{1,2})?$/.test(v)||Number(v)<=0||Number(v)<r.price)return alert(L('Check price and floor','Проверь цену и минимум'))
- custom=Math.round(Number(v)*100);op='relist';label+=' · '+money(custom/100)
+ if(!/^\d+([.]\d{1,2})?$/.test(v)||Number(v)<=0||Number(v)<r.price)return message(L('Check price and floor','Проверь цену и минимум'))
+ custom=Math.round(Number(v)*100);op='relist';label+=' | '+money(custom/100)
  }
  if(op==='interval'){
   value=Number($('minutes').value)
-  if(!Number.isInteger(value)||value<1||value>10080)return alert(L('Enter 1–10080 minutes','Введи 1–10080 минут'))
-  label+=' · '+value+L(' min',' мин')
+  if(!Number.isInteger(value)||value<1||value>10080)return message(L('Enter 1–10080 minutes','Введи 1–10080 минут'))
+  label+=' | '+value+L(' min',' мин')
  }
  if(op==='floor'){
  const v=$('amount').value.trim().replace(',','.')
- if(!/^\d+(\.\d{1,2})?$/.test(v)||Number(v)<=0)return alert(L('Check price','Проверь цену'))
- value=Math.round(Number(v)*100);label+=' · '+money(value/100)
+ if(!/^\d+(\.\d{1,2})?$/.test(v)||Number(v)<=0)return message(L('Check price','Проверь цену'))
+ value=Math.round(Number(v)*100);label+=' | '+money(value/100)
  }
- if(op==='kinetic'){value=+$('kin').value;label+=' · '+$('kin').selectedOptions[0].textContent}
+ if(op==='kinetic'){value=+$('kin').value;label+=' | '+$('kin').selectedOptions[0].textContent}
  const who=id=>data.accounts.find(y=>y.id===id)?.name||id
- if(!confirm([who(r.a)+(['floor','interval'].includes(op)&&r.peer?' + '+who(r.peer):''),r.name,r.filter,label+'?'].filter(Boolean).join('\n')))return
- sending=true;pull.textContent=L('Sending…','Отправка…');pull.hidden=false;dialog.close()
+// HIDDEN:  if(!confirm([who(r.a)+(['floor','interval'].includes(op)&&r.peer?' + '+who(r.peer):''),r.name,r.filter,label+'?'].filter(Boolean).join('\n')))return
+ if(!approved&&!await askInline([who(r.a)+(['floor','interval'].includes(op)&&r.peer?' + '+who(r.peer):''),r.name,r.filter,label+'?'].filter(Boolean).join('\n')))return
+// HIDDEN:  sending=true;pull.textContent=L('Sending…','Отправка…');pull.hidden=false;dialog.close()
+ sending=true;pull.textContent=L('Sending…','Отправка…');pull.hidden=false;dialog.close();render()
  const watch=op==='relist'?setInterval(async()=>{if(!sending||busy)return;await refresh();if(!sending)return
  const active=data?.offers.find(y=>y.a===x.a&&y.lid===x.lid)
  if(active)pull.textContent=({queue:L('Queued','В очереди'),peer:L('Checking own lots','Проверка своих лотов'),check:L('Checking prices','Проверка цен'),relist:L('Relisting…','Перевыставление…')})[active.phase]||L('Waiting for Steam…','Ожидание Steam…')
@@ -294,20 +393,251 @@ async function command(op,label){
  try{
  const enc=new TextEncoder(),iv=crypto.getRandomValues(new Uint8Array(12))
  const key=await crypto.subtle.importKey('raw',Uint8Array.from(c.secret.match(/../g),h=>parseInt(h,16)),'AES-GCM',false,['encrypt'])
- const bytes=await crypto.subtle.encrypt({name:'AES-GCM',iv,additionalData:enc.encode('Flipper/action/1')},key,enc.encode(JSON.stringify({ticket:data.ticket,id:r.id,a:r.a,rev:r.rev,op,value,custom,card:x.card,revision:x.revision,lid:x.lid,price:x.price})))
- const response=await fetch('https://'+c.host+'/action',{method:'POST',headers:{Authorization:'Bearer '+token,'ngrok-skip-browser-warning':'1'},body:btoa(String.fromCharCode(...iv,...new Uint8Array(bytes))),cache:'no-store',credentials:'omit',redirect:'error',signal:AbortSignal.timeout(op==="relist"?180000:15000)})
- if([409,403].includes(response.status))alert(L('Action unavailable. Refreshing…','Действие недоступно. Обновляю…'))
+ const bytes=await crypto.subtle.encrypt({name:'AES-GCM',iv,additionalData:enc.encode('Flipper/action/1')},key,enc.encode(JSON.stringify({ticket:data.ticket,id:r.id,a:r.a,rev:r.rev,op,value,custom,targets:x.bulk,card:x.card,revision:x.revision,lid:x.lid,price:x.price})))
+ const response=await fetch('https://'+c.host+'/action',{method:'POST',headers:{Authorization:'Bearer '+token,'ngrok-skip-browser-warning':'1'},body:btoa(String.fromCharCode(...iv,...new Uint8Array(bytes))),cache:'no-store',credentials:'omit',redirect:'error',signal:AbortSignal.timeout(["relist","bulk"].includes(op)?180000:15000)})
+ if([409,403].includes(response.status))message(L('Action unavailable. Refreshing…','Действие недоступно. Обновляю…'))
  else if(!(response.ok&&(await response.json()).accepted))throw Error()
- else alert(L('Accepted by bot','Бот принял команду'))
- }catch{alert(L('Result unknown. Check Telegram before retrying.','Результат неизвестен. Перед повтором проверь Telegram.'))}
+// HIDDEN:  else message(L('Accepted by bot','Бот принял команду'))
+ else message(({resend:L('Reminder sent','Напоминание отправлено'),check:L('Check queued','Проверка в очереди'),keep:L('Price kept','Цена сохранена'),interval:L('Interval updated','Интервал изменён'),floor:L('Minimum updated','Минимум изменён')})[op]||L('Refreshing status…','Обновляем статус…'))
+ }catch{message(L('Result unknown. Check Telegram before retrying.','Результат неизвестен. Перед повтором проверь Telegram.'))}
  finally{clearInterval(watch);sending=false;pull.hidden=true;await refresh()}
 }
-let pendingPush=location.hash.match(/^#notice=(history|sold|bought|inbox|(?:edit\.)?\d+\.\d+)$/)?.[1]
+function soldAgo(ts,now=Date.now()/1000){
+ const days=Math.floor((now-ts)/86400)
+ if(days<1)return L('Less than a day ago','Меньше суток назад')
+ const n=days%100,k=days%10
+ const unit=n>=11&&n<=14?'дней':k===1?'день':k>=2&&k<=4?'дня':'дней'
+ return days+' '+L(days===1?'day ago':'days ago',unit+' назад')
+}
+function purchaseCard(x){
+ const source=x.kind==='buy_auto'?'AUTO-BUY':x.kind==='buy_btn'?L('Manual purchase','Ручная покупка'):'Steam Market'
+ const name=String(x.name).replaceAll('|','|')
+ const h='<section class="receipt"><div class="between"><strong>'+L('Purchased','Куплено')+'</strong><small>'+source+'</small></div><small>'+L('Total paid','Всего уплачено')+'</small><b>'+money(x.price)+'</b><div class="between"><span>'+L('Account','Аккаунт')+'</span><strong>'+account(x.a)+'</strong></div></section>'+
+ badges(x)+'<div class="metrics">'+(x.listed?'<div><small>'+L('Listed','Выставлен')+'</small><b>'+fmtDate(x.listed)+'</b></div>':'')+'<div><small>'+L('Purchased','Куплено')+'</small><b>'+fmtDate(x.at)+'</b></div></div>'+
+// HIDDEN:  (x.limit?'<p>'+esc(x.limit)+'</p>':'')+gemPanel(x)
+ (x.limit?'<p>'+esc(x.limit)+'</p>':'')+steamLink(x)+gemPanel(x)
+ modal('<div class="focusItem">'+art(x.name)+'<div><b>'+esc(name)+'</b><small>Dota 2</small></div></div>',h)
+ loadMemo(x)
+}
+async function purchaseById(id){
+ let item=data.history.find(y=>y.event===id&&['buy_auto','buy_btn'].includes(y.kind))
+ const token=saved()?.token
+ if(!item)try{
+  const result=await sealedPost('ledger',{ticket:data.ledgerTicket,op:'ledger',purchase:id})
+  if(token!==saved()?.token||dialog.open)return
+  data.ledgerTicket=result.ledgerTicket;item=result.purchase
+ }catch{}
+ if(item)purchaseCard(item)
+ else modal('Steam Flipper',L('Purchase unavailable. Refresh History.','Покупка недоступна. Обнови историю.'))
+}
+let draftPurchase=null
+function purchaseReview(x,confirming){
+ if(!x)return modal('Steam Flipper',L('Offer expired','Срок предложения истёк'))
+ draftPurchase={x,token:saved()?.token}
+ modal('<div class="focusItem">'+art(x.name)+'<div><b>'+esc(x.name)+'</b><small>'+esc(x.filter)+'</small></div></div>',
+ '<div class="metrics"><div><small>'+L('Account','Аккаунт')+'</small><b>'+account(x.a)+'</b></div><div><small>'+L('Total to pay','К оплате')+'</small><b>'+money(x.price)+'</b></div></div>'+
+// HIDDEN:  (mode==='live'&&data.controls?'<p>'+L('1/2 | Review purchase','1/2 | Проверь покупку')+'</p>'+
+ steamLink(x)+(mode==='live'&&data.controls?'<p>'+L('1/2 | Review purchase','1/2 | Проверь покупку')+'</p>'+
+ btn(confirming?'confirmPurchase':'reviewPurchase',confirming?L('Confirm purchase','Подтвердить покупку')+' | '+money(x.price):L('Buy','Купить'),'cta full')+btn('close',L('Cancel','Отмена'),'full'):accessGuide()))
+}
+async function confirmPurchase(b){
+ if(sending||!draftPurchase)return
+ const {x,token}=draftPurchase
+ if(!token||saved()?.token!==token||mode!=='live'||!data.controls||!data.buys?.some(y=>y.ref===x.ref&&y.price===x.price&&y.a===x.a))return purchaseReview(null)
+ draftPurchase=null;sending=true;b.disabled=true;b.textContent=L('2/2 | Checking Steam…','2/2 | Проверка Steam…')
+ let result='unknown'
+ try{
+  result=(await sealedPost('action',{op:'confirmPurchase',ticket:data.ticket,ref:x.ref,account:x.a,cents:Math.round(x.price*100)})).result
+ }catch{}
+ finally{sending=false}
+ const states={done:L('Purchased','Куплено'),gone:L('Listing unavailable','Лот недоступен'),already:L('Already purchased','Уже куплено'),wait:L('Confirm in Steam Guard','Подтверди в Steam Guard'),busy:L('Purchase already in progress','Покупка уже выполняется'),expired:L('Offer expired','Предложение истекло'),fail:L('Purchase failed. Check Steam history.','Ошибка покупки. Проверь историю Steam.')}
+ const msg=states[result]||L('Result unknown. Check Steam before retrying.','Результат неизвестен. Проверь Steam до повтора.')
+ if(b.isConnected&&dialog.open)modal(esc(x.name),'<p>'+msg+'</p>'+btn('close','OK','cta full'))
+ else message(msg)
+ await refresh()
+}
+const inboxAccounts=new Set()
+let inlinePlan=null,openMarker=null,confirmedPush=null,syncNotice=false,dragLot=null
+dialog.addEventListener('close',()=>{if(!dialog.open)openMarker=null})
+const pendingCount=()=>[...(data?.buys||[]),...(data?.offers||[]).filter(x=>x.actionable||x.status==='waiting')].length
+const belongs=x=>!inboxAccounts.size||inboxAccounts.has(x.a)
+const isCounter=x=>!/^Kinetic\b/i.test(x.name)&&(x.kind==='counter'||x.gem&&/^Inscribed\b/i.test(x.name))
+const cleanTag=t=>/^rare kinetic gem$/i.test(t)?'':t.replace(/\s+wearable$/i,'').replaceAll('·','|')
+const brief=x=>String(x.heading||x.kind||'Relist').split('[')[0].split(':')[0].replace(/[📦🚨⚠️]/gu,'').replaceAll('·','|').trim()||'Relist'
+const stage=x=>({open:L('Review price','Проверь цену'),running:({peer:L('Checking own lots','Проверка лотов'),check:L('Checking prices','Проверка цен'),relist:L('Relisting','Перевыставление')})[x.phase]||L('In progress','В работе'),waiting:'Steam Guard',requote:L('Price changed','Цена изменилась'),submitted:L('Verifying listing','Проверка лота'),ack:L('Verifying Steam','Сверка со Steam'),unverified:L('Not verified','Нет подтверждения')})[x.status]||L('Check Steam','Проверь Steam')
+function message(text){
+ let host=$('feedbackToast')||document.createElement('div')
+ host.id='feedbackToast';host.setAttribute('role','status');host.textContent=text
+ ;(document.querySelector('dialog[open]#reportPane')||document.querySelector('dialog[open]')||document.body).append(host)
+ clearTimeout(host.timer);host.timer=setTimeout(()=>host.remove(),4200)
+}
+function steamLink(x,guard=false){
+ const u=new URL('https://steamcommunity.com/market/listings/570/'+encodeURIComponent(x.name))
+ if(x.filter){u.searchParams.set('appid','570');u.searchParams.set('q',x.filter)}
+ if(/^\d+$/.test(x.linkId||x.lid||'')&&(!x.status||x.status==='open'||x.status==='requote'||x.linkId))u.searchParams.set('detail',x.linkId||x.lid)
+ const link=guard?(/^https:\/\/(?:steamcommunity\.com|(?:store|help)\.steampowered\.com)\//.test(data.confirmUrl)?data.confirmUrl:'https://steamcommunity.com/market/'):u.href
+ return '<a class="steamBtn '+(guard?'guard':'')+'" rel="noopener noreferrer" target="_blank" href="'+esc(link)+'">'+I(guard?'shield':'external')+L(guard?'Confirm in Steam':'Open in Steam',guard?'Подтвердить в Steam':'Открыть в Steam')+'</a>'
+}
+function offerActions(x){
+ const key=x.marker
+ const bulk=Object.keys(x.bulk||{}).length
+ const hit=(op,title,style)=>btn('offer/'+op+'/'+key,title,style)
+ if(sending)return '<div class="working">'+L('Processing…','Выполняется…')+'</div>'
+// HIDDEN:  if(inlinePlan?.key===key)return '<div class="step"><b>'+esc(inlinePlan.label)+'</b><div class="row">'+hit('yes',L('Confirm','Подтвердить'),'approve')+hit('no',L('Cancel','Отмена'),'decline')+'</div></div>'
+ if(inlinePlan&&inlinePlan.key===key)return '<div class="step"><b>'+esc(inlinePlan.label)+'</b><div class="row">'+hit('yes',L('Confirm','Подтвердить'),'approve')+hit('no',L('Cancel','Отмена'),'decline')+'</div></div>'
+ let html=''
+ if(x.status==='waiting')html+=steamLink(x,true)+(data.controls&&data.features>=382?hit('resend',L('Resend','Повторить уведомление'),'secondary'):'')
+ if(x.actionable&&mode==='live'&&data.controls&&key){
+  if(bulk)html+=hit('bulk',L('Relist all','Все лоты')+' × '+bulk,'approve')
+  html+=hit('relist',L('Relist','Перевыставить')+' '+money(x.target),'relist')
+  if(x.status==='open')html+=hit('keep',L('Keep price','Оставить цену'),'keep')
+ }
+ return '<div class="lotButtons">'+html+steamLink(x)+'</div>'
+}
+function offerBox(x){
+ const hot=x.actionable||x.status==='waiting'
+ return '<article class="offerBox" data-key="'+x.marker+'">'+btn('item:offers:'+data.offers.indexOf(x),
+ '<div class="between"><strong>'+esc(brief(x))+'</strong><span class="phase '+(hot?'hot':'')+'">'+esc(stage(x))+'</span></div>'+
+ '<div class="quote">'+money(x.price)+' → <b>'+money(x.target)+'</b></div><div class="product">'+art(x.name)+'<div class="grow"><b>'+esc(x.name)+'</b>'+badges(x)+(x.filter?'<small>'+esc(x.filter)+'</small>':'')+'</div></div><small>'+fmtDate(x.at)+'</small>','openLot')+
+ '<div class="offerActions">'+offerActions(x)+'</div></article>'
+}
+function inboxRows(offers){
+ const list=tab===2?data.offers.filter(belongs):offers
+ const buys=(data.buys||[]).filter(tab===2?belongs:matches)
+ const needs=list.filter(x=>x.actionable||x.status==='waiting'),rest=list.filter(x=>!needs.includes(x))
+ let h=buys.map(x=>'<article class="offerBox">'+rows([x],'buys')+'<div class="lotButtons">'+(data.controls?btn('quickBuy:'+x.ref,L('Buy','Купить')+' '+money(x.price),'approve'):'')+steamLink(x)+'</div></article>').join('')
+ if(needs.length||h)h='<h2>'+L('Decisions','К подтверждению')+'</h2>'+h+needs.map(offerBox).join('')
+ if(rest.length)h+='<h2>'+L('Tracking progress','Статус операций')+'</h2>'+rest.map(offerBox).join('')
+ return h||'<p class="emptyState">'+(err?L('Reconnect to refresh','Нет связи с ПК'):busy?L('Checking…','Проверяем…'):L('All caught up','Нет новых действий'))+'</p>'
+}
+function updateActionRow(x){
+ for(const el of document.querySelectorAll('[data-key="'+x.marker+'"] .offerActions'))el.innerHTML=offerActions(x)
+}
+async function offerAction(op,key,viaPush=false){
+ if(sending)return
+ const x=data.offers.find(y=>y.marker===key)
+ if(!x||!data.controls||mode!=='live'||err)return message(L('Refresh to check this offer','Обнови предложение'))
+ if(op==='no'){inlinePlan=null;updateActionRow(x);return}
+ const r=data.profiles.find(y=>y.id===x.rid&&y.a===x.a)
+ if(!r)return message(L('Profile unavailable','Профиль недоступен'))
+ if(!viaPush&&op!=='yes'&&op!=='resend'){
+  const label=op==='keep'?L('Keep','Оставить')+' '+money(x.price):L('Relist','Перевыставить')+' '+money(x.target)+(op==='bulk'?' × '+Object.keys(x.bulk).length:'')
+  inlinePlan={op,key,label:label+' ['+data.accounts.find(a=>a.id===x.a)?.name+']?'}
+  render();updateActionRow(x);return
+ }
+ if(op==='yes'){
+  if(inlinePlan?.key!==key)return
+  op=inlinePlan.op
+ }
+ if(!['relist','keep','resend','bulk'].includes(op)||op==='bulk'&&!Object.keys(x.bulk||{}).length)return
+ inlinePlan=null;selected={r,x,token:saved()?.token}
+ return command(op,op,true)
+}
+function askInline(label){
+ return new Promise(resolve=>{
+  const slot=document.createElement('section')
+  slot.className='step';slot.innerHTML='<b>'+esc(label)+'</b><div class="row"><button class="approve">'+L('Confirm','Подтвердить')+'</button><button class="decline">'+L('Cancel','Отмена')+'</button></div>'
+  const old=Array.from(dialog.querySelectorAll('button[data-a^="do:"]'))
+  old.forEach(b=>b.disabled=true)
+  const finish=ok=>{dialog.removeEventListener('close',cancel);slot.remove();old.forEach(b=>b.disabled=false);resolve(ok)}
+  const cancel=()=>finish(false)
+  dialog.addEventListener('close',cancel,{once:true})
+  slot.querySelector('.approve').onclick=()=>finish(true);slot.querySelector('.decline').onclick=cancel
+  dialog.append(slot);slot.scrollIntoView({block:'nearest'})
+ })
+}
+async function monthly(){
+ modal('Monthly Moves','<section id="monthData">'+L('Loading…','Загрузка…')+'</section>')
+ const target=$('monthData')
+ try{
+  const result=await sealedPost('ledger',{ticket:data.ledgerTicket,op:'ledger',monthly:true})
+  data.ledgerTicket=result.ledgerTicket
+  target.innerHTML=result.monthly.map(x=>'<details class="depth"><summary>'+esc(x.name)+'<span>'+(x.delta==null?L('Low data','Мало данных'):(x.delta>0?'+':'')+(100*x.delta).toFixed(1)+'%')+'</span></summary>'+x.series.filter(r=>r[2]).reverse().map(([month,p,,qty])=>line(month+' | × '+qty,money(p))).join('')+'</details>').join('')||L('No price history','Нет данных о ценах')
+ }catch{target.textContent=L('Connect desktop 3.82','Подключи бота 3.82')}
+}
+function syncStatus(){
+ if(!data||mode!=='live'||err)return
+ const count=pendingCount()
+ if(navigator.setAppBadge)(count?navigator.setAppBadge(count):navigator.clearAppBadge()).catch(()=>{})
+ if(navigator.serviceWorker)navigator.serviceWorker.getRegistration().then(async reg=>{
+  const live=new Set([...data.offers.map(x=>'offer.'+x.marker),...(data.buys||[]).map(x=>'buy.'+x.ref)])
+  for(const n of await reg?.getNotifications()||[]){
+   const id=n.data?.notice||''
+   if(/^SOLD\b/.test(n.title)||(/^(offer|buy)\./.test(id)&&!live.has(id))||(id==='inbox'&&!count))n.close()
+  }
+ }).catch(()=>{})
+ if(openMarker&&dialog.open&&!sending){
+  const found=data.offers.find(y=>y.marker===openMarker)
+  if(!found){
+   const old=selected?.x
+   const i=data.offers.findIndex(x=>x.lid===old?.lid&&x.a===old?.a)
+   if(i>=0)inspect('offers',i)
+   else {dialog.close();message(L('Offer updated','Предложение обновилось'))}
+  }else updateActionRow(found)
+ }
+}
+function adaptReport(){
+ const box=$('reportPane'),vv=window.visualViewport
+ if(!vv||!box.open)return
+ box.style.top=(vv.offsetTop+8)+'px';box.style.maxHeight=Math.max(150,vv.height-16)+'px'
+}
+window.visualViewport?.addEventListener('resize',adaptReport)
+window.visualViewport?.addEventListener('scroll',adaptReport)
+document.addEventListener('touchstart',e=>{
+// HIDDEN:  const card=e.target.closest('.offerBox[data-key]')
+ const card=e.target.closest?.('.offerBox[data-key]')
+ dragLot=card&&e.touches.length===1?[card,e.touches[0].clientX,e.touches[0].clientY]:null
+},{passive:true})
+document.addEventListener('touchend',e=>{
+ if(!dragLot)return
+ const [card,x,y]=dragLot;dragLot=null
+ const dx=e.changedTouches[0].clientX-x
+ if(Math.abs(dx)<78||Math.abs(e.changedTouches[0].clientY-y)>35||sending)return
+ const i=data.offers.findIndex(v=>v.marker===card.dataset.key)
+ if(i<0)return
+ if(dx>0)return inspect('offers',i)
+ const xOffer=data.offers[i],p=data.profiles.findIndex(v=>v.id===xOffer.rid&&v.a===xOffer.a)
+ if(p>=0)inspect('profiles',p)
+},{passive:true})
+
+function buyRows(offers){
+ const buys=(data.buys||[]).filter(matches)
+ return (buys.length?rows(buys,'buys'):'')+(offers.length||!buys.length?rows(offers,'offers'):'')
+}
+function trends(host,memo){
+ const {sales,reviews=[],targets=[],changes=[]}=memo
+ const div=document.createElement('section')
+ div.className='analysisGem'
+ div.innerHTML=reviews.map(v=>'<div class="saleReview">'+esc(v.count)+' | '+v.days+L(' days listed',' дн. в продаже')+'<br>'+money(v.net/100)+' → '+money(v.target/100)+' (−5%)</div>').join('')+
+ '<details><summary>'+L('Price analysis','Аналитика цен')+'</summary><small>'+L('Net amounts. Sales over 14 days. Suggestions do not change Steam listings.','Суммы после комиссии. Продажи за 14 дней. Рекомендации не меняют лоты.')+'</small><input type="search" inputmode="numeric" placeholder="'+L('Counter','Счётчик')+'"><div class="timeline"></div></details>'
+ const labels={review:L('Review −5%','Снизить на 5%'),saved:L('Memo saved','Памятка'),recommended:L('Recommended','Рекомендация'),listed:L('Listed','Выставлен'),sold:L('Sold','Продано')}
+ const events=[...changes,...sales.map(([stat,at,net,duration,asset])=>({stat,at,net,event:'sold',duration,asset}))].sort((a,b)=>b.at-a.at)
+ const search=div.querySelector('input')
+ const show=()=>{
+  const selected=v=>!search.value||String(v)===search.value.trim()
+  div.querySelector('.timeline').innerHTML=targets.filter(([n])=>selected(n)).map(([n,p])=>line(n+' | '+labels.recommended,money(p/100))).join('')+events.filter(x=>selected(x.stat)).map(x=>'<article><div class="between"><b>'+esc(x.stat)+' | '+labels[x.event]+'</b><strong>'+(x.net==null?L('Removed','Удалено'):money(x.net/100))+'</strong></div><small>'+(x.event==='sold'?soldAgo(x.at)+' | ':'')+fmtDate(x.at)+(x.duration!=null?' | '+(x.duration/3600).toFixed(1)+L(' h to sell',' ч до продажи'):'')+(x.stage?' | '+x.stage+L(' days',' дн.'):'')+(x.asset?' | #'+esc(x.asset):'')+'</small></article>').join('')||'<p>'+L('No data','Нет данных')+'</p>'
+ }
+ search.oninput=show;div.querySelector('details').ontoggle=show
+ host.append(div)
+}
+
+let pendingPush=location.hash.match(/^#notice=(history|sold|bought|inbox|(?:(?:relist|bulk)\.)?offer\.[0-9a-f]{24}|purchase\.\d+|buy\.[a-f0-9]{24}|(?:edit\.)?\d+\.\d+)$/)?.[1]
 if(pendingPush)history.replaceState(null,'',location.pathname)
 function openPush(){
  if(!pendingPush||mode!=='live'||dialog.open||sending)return
 // HIDDEN:  const id=pendingPush;pendingPush=null;acct=0;tab=id==='history'?4:2;if(tab===4){historyView='trades';ledger=baseLedger();book=null}render(true)
  const edit=pendingPush.startsWith('edit.'),id=pendingPush.replace(/^edit[.]/,'');pendingPush=null;acct=0;tab=['history','sold','bought'].includes(id)?4:2
+ if(id==='inbox')inboxAccounts.clear()
+ if(id.includes('offer.')){
+  const key=id.split('.').pop(),i=data.offers.findIndex(x=>x.marker===key)
+  inboxAccounts.clear();render(true)
+  if(i<0){confirmedPush=null;return}
+  if(id.startsWith('offer.'))return inspect('offers',i)
+  const execute=confirmedPush===id;confirmedPush=null
+  return offerAction(id.split('.')[0],key,execute)
+ }
+ if(id.startsWith('purchase.')){tab=0;render();return purchaseById(+id.slice(9))}
+ if(id.startsWith('buy.')){render();return purchaseReview(data.buys?.find(x=>x.ref===id.slice(4)),true)}
  if(tab===4){historyView='trades';ledger=baseLedger();if(id!=='history')ledger.kind=id;book=null}render(true)
  if(tab===2&&id!=='inbox'){
  const i=data.offers.findIndex(x=>x.a+'.'+x.lid===id)
@@ -316,7 +646,11 @@ function openPush(){
  }
 }
 navigator.serviceWorker?.addEventListener('message',e=>{
- if(e.data?.notice&&/^(history|sold|bought|inbox|(?:edit\.)?\d+\.\d+)$/.test(e.data.notice)){pendingPush=e.data.notice;refresh()}
+ if(e.data?.notice&&/^(history|sold|bought|inbox|(?:(?:relist|bulk)\.)?offer\.[0-9a-f]{24}|purchase\.\d+|buy\.[a-f0-9]{24}|(?:edit\.)?\d+\.\d+)$/.test(e.data.notice)){
+ if(e.source!==navigator.serviceWorker.controller)return
+ if(dialog.open&&!sending&&!$('reportPane').open)dialog.close()
+ pendingPush=e.data.notice;confirmedPush=e.data.execute?pendingPush:null;refresh()
+ }
 })
 async function pushSetup(b){
  if(b.disabled||mode!=='live'||!data?.pushKey)return
@@ -344,16 +678,20 @@ async function pushSetup(b){
  finally{b.disabled=false;refresh()}
 }
 // HIDDEN: const baseLedger=()=>({page:0,kind:'',category:'',sort:'-at',query:'',from:'',to:''})
-paths.filter='M3 6h6m4 0h8M3 12h11m4 0h3M3 18h3m4 0h11M9 4v4h4V4zM14 10v4h4v-4zM6 16v4h4v-4z'
+paths.filter='M3 4H21L14 12V18L10 21V12ZM6 7H18'
+paths.settings='M12 2L21 7V17L12 22L3 17V7ZM3 7l5 3m8 0 5-3m-9 9v6M12 8a4 4 0 1 0 0 8a4 4 0 1 0 0-8'
+paths.external='M14 4h6v6m0-6L10 14m-1-9H4v15h15v-5'
+paths.shield='M12 2L3 6v5q1 7 9 11 8-4 9-11V6ZM8 12l3 3 5-6'
 const recentTitle=()=>L('Recent checks','Последние проверки')
 const day14=()=>{const d=new Date();d.setDate(d.getDate()-13);return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')}
 function positionPanel(x){
  const list=data.lots.filter(y=>y.a===x.a&&y.name===x.name)
  const ranks=(x.book||[]).flatMap(([mine],i)=>mine?['#'+(i+1)]:[])
  const summary=ranks.length?ranks.join(', '):L('No verified rank','Позиция не подтверждена')
- const lots=list.map(y=>line(money(y.price),y.net!=null?money(y.net):'—')).join('')
- return '<section class="mine"><b>'+L('My listings','Мои лоты')+' · '+list.length+'</b><small>'+L('All variants on this account · Buyer pays / You receive','Все варианты на аккаунте · Цена / К получению')+'</small>'+lots+'</section>'+
- '<details class="depth"><summary>Steam positions <span>'+summary+'</span></summary><small>'+L('Market snapshot','Снимок рынка')+' · '+time(x.bookAt)+'</small>'+(x.book||[]).map(([mine,p],n)=>line('#'+(n+1),mine?'<span class="green">'+L('Yours','Твой')+' · '+money(p)+'</span>':money(p))).join('')+'</details>'
+// HIDDEN:  const lots=list.map(y=>line(money(y.price),y.net!=null?money(y.net):'—')).join('')
+ const lots=list.map(y=>line(money(y.price),y.net!=null?money(y.net):'—')+steamLink(y)).join('')
+ return '<section class="mine"><b>'+L('My listings','Мои лоты')+' | '+list.length+'</b><small>'+L('All variants on this account | Buyer pays / You receive','Все варианты на аккаунте | Цена / К получению')+'</small>'+lots+'</section>'+
+ '<details class="depth"><summary>Steam positions <span>'+summary+'</span></summary><small>'+L('Market snapshot','Снимок рынка')+' | '+time(x.bookAt)+'</small>'+(x.book||[]).map(([mine,p],n)=>line('#'+(n+1),mine?'<span class="green">'+L('Yours','Твой')+' | '+money(p)+'</span>':money(p))).join('')+'</details>'
 }
 function enhanceChoices(){
  for(const el of dialog.querySelectorAll('.choices select')){
@@ -377,7 +715,7 @@ function enhanceChoices(){
  }
 }
 function gemPanel(x){
- return x.gem||x.kind==='counter'||/^Kinetic:/.test(x.name)?'<section class="mine"><b>'+L('Counter price guide','Памятка по счётчикам')+'</b><small>'+L('Net proceeds · last 14 days · this account','После комиссии · 14 дней · этот аккаунт')+'</small><div id="gemMemo"></div></section>':''
+ return isCounter(x)?'<section class="mine"><b>'+L('Counter price guide','Памятка по счётчикам')+'</b><small>'+L('Net proceeds | last 14 days | this account','После комиссии | 14 дней | этот аккаунт')+'</small><div id="gemMemo"></div></section>':''
 }
 async function loadMemo(x){
  const host=$('gemMemo')
@@ -391,7 +729,8 @@ async function loadMemo(x){
   data.ledgerTicket=result.ledgerTicket
   if(!host.isConnected)return
   const {sales,rows,rev}=result.memo
-  host.innerHTML='<div class="pair"><b>'+L('Counter','Счётчик')+'</b><b>'+L('Suggested ₽','Рекомендую ₽')+'</b></div><div id="memoRows"></div><div class="row">'+btn('memoAdd',L('+ Row','+ Строка'))+btn('memoCalc',L('Calculate','Рассчитать'))+btn('memoSave',L('Save','Сохранить'),'cta')+'</div><small role="status"></small><details><summary>'+L('Verified sales','Проверенные продажи')+' · '+sales.length+'</summary>'+sales.map(([n,t,p])=>line(n+' · '+fmtDate(t),money(p/100))).join('')+'</details>'
+  host.innerHTML='<div class="pair"><b>'+L('Counter','Счётчик')+'</b><b>'+L('Suggested ₽','Рекомендую ₽')+'</b></div><div id="memoRows"></div><div class="row">'+btn('memoAdd',L('+ Row','+ Строка'))+btn('memoCalc',L('Calculate','Рассчитать'))+btn('memoSave',L('Save','Сохранить'),'cta')+'</div><small role="status"></small><details><summary>'+L('Verified sales','Проверенные продажи')+' | '+sales.length+'</summary>'+sales.map(([n,t,p])=>line(n+' | '+soldAgo(t)+'<small>'+fmtDate(t)+'</small>',money(p/100))).join('')+'</details>'
+  trends(host,result.memo)
   const status=host.querySelector('[role=status]'),grid=$('memoRows')
   function add([n='',p]=[]){
    const el=document.createElement('div')
@@ -411,9 +750,13 @@ async function loadMemo(x){
     if(!/^\d+$/.test(n.value)||p.value)continue
     let sum=0,total=0
     for(const [count,,net] of sales){const w=((Math.min(+n.value,count)+1)/(Math.max(+n.value,count)+1))**2;sum+=net*w;total+=w}
-    p.value=(Math.round(sum/total)/100).toFixed(2)
+// HIDDEN:     p.value=(Math.round(sum/total)/100).toFixed(2)
+    let seconds=0,known=0
+    for(const [count,,,duration] of sales)if(duration!=null){const w=((Math.min(+n.value,count)+1)/(Math.max(+n.value,count)+1))**2;seconds+=duration*w;known+=w}
+    const base=Math.round(sum/total)
+    p.value=((known&&seconds>=604800*known?base:Math.round(base*105/100))/100).toFixed(2)
    }
-   status.textContent=L('Only empty prices are calculated. Closer counters carry more weight.','Расчёт только для пустых цен. Близкие счётчики имеют больший вес.')
+   status.textContent=L('+5% on the weighted sale price unless known sales average 7 days or more.','+5% к взвешенной цене, если известные сроки продаж в среднем меньше недели или срок неизвестен.')
   }
   host.querySelector('[data-a=memoSave]').onclick=async e=>{
    const values=[],b=e.currentTarget
@@ -480,19 +823,23 @@ function pager(b){
 function historyPanel(){
  const on=historyView==='trades'
  let h='<div class="tabs">'+btn('ledgerTab',L('Market history','История сделок'),on?'chosen':'')+btn('eventTab',L('Bot events','События бота'),on?'':'chosen')+'</div>'
+ if(data.features>=382)h+=btn('monthly',I('market')+'Monthly Moves','full secondary')
  if(!on)return h+rows(data.history.filter(matches),'history')
  if(mode!=='live'||!data.ledgerTicket)return h+'<p>'+L('Connect to desktop 3.80 for Steam history.','Для истории Steam подключи бота 3.80.')+'</p>'
  for(const x of data.accounts.filter(a=>!acct||acct===a.id)){
-  if(x.historyCursor!=null&&x.historyCursor!=='done')h+='<small>'+esc(x.name)+' · '+L('Importing 14 days of Steam history · offset ','Загрузка истории Steam за 14 дней · позиция ')+esc(x.historyCursor)+'</small>'
+// HIDDEN:   if(x.historyCursor!=null&&x.historyCursor!=='done')h+='<small>'+esc(x.name)+' | '+L('Importing 14 days of Steam history | offset ','Загрузка истории Steam за 14 дней | позиция ')+esc(x.historyCursor)+'</small>'
+  if(x.historyCursor!=null&&x.historyCursor!=='done')h+='<small>'+esc(x.name)+' | '+L('Syncing trades for the last 14 days','Загружаем сделки за последние 14 дней')+'</small>'
  }
- const summary=[ledger.query,ledger.from?L('From ','С ')+ledger.from:'',ledger.to?L('Through ','По ')+ledger.to:'',ledger.category,ledger.kind].filter(Boolean).map(esc).join(' · ')
+ const summary=[ledger.query,ledger.from?L('From ','С ')+ledger.from:'',ledger.to?L('Through ','По ')+ledger.to:'',ledger.category,ledger.kind].filter(Boolean).map(esc).join(' | ')
  h+='<div class="between">'+btn('historyFilters',I('filter')+L('Sort & filter','Сортировка и фильтры'))+btn('resetLedger',L('Reset','Сбросить'))+'</div><small>'+summary+'</small>'
  if(ledgerError)return h+'<p>'+ledgerError+'</p>'
- if(!book||ledgerStamp!==signature()){if(!ledgerBusy)queueMicrotask(loadTrades);return h+'<div class="pulse" role="progressbar"></div>'}
+// HIDDEN:  if(!book||ledgerStamp!==signature()){if(!ledgerBusy)queueMicrotask(loadTrades);return h+'<div class="pulse" role="progressbar"></div>'}
+ if(!book||ledgerStamp!==signature()){if(!ledgerBusy)queueMicrotask(loadTrades);return h+'<p class="emptyState">'+L('Loading…','Загрузка…')+'</p>'}
  const body=book.rows.map((x,i)=>{
  const sale=x.kind==='sold'
-// HIDDEN:  return '<button class="trade" data-a="trade:'+i+'"><strong class="'+(sale?'minus':'plus')+'">'+(sale?'−':'+')+'</strong>'+art(x.name)+'<div class="trName"><b>'+esc(x.name)+'</b><small>Dota 2 · '+account(x.a)+' · '+(x.gem?'Gem':'Item')+'</small></div><div class="listed"><small>'+L('Listed on','Выставлен')+'</small>'+fmtDate(x.listed)+'</div><div class="executed"><small>'+(sale?L('Sold','Продано'):L('Purchased','Куплено'))+'</small>'+fmtDate(x.at)+'</div><div class="trPrice"><small>'+(sale?L('Received','Получено'):L('Price','Цена'))+'</small>'+money(x.price)+'</div></button>'
- return '<button class="trade" data-a="trade:'+i+'">'+art(x.name)+'<div class="trName"><b>'+esc(x.name)+'</b><small>Dota 2 · '+account(x.a)+' · '+(x.gem?'Gem':'Item')+'</small></div><div class="listed"><small>'+L('Listed on','Выставлен')+'</small>'+fmtDate(x.listed)+'</div><div class="executed"><small class="'+(sale?'minus':'plus')+'">'+(sale?L('Sold','Продано'):L('Purchased','Куплено'))+'</small>'+fmtDate(x.at)+'</div><div class="trPrice"><small>'+(sale?L('Received','Получено'):L('Price','Цена'))+'</small>'+money(x.price)+'</div></button>'
+// HIDDEN:  return '<button class="trade" data-a="trade:'+i+'"><strong class="'+(sale?'minus':'plus')+'">'+(sale?'−':'+')+'</strong>'+art(x.name)+'<div class="trName"><b>'+esc(x.name)+'</b><small>Dota 2 | '+account(x.a)+' | '+(x.gem?'Gem':'Item')+'</small></div><div class="listed"><small>'+L('Listed on','Выставлен')+'</small>'+fmtDate(x.listed)+'</div><div class="executed"><small>'+(sale?L('Sold','Продано'):L('Purchased','Куплено'))+'</small>'+fmtDate(x.at)+(sale&&x.gem?'<small>'+soldAgo(x.at)+'</small>':'')+'</div><div class="trPrice"><small>'+(sale?L('Received','Получено'):L('Price','Цена'))+'</small>'+money(x.price)+'</div></button>'
+// HIDDEN:  return '<button class="trade" data-a="trade:'+i+'">'+art(x.name)+'<div class="trName"><b>'+esc(x.name)+'</b><small>Dota 2 | '+account(x.a)+' | '+(x.gem?'Gem':'Item')+'</small></div><div class="listed"><small>'+L('Listed on','Выставлен')+'</small>'+fmtDate(x.listed)+'</div><div class="executed"><small class="'+(sale?'minus':'plus')+'">'+(sale?L('Sold','Продано'):L('Purchased','Куплено'))+'</small>'+fmtDate(x.at)+(sale&&x.gem?'<small>'+soldAgo(x.at)+'</small>':'')+'</div><div class="trPrice"><small>'+(sale?L('Received','Получено'):L('Price','Цена'))+'</small>'+money(x.price)+'</div></button>'
+ return '<button class="trade" data-a="trade:'+i+'"><strong class="'+(sale?'minus':'plus')+'" aria-label="'+(sale?'Sold':'Purchased')+'">'+(sale?'−':'+')+'</strong>'+art(x.name)+'<div class="trName"><b>'+esc(x.name)+'</b><small>Dota 2 | '+account(x.a)+' | '+(x.gem?'Gem':'Item')+'</small></div><div class="listed"><small>'+L('Listed on','Выставлен')+'</small>'+fmtDate(x.listed)+'</div><div class="executed"><small class="'+(sale?'minus':'plus')+'">'+(sale?L('Sold','Продано'):L('Purchased','Куплено'))+'</small>'+fmtDate(x.at)+(sale&&x.gem?'<small>'+soldAgo(x.at)+'</small>':'')+'</div><div class="trPrice"><small>'+(sale?L('Received after fees','После комиссии'):L('Paid','Уплачено'))+'</small>'+money(x.price)+'</div></button>'
  }).join('')
  return h+'<section class="steam">'+pager(book)+(body||'<p>'+L('No matching trades','Сделок не найдено')+'</p>')+(book.rows.length>8?pager(book):'')+'</section>'
 }
@@ -502,6 +849,7 @@ async function sendNote(fields){
  const result=await sealedPost('note',{ticket:data.noteTicket,...fields})
  if(!result.accepted)throw Error()
  if(data&&saved()?.token===c.token)data.noteTicket=result.noteTicket
+ return result
 }
 let timerReport,originReport,reportText='',suppressClick=0
 function clearHold(){clearTimeout(timerReport);originReport=null}
@@ -512,11 +860,15 @@ document.addEventListener('pointerdown',e=>{
  const context=target.innerText?.trim().slice(0,800)||target.getAttribute('aria-label')||''
  originReport=[e.clientX,e.clientY]
  timerReport=setTimeout(()=>{
- touch=null;pull.hidden=true;suppressClick=Date.now()+850
- reportText=(tab===6?recentTitle():titles()[tab])+' · '+location.pathname+'\n'+context
+ touch=null;pull.hidden=true;suppressClick=Date.now()+400
+ reportText=(tab===6?recentTitle():titles()[tab])+' | '+location.pathname+'\n'+context
  $('reportPane').showModal()
  $('reportPane').innerHTML='<div class="between"><b>'+L('Report','Сообщить о проблеме')+'</b>'+round('closeReport','close','Close')+'</div><p style="white-space:pre-wrap;max-height:23vh;overflow:auto">'+esc(reportText)+'</p><textarea maxlength="800" id="comment" placeholder="'+L('Comment','Комментарий')+'"></textarea><p id="reportStatus"></p>'+btn('saveReport',L('Report','Сохранить отчёт'),'full cta')
 // HIDDEN:  },650)
+ adaptReport()
+ $('comment').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();$('saveReportBtn').click()}})
+ $('reportPane').querySelector('[data-a=saveReport]').id='saveReportBtn'
+ $('comment').setAttribute('enterkeyhint','send')
  },1200)
 })
 document.addEventListener('pointermove',e=>{if(originReport&&Math.hypot(e.clientX-originReport[0],e.clientY-originReport[1])>9)clearHold()})
@@ -525,15 +877,15 @@ document.addEventListener('contextmenu',e=>{if(!e.target.closest('input,textarea
 document.addEventListener('click',e=>{if(Date.now()<suppressClick&&!e.target.closest('#reportPane')){e.stopImmediatePropagation();e.preventDefault()}},true)
 
 function settings(){
-// HIDDEN: modal(L('Settings','Настройки'),'<p>'+(mode==='live'&&data?.controls?L('Controls enabled','Управление включено'):L('View only · Enable with MOBILE.bat → 6','Просмотр · Включить управление через MOBILE.bat → 6'))+'</p>'+btn('clearImages',L('Clear image cache','Очистить кэш картинок'),'full')+btn('lang',ru?'English':'Русский','full')+btn('connect',I('link')+L('Pair with PC','Подключить ПК'),'full')+btn('import',I('file')+L('Open snapshot','Открыть снимок'),'full')+(install?btn('install',L('Install','Установить'),'full'):'')+(mode==='live'&&data?.pushKey?btn('webpush',I('bell')+(data.pushOn?L('Disable bot notifications','Отключить пуши бота'):L('Enable bot notifications','Включить пуши бота')),'full cta'):'')+btn('test',I('bell')+L('Local notification test','Локальный тест'),'full')+(saved()||data?btn('forget',L('Disconnect','Отключить'),'full quiet'):'')+'<p id="note"></p>'+label('Steam Flipper · 3.79'))
+// HIDDEN: modal(L('Settings','Настройки'),'<p>'+(mode==='live'&&data?.controls?L('Controls enabled','Управление включено'):L('View only | Enable with MOBILE.bat → 6','Просмотр | Включить управление через MOBILE.bat → 6'))+'</p>'+btn('clearImages',L('Clear image cache','Очистить кэш картинок'),'full')+btn('lang',ru?'English':'Русский','full')+btn('connect',I('link')+L('Pair with PC','Подключить ПК'),'full')+btn('import',I('file')+L('Open snapshot','Открыть снимок'),'full')+(install?btn('install',L('Install','Установить'),'full'):'')+(mode==='live'&&data?.pushKey?btn('webpush',I('bell')+(data.pushOn?L('Disable bot notifications','Отключить пуши бота'):L('Enable bot notifications','Включить пуши бота')),'full cta'):'')+btn('test',I('bell')+L('Local notification test','Локальный тест'),'full')+(saved()||data?btn('forget',L('Disconnect','Отключить'),'full quiet'):'')+'<p id="note"></p>'+label('Steam Flipper | 3.79'))
 const connected=mode==='live'&&!err,online=connected&&data?.pushKey
 const group=(title,body)=>'<div class="groupBox"><b>'+title+'</b>'+body+'</div>'
 modal(L('Settings','Настройки'),
- group(L('Computer','Компьютер')+' · '+(connected?L('Connected','Подключён'):saved()?L('Offline','Нет связи'):L('Not paired','Не подключён')),(connected&&data.controls?'<p class="flag">'+L('Phone controls allowed','Управление с телефона разрешено')+'</p>':connected?accessGuide():'')+(connected?'':btn('connect',L('Pair with PC','Подключить ПК'),'full cta')))+
- group(L('Bot notifications','Уведомления бота')+' · '+(online?data.pushOn&&window.Notification?.permission==='granted'?L('On','Включены'):L('Off','Выключены'):L('Unavailable','Нет связи')),(online?btn('webpush',data.pushOn?L('Turn off notifications','Выключить уведомления'):L('Turn on notifications','Включить уведомления'),data.pushOn?'full':'full cta'):'')+btn('test',L('Test phone notification','Тест на телефоне'),'full')+'<p id="note"></p>')+
+ group(L('Computer','Компьютер')+' | '+(connected?L('Connected','Подключён'):saved()?L('Offline','Нет связи'):L('Not paired','Не подключён')),(connected&&data.controls?'<p class="flag">'+L('Phone controls allowed','Управление с телефона разрешено')+'</p>':connected?accessGuide():'')+(connected?'':btn('connect',L('Pair with PC','Подключить ПК'),'full cta')))+
+ group(L('Bot notifications','Уведомления бота')+' | '+(online?data.pushOn&&window.Notification?.permission==='granted'?L('On','Включены'):L('Off','Выключены'):L('Unavailable','Нет связи')),(online?btn('webpush',data.pushOn?L('Turn off notifications','Выключить уведомления'):L('Turn on notifications','Включить уведомления'),data.pushOn?'full':'full cta'):'')+btn('test',L('Test phone notification','Тест на телефоне'),'full')+'<p id="note"></p>')+
  btn('lang',ru?'Switch to English':'Показать на русском','full')+btn('clearImages',L('Clear app cache','Очистить кэш приложения'),'full')+
-// HIDDEN:  '<details class="groupBox"><summary>'+L('Advanced','Дополнительно')+'</summary>'+btn('import',L('Open saved snapshot','Открыть снимок'),'full')+(install?btn('install',L('Install','Установить'),'full'):'')+(saved()?'<p>'+L('Disconnect removes the pairing from this phone. Your bot keeps running.','Отключение удалит привязку этого телефона. Бот продолжит работу.')+'</p>'+btn('forget',L('Disconnect phone','Отключить телефон'),'full danger'):'')+'</details>'+label('Steam Flipper · 3.80'))
- '<details class="advanced"><summary>'+I('settings')+L('Show advanced settings','Показать доп. настройки')+'</summary>'+btn('import',L('Open saved snapshot','Открыть снимок'),'full')+(install?btn('install',L('Install','Установить'),'full'):'')+(saved()?'<p>'+L('Disconnect removes the pairing from this phone. Your bot keeps running.','Отключение удалит привязку этого телефона. Бот продолжит работу.')+'</p>'+btn('forget',L('Disconnect phone','Отключить телефон'),'full danger'):'')+'</details>'+label('Flipper · 3.81'))
+// HIDDEN:  '<details class="groupBox"><summary>'+L('Advanced','Дополнительно')+'</summary>'+btn('import',L('Open saved snapshot','Открыть снимок'),'full')+(install?btn('install',L('Install','Установить'),'full'):'')+(saved()?'<p>'+L('Disconnect removes the pairing from this phone. Your bot keeps running.','Отключение удалит привязку этого телефона. Бот продолжит работу.')+'</p>'+btn('forget',L('Disconnect phone','Отключить телефон'),'full danger'):'')+'</details>'+label('Steam Flipper | 3.80'))
+ '<details class="advanced"><summary>'+I('settings')+L('Show advanced settings','Показать доп. настройки')+'</summary>'+btn('import',L('Open saved snapshot','Открыть снимок'),'full')+(install?btn('install',L('Install','Установить'),'full'):'')+(saved()?'<p>'+L('Disconnect removes the pairing from this phone. Your bot keeps running.','Отключение удалит привязку этого телефона. Бот продолжит работу.')+'</p>'+btn('forget',L('Disconnect phone','Отключить телефон'),'full danger'):'')+'</details>'+label('Steam Flipper | 3.82'))
 }
 function connect(){
 modal(L('Pair with PC','Подключение ПК'),'<p>'+L('Paste the private link from MOBILE.bat within five minutes.','Вставь личную ссылку из MOBILE.bat в течение пяти минут.')+'</p><input type="password" id="link" autocomplete="off" placeholder="https://…/flipper/#connect=…">'+btn('pair',L('Connect','Подключить'),'cta full'))
@@ -573,7 +925,7 @@ if(id!==epoch)return
 const next=check(JSON.parse(new TextDecoder().decode(res)))
 if(Math.abs(Date.now()/1000-next.ts)>300)throw Error('clock')
 const first=!data||mode!=='live'
-data=next;mode='live';if(first)header();openPush()
+data=next;mode='live';if(first)header();syncStatus();openPush()
 if(tab===4&&historyView==='trades'){ledgerError='';loadTrades()}
 }catch(e){
 if(id!==epoch)return
@@ -594,12 +946,23 @@ document.addEventListener('input',e=>{if(e.target.id==='query'){q=e.target.value
 document.addEventListener('click',async e=>{
 const a=e.target.closest('button')?.dataset.a
 if(!a||a.startsWith('memo'))return
+if(a==='monthly')return monthly()
+if(a.startsWith('offer/')){const [,op,key]=a.split('/');return offerAction(op,key)}
+if(a.startsWith('quickBuy:'))return purchaseReview(data.buys.find(x=>x.ref===a.slice(9)),true)
+if(a.startsWith('accountFilter:')){
+ const id=Number(a.split(':')[1]);if(inboxAccounts.has(id))inboxAccounts.delete(id);else inboxAccounts.add(id)
+ return render()
+}
+if(a==='reviewPurchase')return purchaseReview(draftPurchase?.x,true)
+if(a==='confirmPurchase')return confirmPurchase(e.target.closest('button'))
 if(a==='closeReport')return $('reportPane').close()
 if(a==='saveReport'){
  const comment=$('comment').value.trim(),b=e.target.closest('button')
  if(!comment)return $('comment').focus()
  b.disabled=true
- try{await sendNote({op:'report',context:reportText,comment});$('reportPane').close();alert(L('Saved to feedback_for_claude.md','Сохранено в feedback_for_claude.md'))}
+// HIDDEN:  try{await sendNote({op:'report',context:reportText,comment});$('reportPane').close();message(L('Saved to feedback_for_claude.md','Сохранено в feedback_for_claude.md'))}
+ $('comment').blur()
+ try{const result=await sendNote({op:'report',context:reportText,comment});$('reportPane').close();message(result?.saved||L('Report saved','Комментарий сохранён'))}
  catch{$('reportStatus').textContent=L('Not saved. Connect desktop 3.80 and retry.','Не сохранено. Проверь подключение к боту 3.80 и повтори.')}
  finally{b.disabled=false}
  return
@@ -609,7 +972,7 @@ if(a==='applyLedger'||a==='resetLedger'){
  let next=baseLedger()
  if(a==='applyLedger'){
  for(const k of ['from','to','kind','category','sort','query'])next[k]=$('h_'+k).value.trim()
- if(next.from&&next.to&&next.from>next.to)return alert(L('Check dates','Проверь даты'))
+ if(next.from&&next.to&&next.from>next.to)return message(L('Check dates','Проверь даты'))
  }
  dialog.close();ledger=next;ledgerError='';book=null;return render()
 }
@@ -617,8 +980,9 @@ if(a==='eventTab'||a==='ledgerTab'){historyView=a==='eventTab'?'events':'trades'
 if(a.startsWith('pg')){ledger.page=Number(a.slice(2));scrollTo(0,0);return render()}
 if(a.startsWith('trade:')){
  const x=book.rows[+a.slice(6)]
-// HIDDEN:  return modal(esc(x.name),art(x.name)+badges(x)+line('Steam',account(x.a))+line(L('Listed on','Выставлен'),fmtDate(x.listed))+line(x.kind==='sold'?L('Sold','Продано'):L('Purchased','Куплено'),fmtDate(x.at))+line(x.kind==='sold'?L('Received','Получено'):L('Price','Цена'),money(x.price)))
- modal(esc(x.name),art(x.name)+badges(x)+line('Steam',account(x.a))+line(L('Listed on','Выставлен'),fmtDate(x.listed))+line(x.kind==='sold'?L('Sold','Продано'):L('Purchased','Куплено'),fmtDate(x.at))+line(x.kind==='sold'?L('Received','Получено'):L('Price','Цена'),money(x.price))+gemPanel(x));return loadMemo(x)
+ if(x.kind==='bought')return purchaseCard(x)
+// HIDDEN:  return modal(esc(x.name),art(x.name)+badges(x)+line(L('Account','Аккаунт'),account(x.a))+line(L('Listed on','Выставлен'),fmtDate(x.listed))+line(x.kind==='sold'?L('Sold','Продано'):L('Purchased','Куплено'),fmtDate(x.at)+(x.gem&&x.kind==='sold'?'<small>'+soldAgo(x.at)+'</small>':''))+line(x.kind==='sold'?L('Received','Получено'):L('Price','Цена'),money(x.price)))
+ modal(esc(x.name),art(x.name)+badges(x)+line(L('Account','Аккаунт'),account(x.a))+line(L('Listed on','Выставлен'),fmtDate(x.listed))+line(x.kind==='sold'?L('Sold','Продано'):L('Purchased','Куплено'),fmtDate(x.at)+(x.gem&&x.kind==='sold'?'<small>'+soldAgo(x.at)+'</small>':''))+line(x.kind==='sold'?L('Received','Получено'):L('Price','Цена'),money(x.price))+gemPanel(x));return loadMemo(x)
 }
 if(a.startsWith('select')||a.startsWith('acct'))ledger.page=0
 
@@ -628,7 +992,7 @@ if(a==='resetFilters'||a==='useFilters'){
  if(next){filters=next;dialog.close();results()}return
 }
 if(a==='clearImages'){
- try{for(const k of await caches.keys())if(k==='flipper-images'||k.startsWith('flipper-shell'))await caches.delete(k);await (await caches.open('flipper-shell381')).addAll(['./','./index.html','./app.webmanifest']);const reg=await navigator.serviceWorker.getRegistration();await reg?.update();document.querySelectorAll('.art img').forEach(i=>i.src=i.src.split('?')[0]+'?v='+Date.now());e.target.textContent=L('Cleared','Очищено')}catch{alert(L('Cache unavailable','Кэш недоступен'))}return
+ try{for(const k of await caches.keys())if(k==='flipper-images'||k.startsWith('flipper-shell'))await caches.delete(k);await (await caches.open('flipper-shell382')).addAll(['./','./index.html','./app.webmanifest']);const reg=await navigator.serviceWorker.getRegistration();await reg?.update();document.querySelectorAll('.art img').forEach(i=>i.src=i.src.split('?')[0]+'?v='+Date.now());e.target.textContent=L('Cleared','Очищено')}catch{message(L('Cache unavailable','Кэш недоступен'))}return
 }
 if(a.startsWith('do:'))return command(a.slice(3),e.target.closest('button').textContent)
 if(a==='close')return $('sheet').close()
@@ -653,7 +1017,12 @@ if(a==='lang'){ru=!ru;localStorage.sfLang=ru?'ru':'en';$('sheet').close();err=''
 if(a==='home'){tab=part=acct=0;q=''}
 if(a.startsWith('acct'))acct=acct===+a.slice(4)?0:+a.slice(4)
 if(a.startsWith('select'))acct=+a.slice(6)
-if(a.startsWith('item:')){const [,k,i]=a.split(':');return inspect(k,+i)}
+if(a.startsWith('item:')){
+ const [,k,i]=a.split(':'),x=data[k][+i]
+ if(k==='buys')return purchaseReview(x,false)
+ if(k==='history'&&['buy_auto','buy_btn'].includes(x.kind))return purchaseCard(x)
+ return inspect(k,+i)
+}
 if(a.startsWith('tab')){tab=+a.slice(3);part=tab===5?1:0;if(tab===5)tab=1;q='';scrollTo(0,0)}
 if(a.startsWith('part'))part=+a.slice(4)
 render(true)
@@ -672,7 +1041,7 @@ function scheduleSync(){
  nextPoll=Infinity
  refresh().finally(()=>{
    failures=err?failures+1:0
-   nextPoll=Date.now()+(failures&&failures<=6?5000:30000)
+   nextPoll=Date.now()+(failures?Math.min(failures*5000,30000):tab===2||tab===0||openMarker||pendingCount()?5000:15000)
  })
 }
 function idleForUpdate(){
