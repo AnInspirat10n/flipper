@@ -4,14 +4,20 @@
 <link rel="manifest" href="./app.webmanifest"><title>Steam Flipper</title>
 <style>
 *{box-sizing:border-box}body{margin:0 auto;background:#101116;color:#f6f5f4;max-width:980px;font:15px/1.45 system-ui,sans-serif;--accent:#ffa77c;--muted:#a9a9b5;--panel:#1b1c23;--line:#303039;--green:#73dfba;color-scheme:dark;padding:0 18px calc(110px + env(safe-area-inset-bottom))}button,input,select{color:inherit;font:inherit;border:0;border-radius:14px;background:#262731;padding:12px;min-width:0}button{cursor:pointer;transition:background .18s,transform .15s;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:600}button:active{transform:scale(.96)}button:hover{background:#353641}button:disabled{opacity:.55}button:focus-visible,input:focus-visible{outline:2px solid var(--accent)}header,footer,.row,.between,.entry{display:flex;align-items:center;gap:10px}.between,header{justify-content:space-between}header{padding:18px 0}.round{border:1px solid var(--line);background:var(--panel);width:42px;height:42px;border-radius:50%;padding:0;font-size:13px}.brand,.brand:hover{background:none;padding:0}.brand svg{width:181px;max-width:48vw}.snap{transform-origin:5px 16px;animation:snap 1.12s cubic-bezier(.3,.04,.3,1) both}@keyframes snap{0%,100%{transform:rotate(-4deg)}34%{transform:rotate(-14deg)}47%,64%{transform:rotate(1deg)}55%{transform:rotate(-2deg)}78%{transform:rotate(-6deg)}}.icon{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}.big{width:30px;height:30px}.muted,small,p{color:var(--muted)}small{font-size:12px}p{line-height:1.6;margin:8px 0 16px}h1,h2,h3{letter-spacing:-.04em;margin:0;line-height:1.15}h1{font-size:clamp(27px,5vw,41px)}h2{font-size:21px;margin:21px 0 13px}h3{font-size:17px}.accent{color:var(--accent)}.green{color:var(--green)}.cta,.cta:hover{background:var(--accent);color:#28160e}.full{width:100%;margin-top:10px}.box,.entry,.wallet{border:1px solid var(--line);border-radius:20px;padding:17px;background:var(--panel);margin:10px 0}.entry{width:100%;text-align:left;font-weight:500;justify-content:flex-start;padding:12px;gap:12px;margin:7px 0;border-radius:16px}.entry small,.wallet small{display:block;margin-top:4px}.grow{flex:1;min-width:0;overflow-wrap:anywhere}.end{text-align:right;font-size:14px;font-variant-numeric:tabular-nums}.art{width:55px;aspect-ratio:1.25;display:grid;place-items:center;background:linear-gradient(130deg,#343039,#24242b);border-radius:11px;color:#ffbe97;overflow:hidden;flex:none}.art img{width:100%;grid-area:1/1;object-fit:contain}.art svg{grid-area:1/1}.wallets{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}.wallet{display:block;text-align:left;overflow-wrap:anywhere;font-weight:500;padding:14px 12px}.wallet b{display:block;font-size:clamp(18px,4vw,25px);letter-spacing:-.045em;margin-top:6px}.chosen{border:1px solid var(--accent);color:var(--accent);background:#352820}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.stats button{flex-direction:column;gap:1px}.stats b{font-size:21px}.stats small{font-weight:500}nav{background:#16171ff5;border:1px solid var(--line);border-radius:24px;position:fixed;bottom:calc(10px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:min(610px,96%);padding:6px;display:grid;grid-template-columns:repeat(5,1fr);box-shadow:0 8px 36px #0007;backdrop-filter:blur(16px);z-index:3}nav button{background:none;color:var(--muted);gap:4px;font-size:11px;padding:10px 0;border-radius:18px;flex-direction:column}nav .current{color:var(--accent);background:#ffa77c14}.current svg{animation:hop .32s ease-out}@keyframes hop{50%{transform:translateY(-3px)}}.arrive{animation:appear .32s ease-out}@keyframes appear{from{transform:translateY(7px);opacity:0}}.pill{font-size:12px;border-radius:30px;padding:6px 10px;background:#ffffff09;display:inline-flex;gap:7px;align-items:center}.dot{width:7px;height:7px;background:currentColor;border-radius:50%}.hero{background:radial-gradient(ellipse at 70% 4%,#57372f55,transparent 58%),linear-gradient(150deg,#22222c,#191920);padding:clamp(18px,5vw,36px);max-width:620px;margin:3vh auto 12px}.hero h1{max-width:420px}.hero p{max-width:460px}.linkArt{position:relative;display:flex;align-items:center;justify-content:center;gap:15px;height:114px;margin:0 auto 15px}.tile{width:72px;height:72px;display:grid;place-items:center;border:1px solid #ffc9ac4a;background:linear-gradient(145deg,#443837,#24212a);border-radius:22px;box-shadow:0 8px 30px #0003;color:var(--accent);transform:rotate(-7deg)}.tile:last-child{transform:rotate(8deg);color:var(--green);background:linear-gradient(145deg,#31423f,#1d262b);border-color:#96ebcd42}.wire{display:flex;gap:7px;color:var(--accent)}.wire i{animation:pulse 1.9s ease infinite}.wire i:nth-child(2){animation-delay:.24s}.wire i:nth-child(3){animation-delay:.48s}@keyframes pulse{0%,68%,100%{opacity:.25}35%{opacity:1;transform:scale(1.35)}}.step{display:flex;gap:12px;align-items:center;margin:15px 0}.step b{border-radius:50%;background:#ffffff0b;min-width:28px;height:28px;display:grid;place-items:center;color:var(--accent)}.step span{font-size:14px}.sub{max-width:620px;margin:auto}.line{padding:10px 0;border-bottom:1px solid var(--line)}.line:last-child{border:0}.warn{color:#ffc795;background:#442b20;padding:12px;border-radius:12px;margin:10px 0}.tabs{display:flex;gap:6px;overflow:auto;margin:12px 0}.tabs button{padding:8px 13px;white-space:nowrap;font-size:13px}.tabs .chosen{border:0}.quiet{background:none;color:var(--muted);font-size:13px}dialog{border:1px solid var(--line);background:#1b1c24;color:white;max-width:470px;width:94%;border-radius:23px;padding:19px;max-height:86dvh;overflow:auto;overflow-wrap:anywhere}dialog::backdrop{background:#05060acc;backdrop-filter:blur(5px)}dialog[open]{animation:appear .26s}.label{letter-spacing:.13em;text-transform:uppercase;font-size:11px;font-weight:700;color:var(--accent)}input{width:100%;background:#14151b;border:1px solid #363640}.spin{animation:spin 1s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}@media(max-width:400px){body{padding-inline:12px}.row{gap:7px}.round{width:38px;height:38px}.entry{gap:8px;padding:10px;font-size:14px}.art{width:43px}.end{font-size:13px}.stats button{padding:10px 4px}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-</style>
-<header id="top"></header><main id="view"></main><footer id="bottom"></footer><dialog id="sheet"></dialog><input type="file" id="file" accept=".json,application/json" hidden>
+html,body{overscroll-behavior-y:contain}body{--accent:#6adfff;--line:#25394f;--panel:#142134;--muted:#a2b7ce;background:#09121f;padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+#top{background:#09121ff5;padding:8px 15px}.brand{display:flex;align-items:center;gap:8px;font-size:20px;letter-spacing:-.7px}.brand svg{width:39px;height:39px}.brand em{color:var(--accent);font-style:normal}
+#bottom nav{bottom:0;left:0;transform:none;width:100%;max-width:none;padding:0 max(0px,calc((100vw - 940px)/2)) env(safe-area-inset-bottom);background:#101d2efc;border-radius:0;border:0;border-top:1px solid var(--line);gap:0}
+#bottom nav button{min-width:0;flex:1;padding:6px 0;min-height:60px;font-size:clamp(10px,2.9vw,12px);border-radius:0;gap:3px;color:var(--muted)}#bottom nav svg{height:26px;width:26px}#bottom nav .current{color:var(--accent);box-shadow:inset 0 2px var(--accent);background:linear-gradient(#193850,transparent)}
+button.entry,dialog,.box{background:linear-gradient(120deg,#172b40,#111e30);border:1px solid var(--line);border-radius:17px}button.entry{margin:8px 0;padding:13px 10px;gap:10px;white-space:normal;overflow-wrap:anywhere}button.entry .end{color:#8df0d6}.art{background:radial-gradient(#294d67,#0b1725);width:54px;height:54px;border-radius:14px;flex-shrink:0}.tag{display:table;font:bold 10px system-ui;letter-spacing:.4px;background:color-mix(in srgb,currentColor 11%,transparent);padding:3px 7px;border-radius:6px;margin-bottom:5px}.focusItem{display:flex;align-items:center;gap:12px;overflow-wrap:anywhere}.focusItem .art{width:73px;height:73px}.loader{margin:19vh auto;width:min(310px,95%)}.loader svg{width:72px}progress{accent-color:var(--accent)}dialog::backdrop{background:#030913ad;backdrop-filter:blur(5px)}#pull{position:fixed;top:10px;left:50%;transform:translateX(-50%);z-index:90;background:#193850;color:var(--accent);border-radius:21px;padding:8px 15px}dialog input,dialog select{width:100%;padding:12px;background:#09121f;color:white;border:1px solid #40748e;border-radius:12px}
+.art svg{color:#71dafa}button.current,button.selected,button.active{background:#193850;color:var(--accent)}button.cta{background:#70dcff;color:#081d30}input#query{background:#101f31}.choices{display:grid;gap:10px;color:var(--muted);font-size:13px}.choices select,.choices input{margin-top:3px;min-width:0;font-size:16px}.choices .row{display:flex;gap:8px}.choices .row>*{flex:1}.choices .row:last-child{position:sticky;bottom:0;background:var(--panel)}#results>.between{margin:9px 0}#results>.between button{padding:9px;font-size:13px}</style>
+<span id="pull" hidden></span><header id="top"></header><main id="view"></main><footer id="bottom"></footer><dialog id="sheet"></dialog><input type="file" id="file" accept=".json,application/json" hidden>
 <script>
 'use strict'
 const $=s=>document.getElementById(s),paths={
 home:'M3 10 12 3 21 10V21H15V14H9V21H3Z',market:'M3 20V4M3 20H21M6 15L11 10L14 13L21 5M16 5H21V10',inbox:'M3 13L6 4H18L21 13V20H3ZM3 13H8L10 16H14L16 13H21',queue:'M3 6H14M3 12H10M3 18H9M21 15A5 5 0 1 1 11 15A5 5 0 1 1 21 15M16 12V15L18 16',history:'M3 5V10H8M3 10A9 9 0 1 1 5 18M12 7V12L16 14',settings:'M4 7H9M15 7H20M4 17H12M18 17H20M15 7A3 3 0 1 1 9 7A3 3 0 1 1 15 7M18 17A3 3 0 1 1 12 17A3 3 0 1 1 18 17',sync:'M3 5V10H8M3 10A9 9 0 0 1 20 8M21 19V14H16M21 14A9 9 0 0 1 4 16',pc:'M3 4H21V17H3ZM12 17V21M8 21H16',phone:'M7 2H17Q19 2 19 4V20Q19 22 17 22H7Q5 22 5 20V4Q5 2 7 2ZM11 18H13',box:'M3 7L12 2L21 7V17L12 22L3 17ZM3 7L12 12L21 7M12 12V22M7 5L16 10',gem:'M2 9L7 3H17L22 9L12 21ZM2 9H22M8 9L12 3L16 9L12 21Z',close:'M5 5L19 19M19 5L5 19',file:'M5 3H14L19 8V21H5ZM14 3V8H19M8 14H16M12 10V18',link:'M9 15L15 9M6 12L4 14A4 4 0 0 0 10 20L14 16M10 8L14 4A4 4 0 0 1 20 10L18 12',bell:'M4 17H20L18 14V9A6 6 0 0 0 6 9V14ZM10 20Q12 23 14 20'}
 const I=(k,c='')=>'<svg aria-hidden="true" class="icon '+c+'" viewBox="0 0 24 24"><path d="'+paths[k]+'"/></svg>'
-const logo='<svg viewBox="0 0 195 54" aria-label="Steam Flipper"><g transform="rotate(-5 43 29)"><rect x="4" y="18" width="79" height="27" rx="4" fill="#ffa77c"/><text x="43" y="39" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" font-weight="bold" letter-spacing="-1.2" fill="#20141b">Steam</text><g class="snap">'+Array.from({length:5},(_,k)=>'<path fill="#ffa77c" d="M'+(4+k*16)+' 16l5-7h11l-5 7z"/>').join('')+'</g></g><text x="89" y="39" fill="#fff6ef" font-size="31" font-family="Arial,sans-serif" letter-spacing="-1.6" font-weight="bold">Flipper</text></svg>'
+// HIDDEN: const logo='<svg viewBox="0 0 195 54" aria-label="Steam Flipper"><g transform="rotate(-5 43 29)"><rect x="4" y="18" width="79" height="27" rx="4" fill="#ffa77c"/><text x="43" y="39" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" font-weight="bold" letter-spacing="-1.2" fill="#20141b">Steam</text><g class="snap">'+Array.from({length:5},(_,k)=>'<path fill="#ffa77c" d="M'+(4+k*16)+' 16l5-7h11l-5 7z"/>').join('')+'</g></g><text x="89" y="39" fill="#fff6ef" font-size="31" font-family="Arial,sans-serif" letter-spacing="-1.6" font-weight="bold">Flipper</text></svg>'
+const mark='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="17" fill="#132b46"/><path fill="#66dbff" d="M9 34 22 13h20V6l14 13-14 13v-7H27l-6 9z"/><path fill="#65efcb" d="M55 30 42 51H22v7L8 45l14-13v7h15l6-9z"/></svg>',logo=mark+'<span>Steam<em>Flipper</em></span>'
 let ru=localStorage.sfLang==='ru',data=null,tab=0,acct=0,part=0,q='',busy=false,err='',mode='',epoch=0,install=null
 const L=(en,r)=>ru?r:en,esc=x=>String(x??'').replace(/[<>"'&]/g,c=>'&#'+c.charCodeAt(0)+';'),money=x=>x==null?'—':Number(x).toLocaleString(ru?'ru-RU':'en-US',{minimumFractionDigits:2,maximumFractionDigits:2})+' ₽',time=x=>x?new Date(x*1000).toLocaleString(ru?'ru-RU':'en-GB',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'}):'—'
 const btn=(a,t,c='',extra='')=>'<button data-a="'+a+'" class="'+c+'" '+extra+'>'+t+'</button>',round=(a,i,t)=>btn(a,I(i),'round','aria-label="'+t+'"'),label=x=>'<div class="label">'+x+'</div>',line=(l,r)=>'<div class="between line"><span class="muted">'+l+'</span><b class="end">'+r+'</b></div>'
@@ -22,7 +28,8 @@ let candidate=location.hash.startsWith('#connect=')?location.hash.slice(9):''
 if(candidate)history.replaceState(null,'',location.pathname)
 function header(){
 document.documentElement.lang=ru?'ru':'en'
-$('top').innerHTML=btn('home',logo,'brand','aria-label="Steam Flipper"')+'<div class="row">'+btn('lang',ru?'EN':'RU','round')+(data?round('reload','sync',L('Refresh','Обновить')):'')+round('settings','settings',L('Settings','Настройки'))+'</div>'
+// HIDDEN: $('top').innerHTML=btn('home',logo,'brand','aria-label="Steam Flipper"')+'<div class="row">'+btn('lang',ru?'EN':'RU','round')+(data?round('reload','sync',L('Refresh','Обновить')):'')+round('settings','settings',L('Settings','Настройки'))+'</div>'
+$('top').innerHTML=btn('home',logo,'brand','aria-label="Steam Flipper"')+round('settings','settings',L('Settings','Настройки'))
 }
 function warn(){return err?'<div role="alert" class="warn">'+esc(err)+'</div>':''}
 function render(anim=false){
@@ -31,7 +38,8 @@ const v=$('view')
 if(anim){v.classList.remove('arrive');void v.offsetWidth;v.classList.add('arrive')}
 $('bottom').innerHTML=data?'<nav>'+titles().map((t,i)=>btn('tab'+i,I(keys[i])+t,tab===i?'current':'')).join('')+'</nav>':''
 if(!data){
-v.innerHTML='<section class="box hero"><div class="linkArt"><div class="tile">'+I('pc','big')+'</div><div class="wire"><i class="dot"></i><i class="dot"></i><i class="dot"></i></div><div class="tile">'+I('phone','big')+'</div></div>'+label(L('Desktop • Android','Компьютер • Android'))+'<h1 style="margin-top:9px">'+L('Connect your bot','Подключи бота')+'</h1><p>'+L('Your balances, listings and activity in one place. Keep your phone’s VPN on.','Балансы, лоты и события в одном месте. VPN на телефоне можно оставить включённым.')+'</p>'+[L('Run Steam Flipper 3.71 on your PC.','Запусти Steam Flipper 3.71 на ПК.'),L('Open MOBILE.bat. Choose 1 for ngrok or 4 for a temporary test.','Открой MOBILE.bat. Выбери 1 для ngrok или 4 для временного теста.'),L('Scan the QR with your phone camera. Open the link in Chrome.','Сканируй QR камерой телефона. Открой ссылку в Chrome.')].map((x,i)=>'<div class="step"><b>'+(i+1)+'</b><span>'+x+'</span></div>').join('')+warn()+btn(saved()?'reload':'connect',I(busy?'sync':'link',busy?'spin':'')+(busy?L('Connecting…','Подключение…'):saved()?L('Reconnect','Подключиться снова'):L('Enter pairing link','Вставить ссылку с ПК')),'full cta')+btn('import',I('file')+L('Open snapshot','Открыть снимок'),'full')+'</section><div class="sub"><center><small>'+L('Read only · Trading stays in Telegram','Только просмотр · Управление в Telegram')+'</small></center></div>'
+// HIDDEN: v.innerHTML='<section class="box hero"><div class="linkArt"><div class="tile">'+I('pc','big')+'</div><div class="wire"><i class="dot"></i><i class="dot"></i><i class="dot"></i></div><div class="tile">'+I('phone','big')+'</div></div>'+label(L('Desktop • Android','Компьютер • Android'))+'<h1 style="margin-top:9px">'+L('Connect your bot','Подключи бота')+'</h1><p>'+L('Your balances, listings and activity in one place. Keep your phone’s VPN on.','Балансы, лоты и события в одном месте. VPN на телефоне можно оставить включённым.')+'</p>'+[L('Run Steam Flipper 3.71 on your PC.','Запусти Steam Flipper 3.71 на ПК.'),L('Open MOBILE.bat. Choose 1 for ngrok or 4 for a temporary test.','Открой MOBILE.bat. Выбери 1 для ngrok или 4 для временного теста.'),L('Scan the QR with your phone camera. Open the link in Chrome.','Сканируй QR камерой телефона. Открой ссылку в Chrome.')].map((x,i)=>'<div class="step"><b>'+(i+1)+'</b><span>'+x+'</span></div>').join('')+warn()+btn(saved()?'reload':'connect',I(busy?'sync':'link',busy?'spin':'')+(busy?L('Connecting…','Подключение…'):saved()?L('Reconnect','Подключиться снова'):L('Enter pairing link','Вставить ссылку с ПК')),'full cta')+btn('import',I('file')+L('Open snapshot','Открыть снимок'),'full')+'</section><div class="sub"><center><small>'+L('Read only · Trading stays in Telegram','Только просмотр · Управление в Telegram')+'</small></center></div>'
+v.innerHTML='<center class="loader">'+mark+'<h2>'+(busy?L('Connecting…','Подключение…'):L('Connect to PC','Подключение к ПК'))+'</h2>'+(busy?'<progress></progress>':warn()+ (saved()?btn('reload',L('Reconnect','Повторить'),'full cta'):'')+'<p>'+L('Open MOBILE.bat on PC and scan the QR code.','Открой MOBILE.bat на ПК и отсканируй QR-код.')+'</p>'+btn('connect',L('Pair by link','Вставить ссылку'),'full')+btn('import',L('Open snapshot','Открыть снимок'),'full'))+'</center>'
 return}
 const accounts=data.accounts, profiles=data.profiles.filter(matches),lots=data.lots.filter(matches), offers=data.offers.filter(matches),queue=data.queue.map(id=>data.profiles.find(r=>r.id===id)).filter(r=>r&&matches(r))
 const live=mode==='live'&&!err
@@ -44,7 +52,8 @@ h+='<h2>'+L('Recent checks','Последние проверки')+'</h2>'+rows(
 h+='<h2>'+titles()[tab]+'</h2><div class="tabs">'+[{id:0,name:L('All','Все')},...accounts].map(a=>btn('select'+a.id,esc(a.name),acct===a.id?'chosen':'')).join('')+'</div>'
 if(tab===1){
 h+='<input id="query" type="search" placeholder="'+L('Search items or gems','Предмет или гем')+'" value="'+esc(q)+'"><div class="tabs">'+[L('Profiles','Профили'),L('My listings','Мои лоты')].map((x,i)=>btn('part'+i,x,part===i?'chosen':'')).join('')+'</div><div id="results"></div>'
-}else if(tab===2)h+='<p>'+L('Recent SELL cards. Confirm availability and act in Telegram.','Карточки SELL. Проверяй актуальность и подтверждай действия в Telegram.')+'</p>'+rows(offers,'offers')
+// HIDDEN: }else if(tab===2)h+='<p>'+L('Recent SELL cards. Confirm availability and act in Telegram.','Карточки SELL. Проверяй актуальность и подтверждай действия в Telegram.')+'</p>'+rows(offers,'offers')
+}else if(tab===2)h+='<p>'+(mode==='live'&&data.controls?L('Open a SELL offer to review the price.','Открой предложение SELL для проверки цены.'):L('View only · Actions in Telegram','Просмотр · Действия в Telegram'))+'</p>'+rows(offers,'offers')
 else if(tab===3)h+='<p>'+L('Manual checks waiting to run','Ручные проверки в очереди')+'</p>'+rows(queue,'profiles')+'<h2>'+L('Relists in progress','Перевыставления в работе')+'</h2>'+rows(offers.filter(x=>['running','waiting','submitted'].includes(x.status)),'offers')
 else h+='<p>'+L('Latest 100 bot events','Последние 100 событий бота')+'</p>'+rows(data.history.filter(matches),'history')
 }
@@ -55,16 +64,66 @@ if(tab===1){results();if(focus){$('query').focus({preventScroll:true});$('query'
 const matches=x=>!acct||Number(x.a)===acct
 const account=a=>esc(data.accounts.find(x=>x.id===Number(a))?.name||'—')
 const kinds={sell:'SELL',listings:'TRACK',buyorder:'BUY ORDER',counter:'COUNTER',sale:'SOLD'}
+// HIDDEN: function results(){
+// HIDDEN: let key=part?'lots':'profiles',list=data[key].filter(x=>matches(x)&&(x.name+' '+(x.filter||'')).toLowerCase().includes(q.toLowerCase()))
+// HIDDEN: $('results').innerHTML=(part?data.accounts.filter(a=>!acct||acct===a.id).map(a=>'<p>'+esc(a.name)+' · '+(a.complete?L('Complete','Полный список'):L('Partial or pending','Неполный список или ожидание'))+' · '+time(a.checked)+'</p>').join(''):'')+rows(list,key)
+// HIDDEN: }
+
+let filters={}
+const quality=x=>x.quality||x.name.match(/^(Inscribed|Corrupted|Genuine|Autographed|Exalted|Unusual|Auspicious|Heroic|Frozen|Cursed|Elder|Infused|Standard) /)?.[1]||'Standard'
+const hero=x=>x.hero||'?'
+const typeName=x=>(kinds[x.kind]||x.kind)+(x.filter&&['listings','sell','buyorder'].includes(x.kind)?'_SPECIFIC':'')
+const ordersList=()=>[['',L('Default','По умолчанию')],['price',L('Price ↑','Цена ↑')],['-price',L('Price ↓','Цена ↓')],['name','A → Z'],['-name','Z → A'],['hero',L('Hero','Герой')],['quality',L('Quality','Качество')],['-at',L('Recently checked','Недавно проверенные')],['at',L('Oldest check','Давно проверенные')],['interval',L('Shortest interval','Чаще проверяются')],['-id',L('Newest profiles','Сначала новые')]]
+function filterMenu(){
+ const f=filters,all=L('All','Все')
+ const pick=(k,title,opts)=>'<label>'+title+'<select id="p_'+k+'">'+opts.map(([v,t])=>'<option value="'+esc(v)+'" '+(v===f[k]?'selected':'')+'>'+esc(t)+'</option>').join('')+'</select></label>'
+ const values=fn=>[['',all],...[...new Set(data.profiles.map(fn))].sort().map(v=>[v,v==='?'?L('Unknown','Неизвестно'):v])]
+ const price=(k,t)=>'<input id="p_'+k+'" aria-label="'+t+'" inputmode="decimal" placeholder="'+t+'" value="'+esc(f[k])+'">'
+ modal(L('Sort & filter','Сортировка и фильтры'),'<div class="choices">'+pick('sort',L('Sort by','Сортировка'),ordersList())+pick('hero',L('Hero','Герой'),values(hero))+pick('quality',L('Quality','Качество'),values(quality))+pick('kind',L('Profile type','Тип профиля'),values(typeName))+pick('status',L('Status','Статус'),[['',all],['on',L('Active','Активные')],['off',L('Paused','На паузе')]])+L('Floor or limit, ₽','Минимум или лимит, ₽')+'<div class="row">'+price('low',L('From','От'))+price('high',L('To','До'))+'</div><small id="found"></small><div class="row">'+btn('resetFilters',L('Reset','Сбросить'),'full')+btn('useFilters',L('Apply','Применить'),'full cta')+'</div></div>')
+ $('sheet').scrollTop=0
+ $('sheet').querySelector('.choices').oninput=()=>readFilters()
+ readFilters()
+}
+function readFilters(){
+ const f={}
+ for(const k of ['sort','quality','hero','kind','status','low','high']){
+ let v=$('p_'+k).value.trim()
+ if(!v)continue
+ if(['low','high'].includes(k)){
+ if(!/^\d+([.,]\d{1,2})?$/.test(v)){ $('found').textContent=L('Check price','Проверь цену');return }
+ v=Number(v.replace(',','.'))
+ }
+ f[k]=v
+ }
+ if(f.low>f.high){$('found').textContent=L('Invalid range','Проверь диапазон');return}
+ $('found').textContent=L('Matches','Найдено')+' · '+filtered(f).length
+ return f
+}
+function searchMatch(x){return matches(x)&&[x.name,x.filter,hero(x),quality(x),x.kind&&typeName(x)].join(' ').toLowerCase().includes(q.trim().toLowerCase())}
+function filtered(f){
+ const list=data.profiles.filter(x=>searchMatch(x)&&(!f.hero||hero(x)===f.hero)&&(!f.quality||quality(x)===f.quality)&&(!f.kind||typeName(x)===f.kind)&&(!f.status||x.active===(f.status==='on'))&&(f.low==null||x.price!=null&&x.price>=f.low)&&(f.high==null||x.price!=null&&x.price<=f.high))
+ if(!f.sort)return list
+ const k=f.sort.replace('-',''),val=x=>k==='hero'?hero(x):k==='quality'?quality(x):x[k]
+ return list.sort((a,b)=>{let x=val(a),y=val(b);return x==null||y==null?Number(x==null)-Number(y==null):(f.sort.startsWith('-')?-1:1)*(typeof x==='string'?x.localeCompare(y):x-y)})
+}
 function results(){
-let key=part?'lots':'profiles',list=data[key].filter(x=>matches(x)&&(x.name+' '+(x.filter||'')).toLowerCase().includes(q.toLowerCase()))
-$('results').innerHTML=(part?data.accounts.filter(a=>!acct||acct===a.id).map(a=>'<p>'+esc(a.name)+' · '+(a.complete?L('Complete','Полный список'):L('Partial or pending','Неполный список или ожидание'))+' · '+time(a.checked)+'</p>').join(''):'')+rows(list,key)
+ if(part){
+ $('results').innerHTML=data.accounts.filter(a=>!acct||acct===a.id).map(a=>'<p>'+esc(a.name)+' · '+(a.complete?L('Complete','Полный список'):L('Partial or pending','Неполный список или ожидание'))+' · '+time(a.checked)+'</p>').join('')+rows(data.lots.filter(searchMatch),'lots')
+ return
+ }
+ const list=filtered(filters),n=Object.keys(filters).length
+ $('results').innerHTML='<div class="between">'+btn('filterMenu',I('settings')+L('Filters','Фильтры')+(n?' · '+n:''))+(n?btn('resetFilters',L('Reset','Сбросить')):'')+'<small>'+list.length+' / '+data.profiles.filter(matches).length+'</small></div>'+rows(list,'profiles')
 }
 function art(n){
 const src=data.images?.[n]
 return '<div class="art">'+I(/kinetic|gem/i.test(n)?'gem':'box')+(typeof src==='string'&&/^https:\/\/[a-z\d.-]+\.steamstatic\.com\/economy\/image\/[a-zA-Z0-9_/-]+$/.test(src)?'<img loading="lazy" alt="" referrerpolicy="no-referrer" src="'+src+'" onload="this.previousElementSibling.style.visibility=\'hidden\'" onerror="this.remove()">':'')+'</div>'
 }
+function tagged(n,q=quality({name:n})){
+// HIDDEN: const q=String(n).match(/^(Inscribed|Autographed|Corrupted|Standard) /)?.[1]||'Standard'
+return '<span class="tag" style="color:'+(({Inscribed:'#ffab63',Autographed:'#6ae4a2',Corrupted:'#ff797d',Standard:'#73cdff'})[q]||'#cdaaff')+'">'+esc(q)+'</span>'+esc(String(n).startsWith(q+' ')?String(n).slice(q.length+1):n)
+}
 function rows(xs,k){
-return xs.map(x=>btn('item:'+k+':'+data[k].indexOf(x),art(x.name)+'<div class="grow">'+esc(x.name)+'<small>'+account(x.a)+' · '+esc(kinds[x.kind]||x.kind||x.status||L('Listed','Выставлен'))+(x.active===false?' · '+L('Off','Выкл'):'')+'</small>'+(x.filter?'<small>'+esc(x.filter)+'</small>':'')+'</div><div class="end">'+(x.price!=null?money(x.price):'')+'<small>'+(x.target?'→ '+money(x.target):x.net!=null?money(x.net):time(x.at))+'</small></div>','entry')).join('')||'<div class="box muted">'+L('Nothing to show yet','Пока пусто')+'</div>'
+return xs.map(x=>btn('item:'+k+':'+data[k].indexOf(x),art(x.name)+'<div class="grow">'+tagged(x.name,quality(x))+(x.hero&&x.hero!=='?'?'<small>'+esc(x.hero)+'</small>':'')+'<small>'+account(x.a)+' · '+esc(kinds[x.kind]||x.kind||x.status||L('Listed','Выставлен'))+(x.active===false?' · '+L('Off','Выкл'):'')+'</small>'+(x.filter?'<small>'+esc(x.filter)+'</small>':'')+'</div><div class="end">'+(x.price!=null?money(x.price):'')+'<small>'+(x.target?'→ '+money(x.target):x.net!=null?money(x.net):time(x.at))+'</small></div>','entry')).join('')||'<div class="box muted">'+L('Nothing to show yet','Пока пусто')+'</div>'
 }
 function modal(title,body){$('sheet').innerHTML='<div class="between"><h3>'+title+'</h3>'+round('close','close',L('Close','Закрыть'))+'</div>'+body;if(!$('sheet').open)$('sheet').showModal()}
 function inspect(k,i){
@@ -79,10 +138,66 @@ h+=line(L('Profile','Профиль'),'#'+x.id)+line(L('Interval','Интерв�
 if(x.kinetic)h+=line('Kinetic','≥ '+x.kinetic)
 if(x.book?.length)h+='<h2>'+L('Steam positions','Позиции Steam')+'</h2><small>'+time(x.bookAt)+'</small>'+x.book.map(([mine,p],n)=>line('#'+(n+1),mine?'<span class="green">'+L('Yours','Твой')+' · '+money(p)+'</span>':money(p))).join('')
 }
-modal(esc(x.name),h)
+// HIDDEN: modal(esc(x.name),h)
+const r=k==='profiles'?x:data.profiles.find(r=>r.id===x.rid&&r.a===x.a)
+if(mode==='live'&&data.controls&&r){
+ selected={r,x,token:saved()?.token}
+ if(k==='profiles'){
+ h+=btn(r.phoneQueue?'do:cancel':'do:check',r.phoneQueue?L('Cancel check','Отменить проверку'):L('Check now','Проверить сейчас'),'full cta')
+ if(r.kind==='sell')h+='<label>'+L('New floor, ₽','Новый минимум, ₽')+'<input id="amount" inputmode="decimal" value="'+esc(r.price??'')+'"></label>'+btn('do:floor',L('Set floor','Изменить минимум'),'full')
+ if(r.kind==='listings')h+='<select id="kin">'+[0,1,2,3,4,5].map(v=>'<option value="'+v+'" '+(v===(r.kinetic||0)?'selected':'')+'>'+(v?'Kinetic ≥ '+v:L('Off','Выкл'))+'</option>').join('')+'</select>'+btn('do:kinetic',L('Apply Kinetic','Применить Kinetic'),'full')
+ }else if(k==='offers'&&x.actionable)h+=btn('do:relist',L('Relist','Перевыставить')+' · '+money(x.target),'full cta')+btn('do:keep',L('Keep price','Оставить цену'),'full')
+}
+modal('<div class="focusItem">'+art(x.name)+'<div>'+tagged(x.name,quality(x))+(x.hero&&x.hero!=='?'?'<small>'+esc(x.hero)+'</small>':'')+'</div></div>',h)
+}
+let selected,sending=false,touch
+const dialog=$('sheet'),pull=$('pull')
+dialog.addEventListener('click',e=>{
+ const b=dialog.getBoundingClientRect()
+ if(e.target===dialog&&(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom))dialog.close()
+})
+document.addEventListener('touchstart',e=>{touch=scrollY<=0&&mode==='live'&&!dialog.open&&!busy&&e.touches.length===1?e.touches[0]:null},{passive:true})
+document.addEventListener('touchmove',e=>{
+ if(!touch)return
+ const d=e.touches[0].clientY-touch.clientY
+ if(d<0||Math.abs(e.touches[0].clientX-touch.clientX)>45){touch=null;pull.hidden=true;return}
+ if(e.cancelable)e.preventDefault()
+ pull.hidden=false;pull.textContent=d>76?'↻':'↓'
+},{passive:false})
+document.addEventListener('touchcancel',()=>{touch=null;pull.hidden=true})
+document.addEventListener('touchend',async e=>{
+ if(!touch)return
+ const d=e.changedTouches[0].clientY-touch.clientY;touch=null
+ if(d>76){pull.textContent=L('Updating…','Обновление…');await refresh()}
+ pull.hidden=true
+})
+async function command(op,label){
+ if(sending||mode!=='live')return
+ const {r,x,token}=selected,c=saved()
+ if(!c||token!==c.token||!data.ticket)return alert(L('Reconnect','Переподключись'))
+ let value=Math.round(x.target*100)||0
+ if(op==='floor'){
+ const v=$('amount').value.trim().replace(',','.')
+ if(!/^\d+(\.\d{1,2})?$/.test(v)||Number(v)<=0)return alert(L('Check price','Проверь цену'))
+ value=Math.round(Number(v)*100);label+=' · '+money(value/100)
+ }
+ if(op==='kinetic'){value=+$('kin').value;label+=' · '+$('kin').selectedOptions[0].textContent}
+ const who=id=>data.accounts.find(y=>y.id===id)?.name||id
+ if(!confirm([who(r.a)+(op==='floor'&&r.peer?' + '+who(r.peer):''),r.name,r.filter,label+'?'].filter(Boolean).join('\n')))return
+ sending=true;pull.textContent=L('Sending…','Отправка…');pull.hidden=false;dialog.close()
+ try{
+ const enc=new TextEncoder(),iv=crypto.getRandomValues(new Uint8Array(12))
+ const key=await crypto.subtle.importKey('raw',Uint8Array.from(c.secret.match(/../g),h=>parseInt(h,16)),'AES-GCM',false,['encrypt'])
+ const bytes=await crypto.subtle.encrypt({name:'AES-GCM',iv,additionalData:enc.encode('Flipper/action/1')},key,enc.encode(JSON.stringify({ticket:data.ticket,id:r.id,a:r.a,rev:r.rev,op,value,card:x.card,revision:x.revision,lid:x.lid,price:x.price})))
+ const response=await fetch('https://'+c.host+'/action',{method:'POST',headers:{Authorization:'Bearer '+token,'ngrok-skip-browser-warning':'1'},body:btoa(String.fromCharCode(...iv,...new Uint8Array(bytes))),cache:'no-store',credentials:'omit',redirect:'error',signal:AbortSignal.timeout(op==="relist"?180000:15000)})
+ if([409,403].includes(response.status))alert(L('Action unavailable. Refreshing…','Действие недоступно. Обновляю…'))
+ else if(!(response.ok&&(await response.json()).accepted))throw Error()
+ else alert(L('Accepted by bot','Бот принял команду'))
+ }catch{alert(L('Result unknown. Check Telegram before retrying.','Результат неизвестен. Перед повтором проверь Telegram.'))}
+ finally{sending=false;pull.hidden=true;await refresh()}
 }
 function settings(){
-modal(L('Settings','Настройки'),'<p>'+L('Read only. Refresh every 30 seconds while open.','Только просмотр. Обновление каждые 30 секунд при открытом приложении.')+'</p>'+btn('lang',ru?'English':'Русский','full')+btn('connect',I('link')+L('Pair with PC','Подключить ПК'),'full')+btn('import',I('file')+L('Open snapshot','Открыть снимок'),'full')+(install?btn('install',L('Install','Установить'),'full'):'')+btn('test',I('bell')+L('Test notification','Тест уведомления'),'full')+(saved()||data?btn('forget',L('Disconnect','Отключить'),'full quiet'):'')+'<p id="note"></p>'+label('Steam Flipper · 3.71'))
+modal(L('Settings','Настройки'),'<p>'+(mode==='live'&&data?.controls?L('Controls enabled','Управление включено'):L('View only · Enable with MOBILE.bat → 6','Просмотр · Включить управление через MOBILE.bat → 6'))+'</p>'+btn('clearImages',L('Clear image cache','Очистить кэш картинок'),'full')+btn('lang',ru?'English':'Русский','full')+btn('connect',I('link')+L('Pair with PC','Подключить ПК'),'full')+btn('import',I('file')+L('Open snapshot','Открыть снимок'),'full')+(install?btn('install',L('Install','Установить'),'full'):'')+btn('test',I('bell')+L('Test notification','Тест уведомления'),'full')+(saved()||data?btn('forget',L('Disconnect','Отключить'),'full quiet'):'')+'<p id="note"></p>'+label('Steam Flipper · 3.77'))
 }
 function connect(){
 modal(L('Pair with PC','Подключение ПК'),'<p>'+L('Paste the private link from MOBILE.bat within five minutes.','Вставь личную ссылку из MOBILE.bat в течение пяти минут.')+'</p><input type="password" id="link" autocomplete="off" placeholder="https://…/flipper/#connect=…">'+btn('pair',L('Connect','Подключить'),'cta full'))
@@ -128,7 +243,7 @@ if(id!==epoch)return
 err=e.message==='expired'?L('Pairing expired. Scan a new QR from the PC.','Код истёк. Сканируй новый QR с ПК.'):e.message==='clock'?L('Check the time on your phone and PC.','Проверь время на ПК и телефоне.'):L('Cannot reach the bot. Check MOBILE.bat and your connection.','Бот недоступен. Проверь окно MOBILE.bat и соединение.')
 }finally{if(id===epoch){busy=false;render()}}
 }
-function reset(){epoch++;busy=false;err='';acct=tab=part=0;q='';data=null;mode='';candidate='';$('sheet').close()}
+function reset(){filters={};epoch++;busy=false;err='';acct=tab=part=0;q='';data=null;mode='';candidate='';$('sheet').close()}
 $('file').onchange=async e=>{
 const f=e.target.files[0];if(!f)return
 e.target.value=''
@@ -142,6 +257,15 @@ document.addEventListener('input',e=>{if(e.target.id==='query'){q=e.target.value
 document.addEventListener('click',async e=>{
 const a=e.target.closest('button')?.dataset.a
 if(!a)return
+if(a==='filterMenu')return filterMenu()
+if(a==='resetFilters'||a==='useFilters'){
+ const next=a==='resetFilters'?{}:readFilters()
+ if(next){filters=next;dialog.close();results()}return
+}
+if(a==='clearImages'){
+ try{await caches.delete('flipper-images');document.querySelectorAll('.art img').forEach(i=>i.src=i.src.split('?')[0]+'?v='+Date.now());e.target.textContent=L('Cleared','Очищено')}catch{alert(L('Cache unavailable','Кэш недоступен'))}return
+}
+if(a.startsWith('do:'))return command(a.slice(3),e.target.closest('button').textContent)
 if(a==='close')return $('sheet').close()
 if(a==='settings')return settings()
 if(a==='connect')return connect()
@@ -182,7 +306,7 @@ function scheduleSync(){
  })
 }
 function idleForUpdate(){
- return !document.hidden&&!busy&&!candidate&&!location.hash&&mode!=='file'&&!$('sheet').open&&!q&&!document.activeElement?.matches('input,textarea,select')
+ return !sending&&!document.hidden&&!busy&&!candidate&&!location.hash&&mode!=='file'&&!$('sheet').open&&!q&&!document.activeElement?.matches('input,textarea,select')
 }
 const liveCode=document.currentScript.textContent,liveCSS=document.querySelector('style').textContent
 async function checkUpdate(){
