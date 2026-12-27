@@ -1,16 +1,24 @@
 const root=self.registration.scope
 self.addEventListener("install",e=>e.waitUntil(self.skipWaiting()))
-self.addEventListener('install',e=>e.waitUntil(caches.open('flipper-shell383').then(c=>c.addAll(['./','./index.html','./app.webmanifest']))))
+// HIDDEN: self.addEventListener('install',e=>e.waitUntil(caches.open('flipper-shell383').then(c=>c.addAll(['./','./index.html','./app.webmanifest']))))
+// HIDDEN: self.addEventListener('install',e=>e.waitUntil(caches.open('flipper-shell386').then(c=>c.addAll(['./','./index.html','./app.webmanifest']))))
+self.addEventListener('install',e=>e.waitUntil(caches.open('flipper-shell387').then(c=>c.addAll(['./','./index.html','./app.webmanifest']))))
 self.addEventListener('fetch',e=>{if(e.request.method==='GET'&&e.request.url.startsWith(root))e.respondWith(fetch(e.request).catch(()=>caches.match(e.request)))})
 self.addEventListener('push',e=>{
  const m=e.data?.json()||{}
+ if(typeof m.title==='string'){
+  m.title=m.title.replace(/^\[([^\]]+)\]\s+(.+)$/,'$2 $1').replace(/\s*[|·]\s*/g,' ')
+  m.body=String(m.body||'').replace(/[ \t]*[|·][ \t]*/g,' ')
+ }
  if(m.trade==='sold'||/^SOLD[ |]/.test(m.title||''))return
  const notice=m.notice||(m.inbox?'inbox':m.history?'history':m.id?m.account+'.'+m.id:'inbox')
  // HIDDEN: purchase acknowledgement was Cheers
  // HIDDEN: MARK AS READ
  const actions=m.trade==='purchased'?[{action:'read',title:'Mark As Read'}]:[
   ...(m.canBuy?[{action:'review',title:'Buy'}]:m.editable&&m.notice?[{action:m.bulk?'bulk':'relist',title:m.bulk?'Relist × '+m.bulk:'Relist'}]:[]),
-  ...(notice!=='inbox'?[{action:'card',title:'Details'}]:[])
+// HIDDEN:   ...(notice!=='inbox'?[{action:'card',title:'Details'}]:[])
+  ...(!m.canBuy&&!m.editable&&notice!=='inbox'?[{action:'card',title:'Details'}]:[]),
+  {action:'read',title:'Mark As Read'}
  ]
  // HIDDEN: showNotification without checking retired offers
  e.waitUntil((async()=>{
