@@ -485,6 +485,19 @@ body #sheet[open]{position:fixed!important;overflow-anchor:none;overscroll-behav
 body #sheet.pin90[open]{top:var(--pin90)!important;bottom:auto!important;margin:0 auto!important;max-height:calc(100dvh - var(--pin90) - 10px)!important}
 body #reportPane[open]{overflow-anchor:none;overscroll-behavior:contain}
 @media(max-width:355px){body #view .offerBox .head88 strong{font-size:11px!important}body .body90>b{font-size:15px!important}body #view .offerBox .head88{gap:4px}body #view .offerBox .tags386 span{padding:3px 5px!important}}
+
+body :is(#view,#sheet):is(#view,#sheet) .lotButtons:has(button.keep){grid-template-columns:100%!important}
+body :is(#view,#sheet):is(#view,#sheet) .lotButtons button.keep:enabled{background:#20364c!important;border-color:#385571!important;color:#c1e1ff!important}
+body :is(#view,#sheet):is(#view,#sheet) .lotButtons button[data-a^="offer/change/"]:enabled{background:#362c4c!important;border-color:#594675!important;color:#e3d3ff!important}
+body #view .offerBox .foot89 .price88:has(b){color:#ff858e!important}
+body #view .offerBox .foot89 .price88 b{color:#77dfab!important}
+body #sheet#sheet .link89 a.steamBtn{background:linear-gradient(115deg,#182339,#125483)!important;color:white!important;border:1px solid #335c80!important}
+body #sheet .positions386 summary:is(summary){background:#192e46!important;border-color:#304e6c!important}
+body #sheet .positions386 summary :is(.show386,.hide386){color:#acd8ff!important;font-size:14px!important}
+body #sheet .games90 b,body :is(#sheet,#view):is(#sheet,#view) span.gp90{color:white!important}
+body :is(#sheet,#view):is(#sheet,#view) button[data-a^="seen384/"]{font-size:16px!important;line-height:20px!important;padding-block:6px!important;min-height:36px!important}
+body #view#view .group88 button[data-a=all88]{font-size:14px!important;min-height:32px!important;padding:4px 11px!important}
+body #sheet .socket90+.receipt90{margin-top:8px}
 </style>
 <span id="pull" hidden></span><dialog id="reportPane"></dialog><header id="top"></header><aside id="jobs" role="status" hidden></aside><main id="view"></main><footer id="bottom"></footer><dialog id="sheet"></dialog><input type="file" id="file" accept=".json,application/json" hidden>
 <script>
@@ -992,9 +1005,11 @@ function purchaseCard(x){
   const src=gp?'https://community.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttydbPaERSR0Wqmu7LAocGJa52EC1ROWbxM-sCmiD5EJK-Ibm7VypEE-kzJK3-HoC6av_MPc5cvSQWj6Rmbcls7E6TnjiwB93tWmBzd-tIGXXMFFEUgwoUQ':''
   return '<div class="socket90 '+(gp?'games90':'')+'">'+(gp?'<img alt="" referrerpolicy="no-referrer" src="'+src+'" onerror="this.hidden=true">':art(g.split(':')[0]))+'<div><b>'+esc(g)+'</b><small>'+esc(/^Kinetic/i.test(g)?'Kinetic Gem':/:\s*[\d, ]+$/.test(g)?'Inscribed Gem':'')+'</small></div></div>'
  }).join('')
- const h='<section class="receipt90"><div><b>'+L('Purchased','Куплено')+'</b><time>'+fmtDate(x.at)+'</time></div><strong>'+paid+'</strong></section>'+gems+
+// HIDDEN:  const h='<section class="receipt90"><div><b>'+L('Purchased','Куплено')+'</b><time>'+fmtDate(x.at)+'</time></div><strong>'+paid+'</strong></section>'+gems+
+ const h=gems+'<section class="receipt90"><div><b>'+L('Purchased','Куплено')+'</b><time>'+fmtDate(x.at)+'</time></div><strong>'+paid+'</strong></section>'+
  (x.listed?line(L('Listed','Выставлен'),fmtDate(x.listed)):'')+(x.kind==='buy_auto'&&x.event&&data.features>=384?'<div class="lotButtons">'+readButton({...x,feed:'auto'})+'</div>':'')+positionPanel(item)+gemPanel(item)
- modal(profile386({...item,kind:''}),h)
+// HIDDEN:  modal(profile386({...item,kind:''}),h)
+ modal(profile386({...x,kind:''}),h)
  loadMemo(x)
 }
 
@@ -1994,7 +2009,8 @@ async function read88(all){
  if(!all){for(const x of xs)flag384(x.feed,x.event);return}
 // HIDDEN:  const account=inboxAccounts.size?[...inboxAccounts][0]:0
  const account=tab===0?acct:inboxAccounts.size?[...inboxAccounts][0]:0
- if(!confirm('Mark All As Read?\nAuto Buy'+(account?' '+data.accounts.find(a=>a.id===account)?.name:'')))return
+// HIDDEN:  if(!confirm('Mark All As Read?\nAuto Buy'+(account?' '+data.accounts.find(a=>a.id===account)?.name:'')))return
+ if(!confirm('Read All?\nAuto Buy'+(account?' '+data.accounts.find(a=>a.id===account)?.name:'')))return
  if(!data.readAuto88){if(data.unread.auto.length>30)return message('Update the bot to 3.88 to mark all');for(const x of xs)flag384(x.feed,x.event);return}
  const token=saved()?.token,through=Math.max(...xs.map(x=>x.event))
  feedTail=feedTail.then(async()=>{
@@ -2029,7 +2045,8 @@ function unread384(){
   const xs=(data.unread?.[k]||[]).filter(x=>!x.read&&belongs(x))
   if(!xs.length)return ''
 // HIDDEN:   return '<h2>'+feedName(k)+' · '+xs.length+(data.unread[k].length>30?'+':'')+'</h2>'+xs.slice(0,5).map(event384).join('')+
-  return '<div class="group88"><h2>'+feedName(k)+': '+xs.length+(data.unread[k].length>30?'+':'')+'</h2>'+(k==='auto'&&mode==='live'?btn('all88',shield88+'Mark All As Read','flag384'):'')+'</div>'+xs.slice(0,5).map(event384).join('')+
+// HIDDEN:   return '<div class="group88"><h2>'+feedName(k)+': '+xs.length+(data.unread[k].length>30?'+':'')+'</h2>'+(k==='auto'&&mode==='live'?btn('all88',shield88+'Mark All As Read','flag384'):'')+'</div>'+xs.slice(0,5).map(event384).join('')+
+  return '<div class="group88"><h2>'+feedName(k)+': '+xs.length+(data.unread[k].length>30?'+':'')+'</h2>'+(k==='auto'&&mode==='live'?btn('all88',shield88+'Read All','flag384'):'')+'</div>'+xs.slice(0,5).map(event384).join('')+
    (xs.length>5?btn('feed384/'+k,'History','full'):'')
  }).join('')
 }
@@ -2162,7 +2179,8 @@ modal(L('Settings','Настройки'),
 // HIDDEN:  '<details class="advanced"><summary>' +L('Show advanced settings','Показать доп. настройки')+'</summary>'+btn('import',L('Open saved snapshot','Открыть снимок'),'full')+(install?btn('install',L('Install','Установить'),'full'):'')+(saved()?'<p>'+L('Disconnect removes the pairing from this phone. Your bot keeps running.','Отключение удалит привязку этого телефона. Бот продолжит работу.')+'</p>'+btn('forget',L('Disconnect phone','Отключить телефон'),'full danger'):'')+'</details>'+label('Steam Flipper | 3.87.1'))
 // HIDDEN:  '<details class="advanced"><summary>' +L('Show advanced settings','Показать доп. настройки')+'</summary>'+btn('import',L('Open saved snapshot','Открыть снимок'),'full')+(install?btn('install',L('Install','Установить'),'full'):'')+(saved()?'<p>'+L('Disconnect removes the pairing from this phone. Your bot keeps running.','Отключение удалит привязку этого телефона. Бот продолжит работу.')+'</p>'+btn('forget',L('Disconnect phone','Отключить телефон'),'full danger'):'')+'</details>'+label('Steam Flipper | 3.88'))
 // HIDDEN:  '<details class="advanced"><summary>' +L('Show advanced settings','Показать доп. настройки')+'</summary>'+btn('import',L('Open saved snapshot','Открыть снимок'),'full')+(install?btn('install',L('Install','Установить'),'full'):'')+(saved()?'<p>'+L('Disconnect removes the pairing from this phone. Your bot keeps running.','Отключение удалит привязку этого телефона. Бот продолжит работу.')+'</p>'+btn('forget',L('Disconnect phone','Отключить телефон'),'full danger'):'')+'</details>'+label('Steam Flipper | 3.89'))
- '<details class="advanced"><summary>' +L('Show advanced settings','Показать доп. настройки')+'</summary>'+btn('import',L('Open saved snapshot','Открыть снимок'),'full')+(install?btn('install',L('Install','Установить'),'full'):'')+(saved()?'<p>'+L('Disconnect removes the pairing from this phone. Your bot keeps running.','Отключение удалит привязку этого телефона. Бот продолжит работу.')+'</p>'+btn('forget',L('Disconnect phone','Отключить телефон'),'full danger'):'')+'</details>'+label('Steam Flipper | 3.90'))
+// HIDDEN:  '<details class="advanced"><summary>' +L('Show advanced settings','Показать доп. настройки')+'</summary>'+btn('import',L('Open saved snapshot','Открыть снимок'),'full')+(install?btn('install',L('Install','Установить'),'full'):'')+(saved()?'<p>'+L('Disconnect removes the pairing from this phone. Your bot keeps running.','Отключение удалит привязку этого телефона. Бот продолжит работу.')+'</p>'+btn('forget',L('Disconnect phone','Отключить телефон'),'full danger'):'')+'</details>'+label('Steam Flipper | 3.90'))
+ '<details class="advanced"><summary>' +L('Show advanced settings','Показать доп. настройки')+'</summary>'+btn('import',L('Open saved snapshot','Открыть снимок'),'full')+(install?btn('install',L('Install','Установить'),'full'):'')+(saved()?'<p>'+L('Disconnect removes the pairing from this phone. Your bot keeps running.','Отключение удалит привязку этого телефона. Бот продолжит работу.')+'</p>'+btn('forget',L('Disconnect phone','Отключить телефон'),'full danger'):'')+'</details>'+label('Steam Flipper | 3.91'))
 }
 function connect(){
 modal(L('Pair with PC','Подключение ПК'),'<p>'+L('Paste the private link from MOBILE.bat within five minutes.','Вставь личную ссылку из MOBILE.bat в течение пяти минут.')+'</p><input type="password" id="link" autocomplete="off" placeholder="https://…/flipper/#connect=…">'+btn('pair',L('Connect','Подключить'),'cta full'))
