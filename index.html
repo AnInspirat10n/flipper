@@ -321,6 +321,19 @@ body .history387 .chosen{background:#4b366a!important;color:white!important;bord
 #sheet .push387 label{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid #423452;color:#f3ecff}
 #sheet .push387 input{width:21px;height:21px;accent-color:#138859;margin:0}
 
+
+/* 3.87.1 — keep the accessible selection target */
+body #view .offerBox.rail387{padding-left:30px!important}
+body #view .offerBox.rail387 button.pick{width:30px!important;right:auto!important;left:0!important;top:0!important;height:100%!important;border:0!important;box-shadow:none!important;background:transparent!important}
+body #view .offerBox.rail387.picked{background:#392958!important;box-shadow:inset 0 0 0 2px #c79aff!important}
+body #view .offerBox.picked .openLot{background:transparent!important}
+body #view .dense>h2{display:block!important;font:650 16px/1.35 system-ui!important;color:#e5d7ff!important;letter-spacing:0!important;text-transform:none!important;margin:14px 0 6px!important;padding:0!important}
+body #view section.dense{min-width:0;width:100%}
+body #view .batch{display:flex!important;flex-flow:row nowrap!important;gap:6px;max-width:100%;width:100%;min-width:0;overflow-x:auto;overscroll-behavior-x:contain;touch-action:pan-x pan-y;scrollbar-width:thin}
+body #view .batch>button{flex:0 0 auto!important;width:auto!important;min-width:0!important;white-space:nowrap!important;padding:9px 12px!important;font:600 13px/1.3 system-ui!important}
+body #view .batch>button:not(.approve,.relist,:disabled),body :is(#view,#sheet) .lotButtons button:is(.keep,.secondary):enabled,body :is(#view,#sheet) button[data-a*="/keep/"]:enabled{background:#6845aa!important;border:1px solid #9777d2!important;color:white!important;opacity:1!important}
+body #view .batch>button[data-a=unpick]{background:#42335e!important;color:#f5eeff!important}
+body #view .batch>button:active,body .lotButtons button:enabled:active{filter:brightness(1.2)}
 </style>
 <span id="pull" hidden></span><dialog id="reportPane"></dialog><header id="top"></header><aside id="jobs" role="status" hidden></aside><main id="view"></main><footer id="bottom"></footer><dialog id="sheet"></dialog><input type="file" id="file" accept=".json,application/json" hidden>
 <script>
@@ -936,7 +949,8 @@ function offerActions(x){
  }else if(x.actionable&&mode==='live'&&data.controls&&key){
   if(n)html+=row('bulk',L('Relist all','Все лоты')+' × '+n,'approve')
   html+=row('relist',L('Relist for ','Перевыставить за ')+money(x.target),'relist')
-  if(x.status==='open')html+=row('keep',L('Keep price','Оставить цену'),'keep')
+// HIDDEN:   if(x.status==='open')html+=row('keep',L('Keep price','Оставить цену'),'keep')
+  if(x.status==='open')html+=row('keep',L('Keep Price','Оставить цену'),'keep')
  }else if(x.status==='error')html+='<small>'+esc(x.detail)+'</small>'+(modern&&x.canRetry?row('retry',L('Retry','Повторить'),'approve'):'')
  if(!working&&modern&&(x.actionable||x.canRetry)&&x.status!=='waiting')html+=hit('change',L('Change price','Изменить цену'),'secondary')
 // HIDDEN:  return '<div class="lotButtons">'+html+steamLink(x)+'</div>'
@@ -1088,7 +1102,8 @@ function inboxRows(offers){
 // HIDDEN:  let h=buys.map(x=>'<article class="offerBox">'+rows([x],'buys')+'<div class="lotButtons">'+(data.controls&&!x.readOnly?btn('quickBuy:'+x.ref,L('Buy','Купить')+' '+money(x.price),'approve'):'')+steamLink(x)+'</div></article>').join('')
  let h=buys.map(buyCard387).join('')
 // HIDDEN:  if(needs.length||h)h='<h2>'+L('Decisions','К подтверждению')+'</h2>'+h+needs.map(offerBox).join('')
- if(needs.length||h)h='<h2>'+L('To Be Decided','К решению')+'</h2>'+h+needs.map(offerBox).join('')
+// HIDDEN:  if(needs.length||h)h='<h2>'+L('To Be Decided','К решению')+'</h2>'+h+needs.map(offerBox).join('')
+ if(needs.length||h)h='<h2>'+L('To Be Decided','К решению')+' · '+(needs.length+buys.length)+'</h2>'+h+needs.map(offerBox).join('')
 // HIDDEN:  if(tab===2)h+=orderRows()+unread384()
 // HIDDEN:  if(tab===2)h+=orderRows()+unread384()
  if(tab===2){
@@ -1250,7 +1265,8 @@ function empty384(){
 function lotTools(x){
  const key=x.marker
 // HIDDEN:  const select=btn('pick:'+key,picked.has(key)?'✓':'+','pick','aria-label="'+L('Select offer','Выбрать предложение')+'" aria-pressed="'+picked.has(key)+'"')
- const select=btn('pick:'+key,picked.has(key)?'☑':'☐','pick','aria-label="'+L('Select offer','Выбрать предложение')+'" aria-pressed="'+picked.has(key)+'"')
+// HIDDEN:  const select=btn('pick:'+key,picked.has(key)?'☑':'☐','pick','aria-label="'+L('Select offer','Выбрать предложение')+'" aria-pressed="'+picked.has(key)+'"')
+ const select=btn('pick:'+key,'','pick','aria-label="'+L('Select offer','Выбрать предложение')+'" aria-pressed="'+picked.has(key)+'"')
 // HIDDEN:  if(tray?.key!==key)return select
  if(!tray||!key||tray.key!==key)return select
  const i=data.offers.indexOf(x),p=data.profiles.findIndex(v=>v.id===x.rid&&v.a===x.a)
@@ -1744,7 +1760,8 @@ modal(L('Settings','Настройки'),
 // HIDDEN:  '<details class="groupBox"><summary>'+L('Advanced','Дополнительно')+'</summary>'+btn('import',L('Open saved snapshot','Открыть снимок'),'full')+(install?btn('install',L('Install','Установить'),'full'):'')+(saved()?'<p>'+L('Disconnect removes the pairing from this phone. Your bot keeps running.','Отключение удалит привязку этого телефона. Бот продолжит работу.')+'</p>'+btn('forget',L('Disconnect phone','Отключить телефон'),'full danger'):'')+'</details>'+label('Steam Flipper | 3.80'))
 // HIDDEN:  '<details class="advanced"><summary>'+I('settings')+L('Show advanced settings','Показать доп. настройки')+'</summary>'+btn('import',L('Open saved snapshot','Открыть снимок'),'full')+(install?btn('install',L('Install','Установить'),'full'):'')+(saved()?'<p>'+L('Disconnect removes the pairing from this phone. Your bot keeps running.','Отключение удалит привязку этого телефона. Бот продолжит работу.')+'</p>'+btn('forget',L('Disconnect phone','Отключить телефон'),'full danger'):'')+'</details>'+label('Steam Flipper | 3.82'))
 // HIDDEN:  '<details class="advanced"><summary>' +L('Show advanced settings','Показать доп. настройки')+'</summary>'+btn('import',L('Open saved snapshot','Открыть снимок'),'full')+(install?btn('install',L('Install','Установить'),'full'):'')+(saved()?'<p>'+L('Disconnect removes the pairing from this phone. Your bot keeps running.','Отключение удалит привязку этого телефона. Бот продолжит работу.')+'</p>'+btn('forget',L('Disconnect phone','Отключить телефон'),'full danger'):'')+'</details>'+label('Steam Flipper | 3.86'))
- '<details class="advanced"><summary>' +L('Show advanced settings','Показать доп. настройки')+'</summary>'+btn('import',L('Open saved snapshot','Открыть снимок'),'full')+(install?btn('install',L('Install','Установить'),'full'):'')+(saved()?'<p>'+L('Disconnect removes the pairing from this phone. Your bot keeps running.','Отключение удалит привязку этого телефона. Бот продолжит работу.')+'</p>'+btn('forget',L('Disconnect phone','Отключить телефон'),'full danger'):'')+'</details>'+label('Steam Flipper | 3.87'))
+// HIDDEN:  '<details class="advanced"><summary>' +L('Show advanced settings','Показать доп. настройки')+'</summary>'+btn('import',L('Open saved snapshot','Открыть снимок'),'full')+(install?btn('install',L('Install','Установить'),'full'):'')+(saved()?'<p>'+L('Disconnect removes the pairing from this phone. Your bot keeps running.','Отключение удалит привязку этого телефона. Бот продолжит работу.')+'</p>'+btn('forget',L('Disconnect phone','Отключить телефон'),'full danger'):'')+'</details>'+label('Steam Flipper | 3.87'))
+ '<details class="advanced"><summary>' +L('Show advanced settings','Показать доп. настройки')+'</summary>'+btn('import',L('Open saved snapshot','Открыть снимок'),'full')+(install?btn('install',L('Install','Установить'),'full'):'')+(saved()?'<p>'+L('Disconnect removes the pairing from this phone. Your bot keeps running.','Отключение удалит привязку этого телефона. Бот продолжит работу.')+'</p>'+btn('forget',L('Disconnect phone','Отключить телефон'),'full danger'):'')+'</details>'+label('Steam Flipper | 3.87.1'))
 }
 function connect(){
 modal(L('Pair with PC','Подключение ПК'),'<p>'+L('Paste the private link from MOBILE.bat within five minutes.','Вставь личную ссылку из MOBILE.bat в течение пяти минут.')+'</p><input type="password" id="link" autocomplete="off" placeholder="https://…/flipper/#connect=…">'+btn('pair',L('Connect','Подключить'),'cta full'))
