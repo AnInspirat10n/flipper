@@ -370,6 +370,64 @@ body :is(#view,#sheet) :is(.lotButtons,.batch) button[data-a^="offer/change/"]:e
 body :is(#view,#sheet) .lotButtons:has(>button.keep):has(>button[data-a^="offer/change/"]){display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:7px}
 body :is(#view,#sheet) .lotButtons:has(>button.keep)>button:is(.relist,.approve){grid-column:1/-1}
 body :is(#view,#sheet) .lotButtons:has(>button.keep)>button:is(.keep,[data-a^="offer/change/"]){min-width:0!important;grid-column:auto!important;width:100%!important}
+/* 3.89 */
+body #view .offerBox.rail387,body #view .offerBox.find387,body #view button.open88{background:#1b1924!important;border:1px solid #393544!important;border-left:3px solid var(--tone,#8d829e)!important;padding:13px 13px 13px 21px!important;margin-bottom:9px!important}
+body #view .offerBox.rail387.picked{background:#312845!important;box-shadow:inset 0 0 0 2px #c5a6ff!important}
+body #view .offerBox.rail387 button.pick{width:24px!important}
+body .offerBox .head88{gap:6px;align-items:center}
+body .head88 .owner,body #sheet .profile386 .owner{margin:0 0 0 auto!important;display:inline-block!important;color:#e3daf4!important;background:#373144!important;font:650 11px/1.35 system-ui!important;letter-spacing:0;padding:4px 7px!important;vertical-align:middle;border-radius:8px;white-space:nowrap}
+body #view .offerBox .openLot .head88 .phase{background:#2c2936!important;color:#d3ccdd!important;border:0!important;font:600 11px/1.35 system-ui!important;padding:4px 6px!important;margin:0!important;white-space:nowrap}
+body #view .offerBox .body88{margin:10px 0 6px;grid-template-columns:minmax(0,1fr);gap:0}
+body #view .offerBox .body88 .art{display:none!important}
+body .foot89{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 6px;margin:6px 0 11px}
+body .foot89 time{font:500 11px/1.4 system-ui!important;color:#b9b2c7;margin-left:auto;white-space:nowrap}
+body .offerBox .foot89 .price88,body .offerBox .foot89 .price88 b{font:700 clamp(16px,4.7vw,20px)/1.35 system-ui!important;margin:0;letter-spacing:-.25px;white-space:nowrap}
+body #view .offerBox .tags386 span,body #sheet .tags386 span{font-weight:650!important;line-height:1.35!important;background:#302d3b!important;color:#ded9ea!important;border:0!important}
+body #view .offerBox .tags386 span.standard88,body #sheet .tags386 span.standard88{background:#243349!important;color:#acd5fe!important}
+body :is(#view,#sheet) :is(.lotButtons,.batch) button.keep:enabled,body #view .batch>button[data-a="multi/keep"]:enabled,body #view .offerBox .lotButtons button.keep:enabled{background:#24374a!important;border:1px solid #425f79!important;color:#b6deff!important}
+body :is(#view,#sheet) :is(.lotButtons,.batch) button[data-a^="offer/change/"]:enabled{background:#352c47!important;border:1px solid #57476e!important;color:#e0ceff!important}
+body :is(#view,#sheet) .offerBox .lotButtons>button.cancel88,body :is(#view,#sheet) button.cancel88:enabled,body #view .offerBox button[data-a^="drop387/"].cancel88{display:flex!important;align-items:center;justify-content:center;min-height:40px!important;height:40px!important;box-sizing:border-box;padding:6px 12px!important;font:650 13px/1.3 system-ui!important;text-transform:none!important;letter-spacing:0!important;background:#302833!important;border:1px solid #58404e!important;color:#ffc6d1!important;border-radius:11px;width:100%!important;margin:0!important}
+body #view .offerBox .offerActions>.lotButtons{margin-top:0!important}
+body #sheet:has(.profile386)>.between:first-child{position:relative!important;border:none!important;box-shadow:none!important;padding:0!important;margin:0 0 12px!important}
+body #sheet:has(.profile386)>.between:first-child>button.round{position:absolute!important;top:-6px;right:-5px}
+body #sheet .profile386{padding-right:29px;grid-template-columns:clamp(54px,17vw,80px) minmax(0,1fr);gap:10px}
+body #sheet .profile386 .owner{margin-left:3px!important}
+body #sheet .link89{display:block;width:100%;margin:12px 0 0}
+body #sheet:has(.profile386) .link89 a.steamBtn{display:flex!important;width:100%!important;max-width:none!important;min-height:42px;height:auto;gap:8px;justify-content:center;text-align:center;padding:9px!important;background:#282432!important;border:1px solid #443e51!important;color:#e3dcf1!important;letter-spacing:0!important;text-transform:none!important;white-space:normal!important;overflow-wrap:anywhere;font:600 13px/1.35 system-ui!important}
+body #sheet .link89 svg{flex:none;width:17px;height:17px}
+#sheet .book89{margin-top:10px;font-size:14px}
+.bookHead89,.level89{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px}
+.bookHead89{flex-wrap:wrap;color:#dad2ed}.bookHead89 small{margin-left:auto}
+.level89{font-variant-numeric:tabular-nums;color:#c5bfd3}.level89 b{margin-left:auto}.level89 span:first-child{width:36px}
+.mine89{background:#183c34;color:#98f1c8;border-radius:9px}
+body details summary{list-style:none}body details summary::-webkit-details-marker{display:none}
+body details>summary::after,body .picker summary:after,body .advanced summary:after{display:none!important;content:none!important}
+body .picker summary,body .advanced summary{border-radius:10px;background:#312b3f;padding:10px}
+body .pages>div{flex-wrap:wrap;justify-content:center}
+/* Primary and secondary actions */
+body #view .offerBox .lotButtons button.relist:enabled,body #sheet .lotButtons button.relist:enabled,body #view .batch button.relist:enabled,body :is(#view,#sheet) button.flag384:enabled,body :is(#view,#sheet) .lotButtons button.approve:enabled,body #view .batch button:is(.flag384,.approve):enabled{background:#127e55!important;color:white!important;border:1px solid #289666!important}
+body :is(#view,#sheet) .lotButtons button.keep:enabled,body #view .batch>button[data-a="multi/keep"]:enabled,body #view .offerBox .lotButtons button.keep:enabled{background:#292834!important;border:1px solid #514f64!important;color:#c8dffc!important}
+body :is(#view,#sheet) :is(.lotButtons,.batch) button[data-a^="offer/change/"]:enabled{background:#302b3e!important;color:#ddd5f7!important;border:1px solid #5b506f!important}
+body :is(#view,#sheet) .lotButtons button:enabled:active{filter:brightness(1.25);transform:scale(.987)}
+body #view .offerBox.warn387,#sheet .eventHead.warn387{--tone:#ff8895}
+body #view .offerBox.warn387{border-left-color:#b1586a!important}
+body #view .offerBox .head88 strong{color:var(--tone)!important}
+body #sheet:has(.profile386) .link89 a.steamBtn{font-size:clamp(11px,3.3vw,13px)!important}
+body #sheet:has(.profile386) .profile386{padding-right:34px}
+body #sheet .profile386 b{text-wrap:balance}
+body #sheet .groupBox:has(#customPrice){background:#211e2c;border:1px solid #3c374c;padding:10px}
+body #sheet .groupBox button[data-a="do:custom"]{background:#302b3e!important;border:1px solid #5b506f!important;color:#ddd5f7!important;font:650 14px/1.3 system-ui!important;text-transform:none!important;letter-spacing:0!important;min-height:44px}
+body #sheet .positions386 summary{background:#302b3e;border-color:#514f64}
+body #sheet .positions386{scroll-margin:10px}
+body #sheet .positions386 .lotLine{margin-top:7px}
+body #sheet .positions386 h4{text-transform:none!important;letter-spacing:0}
+body #view .offerBox .head88{column-gap:5px}
+@media(max-width:355px){
+body #view .offerBox .head88 .phase{font-size:10px!important;padding:4px!important}
+body #view .offerBox .head88 strong{font-size:12px!important}
+body #view .offerBox .head88 .owner{font-size:10px!important;padding:4px!important}
+body #view .offerBox .foot89 time{font-size:10px!important}
+}
 </style>
 <span id="pull" hidden></span><dialog id="reportPane"></dialog><header id="top"></header><aside id="jobs" role="status" hidden></aside><main id="view"></main><footer id="bottom"></footer><dialog id="sheet"></dialog><input type="file" id="file" accept=".json,application/json" hidden>
 <script>
@@ -432,7 +490,8 @@ h+=engine()+'<div class="jump">'+btn('tab2',I('inbox')+'Inbox '+pendingCount(),'
 // HIDDEN: h+='<h2>'+(tab===6?recentTitle():titles()[tab])+'</h2><div class="tabs">'+[{id:0,name:L('All','Все')},...accounts].map(a=>btn('select'+a.id,esc(a.name),acct===a.id?'chosen':'')).join('')+'</div>'
 // HIDDEN: if(tab===2)h+='<h2>Inbox</h2><div class="tabs">'+accounts.map(a=>btn('accountFilter:'+a.id,esc(a.name)+(inboxAccounts.has(a.id)?' ×':''),inboxAccounts.has(a.id)?'chosen':'')).join('')+'</div>'
 // HIDDEN: if(tab===6)h+=btn('back385','← '+titles()[0],'secondary')
-if(tab===6)h+=btn('back385','← '+L('Back','Назад'),'secondary')
+// HIDDEN: if(tab===6)h+=btn('back385','← '+L('Back','Назад'),'secondary')
+if(tab===6)h+=btn('back385',L('Back','Назад'),'secondary')
 // HIDDEN: if(tab===2)h+=accountsBar(accounts)
 if(tab===2)h+=accountsBar(accounts)
 else if(tab===4)h+=''
@@ -469,7 +528,8 @@ function groups387(list){
   groups.get(n).push(x)
  }
  families387=[...groups.entries()]
- return families387.map(([name,items],i)=>btn('family387/'+i,art(items[0].name)+'<div><b>'+esc(name)+'</b><div class="badges">'+[...new Set(items.map(x=>x.name===name?quality(x):x.name.split(' ')[0]))].map(q=>'<span>'+esc(tag386(q))+'</span>').join('')+'</div><small>'+items.length+L(' profiles',' профилей')+'</small></div><strong>›</strong>','family387')).join('')||'<p>'+L('No items','Нет предметов')+'</p>'
+// HIDDEN:  return families387.map(([name,items],i)=>btn('family387/'+i,art(items[0].name)+'<div><b>'+esc(name)+'</b><div class="badges">'+[...new Set(items.map(x=>x.name===name?quality(x):x.name.split(' ')[0]))].map(q=>'<span>'+esc(tag386(q))+'</span>').join('')+'</div><small>'+items.length+L(' profiles',' профилей')+'</small></div><strong>›</strong>','family387')).join('')||'<p>'+L('No items','Нет предметов')+'</p>'
+ return families387.map(([name,items],i)=>btn('family387/'+i,art(items[0].name)+'<div><b>'+esc(name)+'</b><div class="badges">'+[...new Set(items.map(x=>x.name===name?quality(x):x.name.split(' ')[0]))].map(q=>'<span>'+esc(tag386(q))+'</span>').join('')+'</div><small>'+items.length+L(' profiles',' профилей')+'</small></div>','family387')).join('')||'<p>'+L('No items','Нет предметов')+'</p>'
 }
 function family387(i){
  const g=families387[i]
@@ -487,7 +547,8 @@ let filters={}
 const quality=x=>/^(обычный|обычное|normal)$/i.test(x.quality)?"Standard":x.quality||x.name.match(/^(Inscribed|Corrupted|Genuine|Autographed|Exalted|Unusual|Auspicious|Heroic|Frozen|Cursed|Elder|Infused|Standard) /)?.[1]||'Standard'
 const hero=x=>x.hero||'?'
 const typeName=x=>(kinds[x.kind]||x.kind)+(x.filter&&['listings','sell','buyorder'].includes(x.kind)?'_SPECIFIC':'')
-const ordersList=()=>[['',L('Default','По умолчанию')],['price',L('Price ↑','Цена ↑')],['-price',L('Price ↓','Цена ↓')],['name','A → Z'],['-name','Z → A'],['hero',L('Hero','Герой')],['quality',L('Quality','Качество')],['-at',L('Recently checked','Недавно проверенные')],['at',L('Oldest check','Давно проверенные')],['interval',L('Shortest interval','Чаще проверяются')],['-id',L('Newest profiles','Сначала новые')]]
+// HIDDEN: const ordersList=()=>[['',L('Default','По умолчанию')],['price',L('Price ↑','Цена ↑')],['-price',L('Price ↓','Цена ↓')],['name','A → Z'],['-name','Z → A'],['hero',L('Hero','Герой')],['quality',L('Quality','Качество')],['-at',L('Recently checked','Недавно проверенные')],['at',L('Oldest check','Давно проверенные')],['interval',L('Shortest interval','Чаще проверяются')],['-id',L('Newest profiles','Сначала новые')]]
+const ordersList=()=>[['',L('Default','По умолчанию')],['price',L('Lowest Price','Сначала дешевле')],['-price',L('Highest Price','Сначала дороже')],['name','A–Z'],['-name','Z–A'],['hero',L('Hero','Герой')],['quality',L('Quality','Качество')],['-at',L('Recently checked','Недавно проверенные')],['at',L('Oldest check','Давно проверенные')],['interval',L('Shortest interval','Чаще проверяются')],['-id',L('Newest profiles','Сначала новые')]]
 function filterMenu(){
  const f=filters,all=L('All','Все')
  const pick=(k,title,opts)=>'<label>'+title+'<select id="p_'+k+'">'+opts.map(([v,t])=>'<option value="'+esc(v)+'" '+(v===f[k]?'selected':'')+'>'+esc(t)+'</option>').join('')+'</select></label>'
@@ -570,9 +631,13 @@ function tags88(x){
 function badges(x){return '<div class="badges tags386">'+tags88(x).map(v=>'<span class="'+(v==='Standard'?'standard88':/^Kinetic/.test(v)?'kin386':'')+'">'+esc(v)+'</span>').join('')+'</div>'}
 // HIDDEN: function event88(k){return ({buy_auto:'Auto Buy Triggered',buy_btn:'Manual Purchase',purchase_match:'Purchase Matched',relist:'Relist',keep:'Keep Price',floor:'Minimum Price Update',interval:'Interval Update',bulk:'Bulk Relist'})[String(k).toLowerCase().replace(/ /g,'_')]||tag386(k)}
 function event88(k){return ({buy_auto:'Auto Buy Triggered',buy_btn:'Manual Purchase',purchase_match:'Purchase Matched',buy:'Auto Buy',listings:'Price Check',buyorder:'Buy Order',sell:'Sale Check',relist:'Relist',keep:'Keep Price',floor:'Minimum Price Update',interval:'Interval Update',bulk:'Bulk Relist'})[String(k).toLowerCase().replace(/ /g,'_')]||tag386(k)}
-function head88(x,title){return '<div class="head88"><strong>'+heading387(title)+'</strong><span class="owner">'+account(x.a)+'</span><time>'+(x.at?fmtDate(x.at):'')+'</time></div>'}
+// HIDDEN: function head88(x,title){return '<div class="head88"><strong>'+heading387(title)+'</strong><span class="owner">'+account(x.a)+'</span><time>'+(x.at?fmtDate(x.at):'')+'</time></div>'}
+function head88(x,title,status=''){
+ return '<div class="head88"><strong>'+heading387(title)+'</strong>'+status+'<span class="owner">'+account(x.a)+'</span></div>'
+}
 function item88(x){return '<div class="body88"><div><b>'+esc(plainName(x))+'</b>'+badges(x)+'</div>'+art(x.name)+'</div>'}
-function price88(x){return '<div class="price88">'+(x.price==null?'':money(x.price))+(x.target?' → <b>'+money(x.target)+'</b>':'')+'</div>'}
+// HIDDEN: function price88(x){return '<div class="price88">'+(x.price==null?'':money(x.price))+(x.target?' → <b>'+money(x.target)+'</b>':'')+'</div>'}
+function price88(x){return '<div class="foot89"><div class="price88">'+(x.price==null?'':money(x.price))+(x.target?' → <b>'+money(x.target)+'</b>':'')+'</div><time>'+(x.at?fmtDate(x.at):'')+'</time></div>'}
 
 function rows(xs,k){
  return xs.map(x=>{
@@ -587,7 +652,8 @@ function rows(xs,k){
 function accessGuide(){return '<div class="groupBox">'+L('View only. To allow changes on this phone, open MOBILE.bat on your PC, select 6 and enter YES. This allows real relists.','Только просмотр. Чтобы разрешить этому телефону менять профили и перевыставлять лоты, открой MOBILE.bat на ПК, выбери 6 и введи YES.')+'</div>'}
 
 // HIDDEN: function modal(title,body){openMarker=null;$('sheet').innerHTML='<div class="between"><h3>'+title+'</h3>'+round('close','close',L('Close','Закрыть'))+'</div>'+body;if(!$('sheet').open)$('sheet').showModal()}
-function modal(title,body){openMarker=null;$('sheet').innerHTML='<div class="between"><h3>'+title+'</h3>'+round('close','close',L('Close','Закрыть'))+'</div>'+body;dialog.scrollTop=0;enhanceChoices();if(!$('sheet').open)$('sheet').showModal()}
+// HIDDEN: function modal(title,body){openMarker=null;$('sheet').innerHTML='<div class="between"><h3>'+title+'</h3>'+round('close','close',L('Close','Закрыть'))+'</div>'+body;dialog.scrollTop=0;enhanceChoices();if(!$('sheet').open)$('sheet').showModal()}
+function modal(title,body){openMarker=null;$('sheet').innerHTML='<div class="between"><h3>'+title+'</h3>'+round('close','close',L('Close','Закрыть'))+'</div>'+body;dialog.scrollTop=0;enhanceChoices();if(!$('sheet').open){const close=dialog.querySelector('[data-a=close]');if(dialog.querySelector('.link89')&&close)close.autofocus=true;dialog.showModal()}}
 function tag386(value){
  let s=String(value||'').trim().replace(/_/g,' ')
  if(!s)return ''
@@ -614,7 +680,9 @@ function profileTags386(x){
  return '<div class="tags386">'+[...new Set(tags.filter(v=>v&&!/^(Common|Uncommon|Rare|Mythical|Legendary|Immortal|Arcana|Ancient)$/i.test(v)))].map(t=>'<span class="'+(t==='Standard'?'standard88':/^Kinetic/.test(t)?'kin386':'')+'">'+esc(t)+'</span>').join('')+'</div>'
 }
 function profile386(x){
- return '<div class="top386"><span class="owner">'+account(x.a)+'</span>'+steamLink(x,false,true)+'</div><div class="profile386">'+art(x.name)+'<b>'+esc(plainName(x))+'</b></div>'+profileTags386(x)
+// HIDDEN:  return '<div class="top386"><span class="owner">'+account(x.a)+'</span>'+steamLink(x,false,true)+'</div><div class="profile386">'+art(x.name)+'<b>'+esc(plainName(x))+'</b></div>'+profileTags386(x)
+ const name=String(x.name).split(/\s+—\s+/)[0]
+ return '<div class="profile386">'+art(name)+'<b>'+esc(plainName(x))+' <span class="owner">'+account(x.a)+'</span></b></div>'+profileTags386(x)+'<div class="link89">'+steamLink({...x,name})+'</div>'
 }
 function recentRows386(profiles){
  return profiles.filter(p=>p.at).sort((a,b)=>b.at-a.at).map(x=>btn('item:profiles:'+data.profiles.indexOf(x),
@@ -623,7 +691,8 @@ function recentRows386(profiles){
 }
 function priceMetrics386(x){
  const edit=mode==='live'&&data.controls
- const cell=(title,v,id)=>{const inner='<small>'+title+(id?' ›':'')+'</small><b>'+esc(v)+'</b>';return id?btn('adjust386/'+id,inner):'<div>'+inner+'</div>'}
+// HIDDEN:  const cell=(title,v,id)=>{const inner='<small>'+title+(id?' ›':'')+'</small><b>'+esc(v)+'</b>';return id?btn('adjust386/'+id,inner):'<div>'+inner+'</div>'}
+ const cell=(title,v,id)=>{const inner='<small>'+title +'</small><b>'+esc(v)+'</b>';return id?btn('adjust386/'+id,inner):'<div>'+inner+'</div>'}
  return '<div class="metrics edit386">'+(x.kind==='appear'&&x.price==null?'':cell(x.kind==='sell'?L('Minimum Sale Price','Минимальная цена продажи'):L('Price Limit','Лимит цены'),money(x.price),edit&&x.kind==='sell'?'amount':''))+
 // HIDDEN:  cell(L('Check Every','Интервал проверок'),x.interval%60===0?x.interval/60+L(' h',' ч'):x.interval+L(' min',' мин'),edit&&data.features>=381?'minutes':'')+'</div><small>'+L('Last Check','Проверка')+' · '+fmtDate(x.at)+'</small>'
  cell(L('Check Every','Интервал проверок'),x.interval%60===0?x.interval/60+L(' h',' ч'):x.interval+L(' min',' мин'),edit&&data.features>=381?'minutes':'')+'</div><small>'+L('Last Check','Проверка')+'  '+fmtDate(x.at)+'</small>'
@@ -675,12 +744,14 @@ if(mode==='live'&&data.controls&&r){
 // HIDDEN: if(mode==='live'&&data.controls&&k==='offers'&&x.actionable&&r&&data.features>=380)h+='<div class="groupBox"><label>'+L('Custom buyer price, ₽','Своя цена для покупателя, ₽')+'<input id="customPrice" inputmode="decimal"></label>'+btn('do:custom',L('Relist at my price','Перевыставить по своей цене'),'full')+'</div>'
 if(k==='offers')h+='<div data-key="'+x.marker+'"><div class="offerActions">'+offerActions(x)+'</div></div>'
 // HIDDEN: if(mode==='live'&&data.controls&&k==='offers'&&x.status==='open'&&x.actionable&&r&&data.features>=380)h+='<div class="groupBox"><label>'+L('Custom buyer price, ₽','Своя цена для покупателя, ₽')+'<input id="customPrice" inputmode="decimal"></label>'+btn('do:custom',L('Relist at my price','Перевыставить по своей цене'),'full')+'</div>'
-if(mode==='live'&&data.controls&&k==='offers'&&(x.actionable||x.canRetry)&&r&&data.features>=380)h+='<div class="groupBox"><label>'+L('Custom buyer price, ₽','Своя цена для покупателя, ₽')+'<input id="customPrice" inputmode="decimal"></label>'+btn('do:custom',L('Relist at my price','Перевыставить по своей цене'),'full')+'</div>'
+// HIDDEN: if(mode==='live'&&data.controls&&k==='offers'&&(x.actionable||x.canRetry)&&r&&data.features>=380)h+='<div class="groupBox"><label>'+L('Custom buyer price, ₽','Своя цена для покупателя, ₽')+'<input id="customPrice" inputmode="decimal"></label>'+btn('do:custom',L('Relist at my price','Перевыставить по своей цене'),'full')+'</div>'
+if(mode==='live'&&data.controls&&k==='offers'&&(x.actionable||x.canRetry)&&r&&data.features>=380)h+='<div class="groupBox"><label>'+L('Custom buyer price, ₽','Своя цена для покупателя, ₽')+'<input id="customPrice" inputmode="decimal"></label>'+btn('do:custom',L('Relist At My Price','Перевыставить по своей цене'),'full')+'</div>'
 if(!data.controls&&mode==='live'&&['profiles','offers'].includes(k))h+=accessGuide()
 // HIDDEN: modal('<div class="focusItem">'+art(x.name)+'<div><b>'+esc(x.name)+'</b></div></div>',h)
 h+=gemPanel(x)
 // HIDDEN: if(k==='profiles'||k==='lots')h+=positionPanel(x)
-if(['profiles','lots','offers'].includes(k))h+=positionPanel(x)
+// HIDDEN: if(['profiles','lots','offers'].includes(k))h+=positionPanel(x)
+if(['profiles','lots','offers','history'].includes(k))h+=positionPanel(x)
 if(!data.images?.[x.name])h+='<small>'+L('No Steam image yet. Check the item, then refresh.','Нет изображения Steam. Проверь предмет и обнови экран.')+'</small>'
 // HIDDEN: modal('<div class="focusItem">'+art(x.name)+'<div><b>'+esc(x.name)+'</b><small>'+esc(x.filter||'')+'</small></div></div>',h)
 // HIDDEN: if(['lots','profiles'].includes(k))h+=steamLink(x)
@@ -690,7 +761,8 @@ if(!data.images?.[x.name])h+='<small>'+L('No Steam image yet. Check the item, th
 // HIDDEN: modal('<div class="focusItem">'+art(x.name)+'<div><b>'+esc(x.name)+'</b>'+badges(x)+'<span class="owner">'+account(x.a)+'</span></div></div>',h)
 // HIDDEN: modal(k==='profiles'?profile386(x):'<div class="focusItem">'+art(x.name)+'<div><b>'+esc(x.name)+'</b>'+badges(x)+'<span class="owner">'+account(x.a)+'</span></div></div>',h)
 // HIDDEN: modal(['offers','profiles','lots'].includes(k)?profile386(x):'<div class="focusItem">'+art(x.name)+'<div><b>'+esc(x.name)+'</b>'+badges(x)+'<span class="owner">'+account(x.a)+'</span></div></div>',h)
-modal(['offers','profiles','lots'].includes(k)?profile386(x):'<div class="focusItem">'+art(x.name)+'<div><b>'+esc(plainName(x))+'</b>'+badges(x)+'<span class="owner">'+account(x.a)+'</span></div></div>',h)
+// HIDDEN: modal(['offers','profiles','lots'].includes(k)?profile386(x):'<div class="focusItem">'+art(x.name)+'<div><b>'+esc(plainName(x))+'</b>'+badges(x)+'<span class="owner">'+account(x.a)+'</span></div></div>',h)
+modal(profile386(x),h)
 openMarker=k==='offers'?x.marker:null
 if(openMarker)selected={r,x,token:saved()?.token}
 loadMemo(x)
@@ -902,7 +974,8 @@ function steamLink(x,guard=false,compact=false){
 // HIDDEN:  return '<a class="steamBtn '+(guard?'guard':'')+'" rel="noopener noreferrer" target="_blank" href="'+esc(link)+'">'+I(guard?'shield':'external')+L(guard?'Confirm in Steam':'Open in Steam',guard?'Подтвердить в Steam':'Открыть в Steam')+'</a>'
 // HIDDEN:  return '<a class="steamBtn '+(guard?'guard':'')+'" rel="noopener noreferrer" target="_blank" href="'+esc(link)+'">'+I(guard?'shield':'external')+(compact?'Steam':guard?L('Confirm in Steam','Подтвердить в Steam'):esc(x.name))+'</a>'
 // HIDDEN:  return '<a class="steamBtn '+(guard?'guard':'')+'" rel="noopener noreferrer" target="_blank" href="'+esc(link)+'">'+I(guard?'shield':'external')+(compact?'':guard?L('Confirm in Steam','Подтвердить в Steam'):esc(x.name))+'</a>'
- return '<a aria-label="Steam Market" title="Steam Market" class="steamBtn '+(guard?'guard':'')+'" rel="noopener noreferrer" target="_blank" href="'+esc(link)+'">'+I(guard?'shield':'external')+(compact?'':guard?L('Confirm in Steam','Подтвердить в Steam'):esc(x.name))+'</a>'
+// HIDDEN:  return '<a aria-label="Steam Market" title="Steam Market" class="steamBtn '+(guard?'guard':'')+'" rel="noopener noreferrer" target="_blank" href="'+esc(link)+'">'+I(guard?'shield':'external')+(compact?'':guard?L('Confirm in Steam','Подтвердить в Steam'):esc(x.name))+'</a>'
+ return '<a aria-label="Steam Market" title="Steam Market" class="steamBtn '+(guard?'guard':'')+'" rel="noopener noreferrer" target="_blank" href="'+esc(link)+'">'+I(guard?'shield':'external')+(compact?'':guard?L('Confirm in Steam','Подтвердить в Steam'):esc(plainName(x)))+'</a>'
 }
 // HIDDEN: function offerActions(x){
 // HIDDEN:  const key=x.marker
@@ -994,7 +1067,10 @@ const rowAsk=(label,hit)=>'<div class="step"><b>'+esc(label)+'</b><div class="ro
 function offerActions(x){
  const key=x.marker, n=Object.keys(x.bulk||{}).length
 // HIDDEN:  if(pendingActions.some(j=>j.x.marker===key))return '<small>'+L('Queued','В очереди')+'</small>'
- if(pendingActions.some(j=>j.x.marker===key))return btn('drop387/'+key,L('Cancel Queued Request','Снять с очереди'),'decline')
+// HIDDEN:  if(pendingActions.some(j=>j.x.marker===key))return btn('drop387/'+key,L('Cancel Queued Request','Снять с очереди'),'decline')
+// HIDDEN:  if(pendingActions.some(j=>j.x.marker===key))return btn('drop387/'+key,L('Cancel Relist','Отменить перевыставление'),'decline full cancel88')
+ const queued89=pendingActions.find(j=>j.x.marker===key)
+ if(queued89)return btn('drop387/'+key,(['relist','bulk'].includes(queued89.op)?L('Cancel Relist','Отменить перевыставление'):L('Cancel Request','Отменить запрос')),'decline full cancel88')
  const hit=(op,title,style)=>btn('offer/'+op+'/'+key,title,style)
  const row=(op,title,style)=>inlinePlan&&inlinePlan.key===key&&inlinePlan.op===op?rowAsk(inlinePlan.label,hit):hit(op,title,style)
  const modern=data.features>=383&&data.controls&&mode==='live'
@@ -1006,6 +1082,7 @@ function offerActions(x){
 // HIDDEN:   html='<div role="status" class="working"><i></i>'+ (canUndo?L('Request pending','Запрос ожидает отправки'):x.status==='running'?esc(stage(x)):L('Request pending','Запрос в очереди'))+'</div>'
 
 // HIDDEN:   if(canUndo||modern&&x.canStop)html+=hit('stop',L('Cancel','Отменить'),'decline')
+// HIDDEN:   if(canUndo||modern&&x.canStop)html+=hit('stop',L('Cancel Relist','Отменить перевыставление'),'decline full cancel88')
   if(canUndo||modern&&x.canStop)html+=hit('stop',L('Cancel Relist','Отменить перевыставление'),'decline full cancel88')
  }else if(['waiting','ack','submitted','unverified'].includes(x.status)){
 // HIDDEN:   html+='<div class="pending">'+I('shield')+esc(stage(x))+'</div>'
@@ -1037,16 +1114,20 @@ function offerBox(x){
  const hot=x.actionable||x.status==='waiting',title=brief(x)
  const waiting=['waiting','ack','submitted','unverified'].includes(x.status)
 // HIDDEN:  const status=waiting?'':'<span class="phase '+(hot?'hot':'')+'">'+esc(x.status==='running'?L('Request pending','Запрос в очереди'):stage(x))+'</span>'
- const status=waiting||x.status==='running'?'':'<span class="phase '+(hot?'hot':'')+'">'+esc(stage(x))+'</span>'
+// HIDDEN:  const status=waiting||x.status==='running'?'':'<span class="phase '+(hot?'hot':'')+'">'+esc(stage(x))+'</span>'
+ const queued=pendingActions.some(j=>j.x.marker===x.marker)
+ const status=waiting?'':'<span class="phase">'+esc(queued?L('Queued','В очереди'):isMine(x)||x.status==='running'?L('In Progress','В работе'):stage(x))+'</span>'
 // HIDDEN:  return '<article class="offerBox" data-key="'+x.marker+'">'+btn('item:offers:'+data.offers.indexOf(x),
 // HIDDEN:  return '<article class="offerBox '+(picked.has(x.marker)?'picked':'')+'" data-key="'+x.marker+'">'+btn('item:offers:'+data.offers.indexOf(x),
  return '<article class="offerBox rail387 '+tone387(title)+' '+(picked.has(x.marker)?'picked':'')+'" data-key="'+x.marker+'">'+btn('item:offers:'+data.offers.indexOf(x),
 // HIDDEN:  '<div class="eventHead"><strong>'+(/DETHRONED|BELOW YOUR PRICE/i.test(title)?'🔥 ':'')+esc(title)+'</strong><span class="owner">'+account(x.a)+'</span>'+status+'</div>'+
 // HIDDEN:  '<div class="eventHead"><strong>'+heading387(title)+'</strong><span class="owner">'+account(x.a)+'</span>'+status+'</div>'+
- head88(x,title)+
+// HIDDEN:  head88(x,title)+
+ head88(x,title,status)+
 // HIDDEN:  '<div class="product"><div class="grow"><b>'+esc(x.name)+'</b>'+badges(x)+'</div>'+art(x.name)+'</div>'+
 // HIDDEN:  '<div class="product"><div class="grow"><b>'+esc(plainName(x))+'</b>'+badges({...x,filter:x.filter||data.profiles.find(r=>r.id===x.rid&&r.a===x.a)?.filter})+'</div>'+art(x.name)+'</div>'+
- item88({...x,filter:x.filter||data.profiles.find(r=>r.id===x.rid&&r.a===x.a)?.filter})+status+
+// HIDDEN:  item88({...x,filter:x.filter||data.profiles.find(r=>r.id===x.rid&&r.a===x.a)?.filter})+status+
+ item88({...x,filter:x.filter||data.profiles.find(r=>r.id===x.rid&&r.a===x.a)?.filter})+
 // HIDDEN:  '<div class="quote">'+money(x.price)+(x.target?' → <b>'+money(x.target)+'</b>':'')+'<time>'+fmtDate(x.at)+'</time></div>','openLot')+
  price88(x),'openLot')+
 // HIDDEN:  '<div class="offerActions">'+offerActions(x)+'</div></article>'
@@ -1118,7 +1199,8 @@ function jobsBar(){
   const stageName=({verify:j.due*1000>Date.now()?L('Verify at ','Проверка в ')+fmtDate(j.due):L('Verifying Steam','Сверка со Steam'),queue:L('Queued','В очереди'),waiting:L('Request pending','Запрос в очереди'),check:L('Checking prices','Проверяем цены'),peer:L('Checking listings','Проверяем лоты'),relist:L('Relisting','Перевыставляем'),send:L('Request pending','Запрос отправляется')})[j.stage]||j.stage
 // HIDDEN:   return '<div><i></i><div><b>'+esc(stageName)+(j.total>1?' '+(j.done+1)+'/'+j.total:'')+(Number.isFinite(j.percent)?' '+j.percent+'%':'')+'</b><small>'+account(j.a)+' | '+esc(j.name)+'</small></div></div>'
 // HIDDEN:   return '<div><i></i><div><b>'+esc(stageName)+' ['+account(j.a)+']'+(j.total>1?' '+(j.done+1)+'/'+j.total:'')+(Number.isFinite(j.percent)?' '+j.percent+'%':'')+'</b><small>'+esc(plainName(j))+'</small></div>'+(!i&&jobs.length>1?'<strong>'+(expanded387?'⌃':'+'+(jobs.length-1)+' ⌄')+'</strong>':'')+'</div>'
-  return '<div><i></i><div><b>'+esc(['send','waiting','queue'].includes(j.stage)?event88(j.op||j.kind||(j.lid?'Relist':'Price Check'))+' '+(j.stage==='queue'?'Queued':'Pending'):stageName)+' '+account(j.a)+(j.total>1?' '+(j.done+1)+'/'+j.total:'')+(Number.isFinite(j.percent)?' '+j.percent+'%':'')+'</b><small>'+esc(plainName(j))+'</small></div>'+(!i&&jobs.length>1?'<strong>'+(expanded387?'⌃':'+'+(jobs.length-1)+' ⌄')+'</strong>':'')+'</div>'
+// HIDDEN:   return '<div><i></i><div><b>'+esc(['send','waiting','queue'].includes(j.stage)?event88(j.op||j.kind||(j.lid?'Relist':'Price Check'))+' '+(j.stage==='queue'?'Queued':'Pending'):stageName)+' '+account(j.a)+(j.total>1?' '+(j.done+1)+'/'+j.total:'')+(Number.isFinite(j.percent)?' '+j.percent+'%':'')+'</b><small>'+esc(plainName(j))+'</small></div>'+(!i&&jobs.length>1?'<strong>'+(expanded387?'⌃':'+'+(jobs.length-1)+' ⌄')+'</strong>':'')+'</div>'
+  return '<div><i></i><div><b>'+esc(['send','waiting','queue'].includes(j.stage)?event88(j.op||j.kind||(j.lid?'Relist':'Price Check'))+' '+(j.stage==='queue'?'Queued':'Pending'):stageName)+' '+account(j.a)+(j.total>1?' '+(j.done+1)+'/'+j.total:'')+(Number.isFinite(j.percent)?' '+j.percent+'%':'')+'</b><small>'+esc(plainName(j))+'</small></div>'+(!i&&jobs.length>1?'<strong>'+(expanded387?L('Collapse','Свернуть'):'+'+(jobs.length-1))+'</strong>':'')+'</div>'
  }).join('')
 }
 function confirmStop387(x){return confirm(L('Cancel this request?','Отменить действие?')+'\n'+x.name+' ['+account(x.a)+']')}
@@ -1172,7 +1254,9 @@ function tone387(t){
 }
 function heading387(t){
 // HIDDEN:  return (/dethroned/i.test(t)?'⚠️ ':/below|fire/i.test(t)?'🔥 ':'')+esc(tag386(String(t).replace(/[🔥⚠️🚨]/gu,'')))
- return (/dethroned/i.test(t)?'🚨 ':/below|fire/i.test(t)?'🔥 ':'')+esc(tag386(String(t).replace(/[🔥⚠️🚨]/gu,'')))
+// HIDDEN:  return (/dethroned/i.test(t)?'🚨 ':/below|fire/i.test(t)?'🔥 ':'')+esc(tag386(String(t).replace(/[🔥⚠️🚨]/gu,'')))
+ if(/dethroned/i.test(t))return '🚨 DETHRONED'
+ return (/below|fire/i.test(t)?'🔥 ':'')+esc(tag386(String(t).replace(/[🔥⚠️🚨]/gu,'')))
 }
 function buyCard387(x){
  return '<article class="offerBox find387 '+tone387(x.kind)+'" data-find="'+esc(x.ref)+'">'+btn('item:buys:'+data.buys.indexOf(x),
@@ -1567,24 +1651,48 @@ window.addEventListener('popstate',e=>{
 if(location.hash==='#recent-checks'&&history.state?.recent){tab=6;acct=history.state.acct||0}
 const recentTitle=()=>L('Recent checks','Последние проверки')
 const day14=()=>{const d=new Date();d.setDate(d.getDate()-13);return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')}
+// HIDDEN: function positionPanel(x){
+// HIDDEN:  const list=data.lots.filter(y=>y.a===x.a&&y.name===x.name)
+// HIDDEN:  const ranks=(x.book||[]).flatMap(([mine],i)=>mine?['#'+(i+1)]:[])
+// HIDDEN:  const summary=ranks.length?ranks.join(', '):L('No verified rank','Позиция не подтверждена')
+// HIDDEN: // HIDDEN: // HIDDEN:  const lots=list.map(y=>line(money(y.price),y.net!=null?money(y.net):'—')).join('')
+// HIDDEN: // HIDDEN: // HIDDEN:  const lots=list.map(y=>line(money(y.price),y.net!=null?money(y.net):'—')+steamLink(y)).join('')
+// HIDDEN: // HIDDEN:  const lots=list.map(y=>'<div class="lotLine">'+steamLink(y,false,true)+'<b>'+money(y.price)+'</b><span>'+(y.net!=null?money(y.net):'—')+'</span></div>').join('')
+// HIDDEN: // HIDDEN:  return '<section class="mine"><b>'+L('My listings','Мои лоты')+' | '+list.length+'</b><small>'+L('All variants on this account | Buyer pays / You receive','Все варианты на аккаунте | Цена / К получению')+'</small>'+lots+'</section>'+
+// HIDDEN: // HIDDEN:  '<details class="depth"><summary>Steam positions <span>'+summary+'</span></summary><small>'+L('Market snapshot','Снимок рынка')+' | '+time(x.bookAt)+'</small>'+(x.book||[]).map(([mine,p],n)=>line('#'+(n+1),mine?'<span class="green">'+L('Yours','Твой')+' | '+money(p)+'</span>':money(p))).join('')+'</details>'
+// HIDDEN:  const lots=list.map(y=>'<div class="lotLine"><b>'+money(y.price)+'</b><span>'+money(y.net)+'</span>'+steamLink(y,false,true)+'</div>').join('')
+// HIDDEN: // HIDDEN:  const positions=(x.book||[]).map(([mine,p],n)=>line('#'+(n+1),mine?'<span class="green">'+L('Yours','Твой')+' · '+money(p)+'</span>':money(p))).join('')
+// HIDDEN:  const positions=(x.book||[]).map(([mine,p],n)=>line('#'+(n+1),mine?'<span class="green">'+L('Yours','Твой')+'  '+money(p)+'</span>':money(p))).join('')
+// HIDDEN:  return '<details class="depth positions386"><summary><b>'+L('My Listings','Мои лоты')+': '+list.length+'</b><span class="show386">'+L('Show Positions','Показать позиции')+' ⌄</span><span class="hide386">'+L('Hide Positions','Скрыть позиции')+' ⌃</span></summary>'+
+// HIDDEN: // HIDDEN:  (list.length?'<p><small>'+L('All variants · Buyer pays / You receive','Все варианты · Цена / К получению')+'</small></p>'+lots:'')+
+// HIDDEN:  lots+
+// HIDDEN: // HIDDEN:  '<h4>'+L('Steam Positions','Позиции Steam')+'</h4><small>'+esc(summary)+(x.bookAt?' · '+time(x.bookAt):'')+'</small>'+positions+'</details>'
+// HIDDEN:  '<h4>'+L('Steam Positions','Позиции Steam')+'</h4><small>'+esc(summary)+(x.bookAt?'  '+time(x.bookAt):'')+'</small>'+positions+'</details>'
+// HIDDEN: }
+
 function positionPanel(x){
- const list=data.lots.filter(y=>y.a===x.a&&y.name===x.name)
- const ranks=(x.book||[]).flatMap(([mine],i)=>mine?['#'+(i+1)]:[])
- const summary=ranks.length?ranks.join(', '):L('No verified rank','Позиция не подтверждена')
-// HIDDEN: // HIDDEN:  const lots=list.map(y=>line(money(y.price),y.net!=null?money(y.net):'—')).join('')
-// HIDDEN: // HIDDEN:  const lots=list.map(y=>line(money(y.price),y.net!=null?money(y.net):'—')+steamLink(y)).join('')
-// HIDDEN:  const lots=list.map(y=>'<div class="lotLine">'+steamLink(y,false,true)+'<b>'+money(y.price)+'</b><span>'+(y.net!=null?money(y.net):'—')+'</span></div>').join('')
-// HIDDEN:  return '<section class="mine"><b>'+L('My listings','Мои лоты')+' | '+list.length+'</b><small>'+L('All variants on this account | Buyer pays / You receive','Все варианты на аккаунте | Цена / К получению')+'</small>'+lots+'</section>'+
-// HIDDEN:  '<details class="depth"><summary>Steam positions <span>'+summary+'</span></summary><small>'+L('Market snapshot','Снимок рынка')+' | '+time(x.bookAt)+'</small>'+(x.book||[]).map(([mine,p],n)=>line('#'+(n+1),mine?'<span class="green">'+L('Yours','Твой')+' | '+money(p)+'</span>':money(p))).join('')+'</details>'
+ const name=String(x.name).split(/\s+—\s+/)[0],list=data.lots.filter(y=>y.a===x.a&&y.name===name)
+ const rid=x.rid??(x.kind==='sell'?x.id:undefined)
+ const profiles=data.profiles.filter(r=>r.kind==='sell'&&r.a===x.a&&r.name===name&&(rid==null||r.id===rid))
+ const books=(x.book?.length?[x]:profiles).filter(r=>r.book?.length)
  const lots=list.map(y=>'<div class="lotLine"><b>'+money(y.price)+'</b><span>'+money(y.net)+'</span>'+steamLink(y,false,true)+'</div>').join('')
-// HIDDEN:  const positions=(x.book||[]).map(([mine,p],n)=>line('#'+(n+1),mine?'<span class="green">'+L('Yours','Твой')+' · '+money(p)+'</span>':money(p))).join('')
- const positions=(x.book||[]).map(([mine,p],n)=>line('#'+(n+1),mine?'<span class="green">'+L('Yours','Твой')+'  '+money(p)+'</span>':money(p))).join('')
- return '<details class="depth positions386"><summary><b>'+L('My Listings','Мои лоты')+': '+list.length+'</b><span class="show386">'+L('Show Positions','Показать позиции')+' ⌄</span><span class="hide386">'+L('Hide Positions','Скрыть позиции')+' ⌃</span></summary>'+
-// HIDDEN:  (list.length?'<p><small>'+L('All variants · Buyer pays / You receive','Все варианты · Цена / К получению')+'</small></p>'+lots:'')+
- lots+
-// HIDDEN:  '<h4>'+L('Steam Positions','Позиции Steam')+'</h4><small>'+esc(summary)+(x.bookAt?' · '+time(x.bookAt):'')+'</small>'+positions+'</details>'
- '<h4>'+L('Steam Positions','Позиции Steam')+'</h4><small>'+esc(summary)+(x.bookAt?'  '+time(x.bookAt):'')+'</small>'+positions+'</details>'
+ const positions=books.map(r=>{
+  const rows=r.book.map(([mine,p],n)=>'<div class="level89 '+(mine?'mine89':'')+'"><span>#'+(n+1)+'</span><span>'+(mine?L('Yours','Твой'):'')+'</span><b>'+money(p)+'</b></div>').join('')
+  return '<section class="book89"><div class="bookHead89"><b>'+esc(tag386(r.filter)||L('All Listings','Все лоты'))+'</b><small>'+(r.bookAt?fmtDate(r.bookAt):'')+'</small></div>'+rows+'</section>'
+ }).join('')
+ return '<details class="depth positions386"><summary><b>'+L('My Listings','Мои лоты')+': '+list.length+'</b><span class="show386">'+L('Show Positions','Показать позиции')+'</span><span class="hide386">'+L('Hide Positions','Скрыть позиции')+'</span></summary>'+lots+
+ '<h4>'+L('Steam Positions','Позиции Steam')+'</h4>'+(positions||'<small>'+L('No price snapshot for this profile yet','Для этого профиля пока нет данных о ценах')+'</small>')+'</details>'
 }
+
+document.addEventListener('toggle',e=>{
+ const el=e.target
+ if(el.open&&el.matches('details.positions386')&&dialog.open)requestAnimationFrame(()=>{
+  if(!el.open||!el.isConnected)return
+  const mine=el.querySelector('.mine89')
+  if(mine&&mine.getBoundingClientRect().bottom-el.getBoundingClientRect().top>dialog.clientHeight-64)mine.scrollIntoView({block:'center'})
+  else el.scrollIntoView({block:'start'})
+ })
+},true)
 function enhanceChoices(){
  for(const el of dialog.querySelectorAll('.choices select')){
   const host=document.createElement('details')
@@ -1706,13 +1814,18 @@ function historyFilters(){
  const pick=(k,label,options)=>'<label>'+label+'<select id="h_'+k+'">'+options.map(([v,t])=>'<option value="'+v+'" '+(ledger[k]===v?'selected':'')+'>'+t+'</option>').join('')+'</select></label>'
 // HIDDEN:  const sortNames={at:L('Trade date','Дата сделки'),listed:L('Listed on','Дата выставления'),name:L('Item name','Название'),type:L('Transaction','Операция'),category:L('Item type','Тип предмета'),price:L('Price','Цена')}
  const sortNames={at:L('Trade date','Дата сделки'),listed:L('Listed','Дата выставления'),name:L('Item name','Название'),type:L('Transaction','Операция'),category:L('Item type','Тип предмета'),price:L('Price','Цена')}
- const sort=Object.entries(sortNames).flatMap(([k,t])=>[['-'+k,t+' ↓'],[k,t+' ↑']])
+// HIDDEN:  const sort=Object.entries(sortNames).flatMap(([k,t])=>[['-'+k,t+' ↓'],[k,t+' ↑']])
+ const sort=Object.entries(sortNames).flatMap(([k,t])=>{
+ const names=['at','listed'].includes(k)?[L('Newest First','Сначала новые'),L('Oldest First','Сначала старые')]:['name','type','category'].includes(k)?['Z–A','A–Z']:[L('Highest First','По убыванию'),L('Lowest First','По возрастанию')]
+ return [['-'+k,t+': '+names[0]],[k,t+': '+names[1]]]
+ })
  modal(L('History filters','Фильтры истории'),'<div class="choices"><input type="search" id="h_query" maxlength="150" placeholder="'+L('Item name','Название предмета')+'" value="'+esc(ledger.query)+'">'+pick('sort',L('Sort by','Сортировка'),sort)+pick('kind',L('Transaction','Операция'),[['',L('All','Все')],['sold',L('Sold','Продажи')],['bought',L('Purchased','Покупки')]])+pick('category',L('Item type','Тип предмета'),[['',L('All','Все')],['item','Item'],['gem','Gem']])+'<div class="row"><label>'+L('From','С')+'<input type="date" id="h_from" value="'+esc(ledger.from)+'"></label><label>'+L('Through','По')+'<input type="date" id="h_to" value="'+esc(ledger.to)+'"></label></div><div class="row">'+btn('resetLedger',L('Reset','Сбросить'),'full')+btn('applyLedger',L('Apply','Применить'),'cta full')+'</div></div>')
 }
 function pager(b){
  const n=Math.ceil(b.total/100),p=b.page
  const pages=[0,p-2,p-1,p,p+1,p+2,n-1].filter((x,i,a)=>x>=0&&x<n&&a.indexOf(x)===i)
- return '<div class="pages"><span>'+L('Showing ','Показано ')+(b.total?p*100+1:0)+'–'+Math.min(b.total,(p+1)*100)+L(' of ',' из ')+b.total.toLocaleString(ru?'ru':'en')+'</span><div>'+(p?btn('pg'+(p-1),'‹'):'')+pages.map((x,i)=>(i&&x>pages[i-1]+1?' … ':'')+btn('pg'+x,x+1,p===x?'chosen':'')).join('')+(p+1<n?btn('pg'+(p+1),'›'):'')+'</div></div>'
+// HIDDEN:  return '<div class="pages"><span>'+L('Showing ','Показано ')+(b.total?p*100+1:0)+'–'+Math.min(b.total,(p+1)*100)+L(' of ',' из ')+b.total.toLocaleString(ru?'ru':'en')+'</span><div>'+(p?btn('pg'+(p-1),'‹'):'')+pages.map((x,i)=>(i&&x>pages[i-1]+1?' … ':'')+btn('pg'+x,x+1,p===x?'chosen':'')).join('')+(p+1<n?btn('pg'+(p+1),'›'):'')+'</div></div>'
+ return '<div class="pages"><span>'+L('Showing ','Показано ')+(b.total?p*100+1:0)+'–'+Math.min(b.total,(p+1)*100)+L(' of ',' из ')+b.total.toLocaleString(ru?'ru':'en')+'</span><div>'+pages.map((x,i)=>(i&&x>pages[i-1]+1?' … ':'')+btn('pg'+x,x+1,p===x?'chosen':'')).join('')+'</div></div>'
 }
 let archive384=[],older384=false,feedEpoch=0,feedInfo='',feedTail=Promise.resolve()
 const feedName=k=>k==='purchases'?'Purchases':k==='auto'?'Auto Buy':k==='counter'?'Counters':'Below Your Price'
@@ -1915,7 +2028,8 @@ modal(L('Settings','Настройки'),
 // HIDDEN:  '<details class="advanced"><summary>' +L('Show advanced settings','Показать доп. настройки')+'</summary>'+btn('import',L('Open saved snapshot','Открыть снимок'),'full')+(install?btn('install',L('Install','Установить'),'full'):'')+(saved()?'<p>'+L('Disconnect removes the pairing from this phone. Your bot keeps running.','Отключение удалит привязку этого телефона. Бот продолжит работу.')+'</p>'+btn('forget',L('Disconnect phone','Отключить телефон'),'full danger'):'')+'</details>'+label('Steam Flipper | 3.86'))
 // HIDDEN:  '<details class="advanced"><summary>' +L('Show advanced settings','Показать доп. настройки')+'</summary>'+btn('import',L('Open saved snapshot','Открыть снимок'),'full')+(install?btn('install',L('Install','Установить'),'full'):'')+(saved()?'<p>'+L('Disconnect removes the pairing from this phone. Your bot keeps running.','Отключение удалит привязку этого телефона. Бот продолжит работу.')+'</p>'+btn('forget',L('Disconnect phone','Отключить телефон'),'full danger'):'')+'</details>'+label('Steam Flipper | 3.87'))
 // HIDDEN:  '<details class="advanced"><summary>' +L('Show advanced settings','Показать доп. настройки')+'</summary>'+btn('import',L('Open saved snapshot','Открыть снимок'),'full')+(install?btn('install',L('Install','Установить'),'full'):'')+(saved()?'<p>'+L('Disconnect removes the pairing from this phone. Your bot keeps running.','Отключение удалит привязку этого телефона. Бот продолжит работу.')+'</p>'+btn('forget',L('Disconnect phone','Отключить телефон'),'full danger'):'')+'</details>'+label('Steam Flipper | 3.87.1'))
- '<details class="advanced"><summary>' +L('Show advanced settings','Показать доп. настройки')+'</summary>'+btn('import',L('Open saved snapshot','Открыть снимок'),'full')+(install?btn('install',L('Install','Установить'),'full'):'')+(saved()?'<p>'+L('Disconnect removes the pairing from this phone. Your bot keeps running.','Отключение удалит привязку этого телефона. Бот продолжит работу.')+'</p>'+btn('forget',L('Disconnect phone','Отключить телефон'),'full danger'):'')+'</details>'+label('Steam Flipper | 3.88'))
+// HIDDEN:  '<details class="advanced"><summary>' +L('Show advanced settings','Показать доп. настройки')+'</summary>'+btn('import',L('Open saved snapshot','Открыть снимок'),'full')+(install?btn('install',L('Install','Установить'),'full'):'')+(saved()?'<p>'+L('Disconnect removes the pairing from this phone. Your bot keeps running.','Отключение удалит привязку этого телефона. Бот продолжит работу.')+'</p>'+btn('forget',L('Disconnect phone','Отключить телефон'),'full danger'):'')+'</details>'+label('Steam Flipper | 3.88'))
+ '<details class="advanced"><summary>' +L('Show advanced settings','Показать доп. настройки')+'</summary>'+btn('import',L('Open saved snapshot','Открыть снимок'),'full')+(install?btn('install',L('Install','Установить'),'full'):'')+(saved()?'<p>'+L('Disconnect removes the pairing from this phone. Your bot keeps running.','Отключение удалит привязку этого телефона. Бот продолжит работу.')+'</p>'+btn('forget',L('Disconnect phone','Отключить телефон'),'full danger'):'')+'</details>'+label('Steam Flipper | 3.89'))
 }
 function connect(){
 modal(L('Pair with PC','Подключение ПК'),'<p>'+L('Paste the private link from MOBILE.bat within five minutes.','Вставь личную ссылку из MOBILE.bat в течение пяти минут.')+'</p><input type="password" id="link" autocomplete="off" placeholder="https://…/flipper/#connect=…">'+btn('pair',L('Connect','Подключить'),'cta full'))
