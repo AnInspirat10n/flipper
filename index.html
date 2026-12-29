@@ -609,6 +609,13 @@ body .wallets .owner,body #jobs .owner{font-size:14px;padding:3px 7px;border-rad
 body #jobs .orange90{color:#ffba7d!important;background:#4b2d1f}
 body #jobs .purple90{color:#e3ceff!important;background:#49346a}
 body #view#view .wallets .wallet b{color:#fcf9ff!important}
+
+.hunt95{display:grid;gap:11px;padding:14px;background:#211c30;border:1px solid #493c61;border-radius:17px;margin:12px 0}
+.huntGrid95{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.huntGrid95 label{min-width:0;font:600 13px system-ui;color:#d9ceeb}
+.huntGrid95 :is(input,select){display:block;width:100%;margin-top:5px;font:600 16px system-ui}
+body #sheet#sheet .hunt95 button{margin:0!important;min-height:44px!important}
+.hunt95 .between b{white-space:nowrap}
 </style>
 <span id="pull" hidden></span><dialog id="reportPane"></dialog><header id="top"></header><aside id="jobs" role="status" hidden></aside><main id="view"></main><footer id="bottom"></footer><dialog id="sheet"></dialog><input type="file" id="file" accept=".json,application/json" hidden>
 <script>
@@ -657,7 +664,9 @@ else if(tab===4)h+=''
 // HIDDEN: else h+='<h2>'+(tab===6?recentTitle():titles()[tab])+'</h2><div class="tabs">'+accounts.map(a=>btn('select'+a.id,esc(a.name),acct===a.id?'chosen':'')).join('')+'</div>'
 else h+='<h2>'+(tab===6?recentTitle():titles()[tab])+'</h2><div class="tabs">'+accounts.map(a=>btn('select'+a.id,esc(a.name),owner90(a.id)+(acct===a.id?' chosen':''))).join('')+'</div>'
 if(tab===1){
+// HIDDEN: h+='<div class="search387"><input id="query"  type="search" placeholder="'+L('Search items or gems...','Предмет или гем...')+'" value="'+esc(q)+'">'+btn('wipe387','×','clear387','aria-label="Clear Search"')+'</div><div class="tabs">'+[L('Profiles','Профили'),L('My listings','Мои лоты')].map((x,i)=>btn('part'+i,x,part===i?'chosen':'')).join('')+'</div><div id="results"></div>'
 h+='<div class="search387"><input id="query"  type="search" placeholder="'+L('Search items or gems...','Предмет или гем...')+'" value="'+esc(q)+'">'+btn('wipe387','×','clear387','aria-label="Clear Search"')+'</div><div class="tabs">'+[L('Profiles','Профили'),L('My listings','Мои лоты')].map((x,i)=>btn('part'+i,x,part===i?'chosen':'')).join('')+'</div><div id="results"></div>'
+if(Array.isArray(data.hunts95))h=h.replace('<div id="results"></div>',btn('hunt95','Autograph Gem   '+data.hunts95.filter(x=>x.enabled).length+' Active','full secondary')+'<div id="results"></div>')
 }else if(tab===2)h+=(mode==='live'&&data.controls?'':accessGuide())+inboxRows(offers)
 else if(tab===3){
  const active=offers.filter(x=>['running','waiting','submitted'].includes(x.status))
@@ -750,7 +759,8 @@ return '<div class="art">'+I(/kinetic|gem/i.test(n)?'gem':'box')+(typeof src==='
 }
 
 // HIDDEN: function gem88(x){return /^(Inscribed )?Kills$/i.test(String(x.name).split(' — ')[0])||!!x.gem&&/^Inscribed /i.test(x.name)}
-function gem88(x){return /^(Inscribed )?(Games Played|Kills)(\s*:\s*[\d ,]+)?$/i.test(String(x.name).split(' — ')[0])||!!x.gem&&/^Inscribed /i.test(x.name)}
+// HIDDEN: function gem88(x){return /^(Inscribed )?(Games Played|Kills)(\s*:\s*[\d ,]+)?$/i.test(String(x.name).split(' — ')[0])||!!x.gem&&/^Inscribed /i.test(x.name)}
+function gem88(x){return /^(Inscribed )?(Games Played|Kills|Kill Assists|Victories|Enemies Stunned|Gold Spent|First Bloods|Double Kills|Triple Kills|Ultra Kills|Rampages|Towers Destroyed)(\s*:\s*[\d ,]+)?$/i.test(String(x.name).split(' — ')[0])||!!x.gem&&/^Inscribed /i.test(x.name)}
 function gems94(x){
  const parts=String(x.name||'').split(/\s+—\s+/).slice(1)
  for(const g of Array.isArray(x.sockets)?x.sockets:[]){
@@ -1034,7 +1044,8 @@ async function send387(op,r,x,token,value,custom){
  if([409,403].includes(response.status))message(L('Action unavailable. Refreshing…','Действие недоступно. Обновляю…'))
  else if(!(response.ok&&(await response.json()).accepted))throw Error()
 // HIDDEN:  else message(({ack:L("I'll check shortly","Скоро проверю"),resend:L('Reminder sent','Напоминание отправлено'),check:L('Check queued','Проверка в очереди'),keep:L('Price kept','Цена сохранена'),interval:L('Interval updated','Интервал изменён'),floor:L('Minimum updated','Минимум изменён')})[op]||L('Refreshing status…','Обновляем статус…'))
- else message(({pace:L('Schedule Updated','Режим изменён'),ack:L("I'll check shortly","Скоро проверю"),resend:L('Reminder sent','Напоминание отправлено'),check:L('Check queued','Проверка в очереди'),keep:L('Price kept','Цена сохранена'),interval:L('Interval updated','Интервал изменён'),floor:L('Minimum updated','Минимум изменён')})[op]||L('Refreshing status…','Обновляем статус…'))
+// HIDDEN:  else message(({pace:L('Schedule Updated','Режим изменён'),ack:L("I'll check shortly","Скоро проверю"),resend:L('Reminder sent','Напоминание отправлено'),check:L('Check queued','Проверка в очереди'),keep:L('Price kept','Цена сохранена'),interval:L('Interval updated','Интервал изменён'),floor:L('Minimum updated','Минимум изменён')})[op]||L('Refreshing status…','Обновляем статус…'))
+ else message(({pace:L('Schedule Updated','Режим изменён'),ack:L("I'll check shortly","Скоро проверю"),resend:L('Steam check complete','Проверка Steam завершена'),check:L('Check queued','Проверка в очереди'),keep:L('Price kept','Цена сохранена'),interval:L('Interval updated','Интервал изменён'),floor:L('Minimum updated','Минимум изменён')})[op]||L('Refreshing status…','Обновляем статус…'))
  }catch{message(L('Result unknown. Check Telegram before retrying.','Результат неизвестен. Перед повтором проверь Telegram.'))}
  finally{clearInterval(watch);sending=false;pendingLot=null;pendingItem=null;jobsBar();pull.hidden=true;await refresh()}
 }
@@ -2044,7 +2055,7 @@ modal(L('Settings','Настройки'),
  group(L('Bot Notifications','Уведомления бота')+'  '+(online?data.channel!=='telegram'&&data.pushOn&&window.Notification?.permission==='granted'?L('On','Включены'):L('Off','Выключены'):L('Unavailable','Нет связи')),routes()+(online?btn('webpush',data.pushOn?L('Turn off notifications','Выключить уведомления'):L('Turn on notifications','Включить уведомления'),data.pushOn?'full':'full cta'):'')+btn('test',L('Test Notification','Тест на телефоне'),'full')+'<p id="note"></p>')+
  btn('lang',ru?'Switch to English':'Показать на русском','full')+btn('clearImages',L('Clear app cache','Очистить кэш приложения'),'full')+
 // HIDDEN:  '<details class="advanced"><summary>' +L('Advanced Settings','Показать доп. настройки')+'</summary>'+btn('import',L('Open saved snapshot','Открыть снимок'),'full')+(install?btn('install',L('Install','Установить'),'full'):'')+(saved()?'<p>'+L('Disconnect removes the pairing from this phone. Your bot keeps running.','Отключение удалит привязку этого телефона. Бот продолжит работу.')+'</p>'+btn('forget',L('Disconnect phone','Отключить телефон'),'full danger'):'')+'</details>'+label('Steam Flipper | 3.92'))
- '<details class="advanced"><summary>' +L('Advanced Settings','Показать доп. настройки')+'</summary>'+btn('import',L('Open saved snapshot','Открыть снимок'),'full')+(install?btn('install',L('Install','Установить'),'full'):'')+(saved()?'<p>'+L('Disconnect removes the pairing from this phone. Your bot keeps running.','Отключение удалит привязку этого телефона. Бот продолжит работу.')+'</p>'+btn('forget',L('Disconnect phone','Отключить телефон'),'full danger'):'')+'</details>'+label('Steam Flipper | 3.94'))
+ '<details class="advanced"><summary>' +L('Advanced Settings','Показать доп. настройки')+'</summary>'+btn('import',L('Open saved snapshot','Открыть снимок'),'full')+(install?btn('install',L('Install','Установить'),'full'):'')+(saved()?'<p>'+L('Disconnect removes the pairing from this phone. Your bot keeps running.','Отключение удалит привязку этого телефона. Бот продолжит работу.')+'</p>'+btn('forget',L('Disconnect phone','Отключить телефон'),'full danger'):'')+'</details>'+label('Steam Flipper | 3.95'))
 }
 function connect(){
 modal(L('Pair with PC','Подключение ПК'),'<p>'+L('Paste the private link from MOBILE.bat within five minutes.','Вставь личную ссылку из MOBILE.bat в течение пяти минут.')+'</p><input type="password" id="link" autocomplete="off" placeholder="https://…/flipper/#connect=…">'+btn('pair',L('Connect','Подключить'),'cta full'))
@@ -2123,7 +2134,55 @@ const next=check(JSON.parse(await f.text()))
 reset();data=next;mode='file';render(true)
 }catch{err=L('Select a Flipper.json export.','Выбери файл Flipper.json.');render()}
 }
-document.addEventListener('input',e=>{if(e.target.id==='query'){q=e.target.value;results()}})
+// HIDDEN: document.addEventListener('input',e=>{if(e.target.id==='query'){q=e.target.value;results()}})
+
+function huntURL95(t){
+ try{
+ const u=new URL(t.trim().replace(/^steamcommunity\.com\//,'https://steamcommunity.com/'),'https://steamcommunity.com')
+ const p=u.searchParams
+ return u.origin==='https://steamcommunity.com'&&/^\/market\/search\/?$/.test(u.pathname)&&p.get('appid')==='570'&&p.get('descriptions')==='1'&&p.get('q')?.trim().toLowerCase()==='autograph gem'&&[...p.keys()].every(k=>['q','appid','descriptions','start','sort_column','sort_dir'].includes(k)&&p.getAll(k).length===1)
+ }catch{return false}
+}
+function showHunt95(){
+ const rows=data.hunts95,ctrl=mode==='live'&&data.controls
+ const html=rows.map(x=>{
+ const action=(op,title,style='secondary')=>btn('hunt95/'+op+'/'+x.id+'/'+x.rev,title,'full '+style)
+ return '<section class="hunt95" data-hunt="'+esc(x.id)+'"><div class="between">'+owner93(x)+chip93(x.enabled?x.auto?'Auto-Buy':'Alerts':'Off')+'</div><strong>'+esc(x.quality)+'   '+money(x.limit/100)+'</strong><small>'+esc(x.status)+'</small>'+
+ (ctrl?'<div class="huntGrid95"><label>Limit ₽<input class="amount95" inputmode="decimal" value="'+(x.limit/100).toFixed(2)+'"></label><label>Check Every<select class="interval95">'+[15,30,60].map(n=>'<option value="'+n+'" '+(n===x.interval?'selected':'')+'>'+n+' min</option>').join('')+'</select></label></div>'+
+ action('save','Save & Stop')+(x.enabled?action('stop','Stop Profile','decline')+action('check','Check Now'):action('manual','Start Alerts'))+(!x.auto&&x.limit?action('auto','Start Rune Auto-Buy','approve'):''):'')+
+ (x.recent||[]).map(l=>'<div class="between"><span>'+esc(l.kind==='rune'?'Rune':'Item')+'   '+esc(l.name)+'</span><b>'+money(l.cents/100)+'</b></div>').join('')+'</section>'
+ }).join('')
+ modal('Autograph Gem','<p>Auto-Buy covers standalone runes up to the saved limit. Items below it send alerts only.</p>'+html+
+ (ctrl?data.accounts.filter(a=>!rows.some(x=>x.a===a.id)).map(a=>btn('hunt95/create/'+a.id,'Add Profile   '+esc(a.name),'full secondary')).join(''):accessGuide())+btn('hunt95/reload','Refresh','full secondary'))
+}
+async function controlHunt95(a,el){
+ if(a==='hunt95')return showHunt95()
+ const [,action,id,rev]=a.split('/')
+ if(action==='reload'){await refresh();return showHunt95()}
+ const x=data.hunts95.find(t=>t.id===id&&t.rev===rev)
+ if(!x&&action!=='create')return message('Profile changed. Refresh first.')
+ const fields={op:'hunt95',action,id,rev,a:x?.a||Number(id),limit:x?.limit}
+ const card=el.closest('.hunt95')
+ if(action==='save'){
+  const v=card.querySelector('.amount95').value.trim().replace(',','.')
+  if(!/^\d{1,6}(\.\d{1,2})?$/.test(v)||+v<=0)return message('Enter a positive price')
+  fields.limit=Math.round(+v*100);fields.interval=+card.querySelector('.interval95').value
+ }
+ if(action==='auto'){
+  if(Math.round(Number(card.querySelector('.amount95').value.replace(',','.'))*100)!==x.limit||+card.querySelector('.interval95').value!==x.interval)return message('Save changes first')
+  if(!confirm('Buy all current and future matching standalone runes for up to '+money(x.limit/100)+' each on '+account(x.a)+'? No quantity limit. Items only send alerts.'))return
+  fields.confirmed=true
+ }
+ el.disabled=true
+ try{await sendNote(fields);await refresh();if(dialog.open&&dialog.querySelector('[data-a="hunt95/reload"]'))showHunt95()}
+ catch{message('Could not update profile. Refresh and retry.')}
+ finally{el.disabled=false}
+}
+document.addEventListener('input',e=>{if(e.target.id==='query'){
+ q=e.target.value
+ if(data.hunts95&&huntURL95(q)){q=e.target.value='';results();return showHunt95()}
+ results()
+}})
 document.addEventListener('click',async e=>{
 const a=e.target.closest('button')?.dataset.a
 if(!a||a.startsWith('memo'))return
@@ -2132,6 +2191,8 @@ if(a.startsWith('route:'))return setRoute(a.slice(6))
 if(a==='monthly')return monthly()
 if(a.startsWith('edge88/'))return toggle88(a.slice(7))
 if(a==='clear88'){chosen88.clear();return render()}
+// HIDDEN: if(a==='read88'||a==='all88')return read88(a==='all88')
+if(a.startsWith('hunt95'))return controlHunt95(a,e.target.closest('button'))
 if(a==='read88'||a==='all88')return read88(a==='all88')
 if(a.startsWith('detail88/')){const x=[...events88(),...archive384].find(x=>'detail88/'+x.feed+'/'+x.event===a);if(x)modal(profile386(x),price88(x)+positionPanel(x)+readButton(x));return}
 // HIDDEN: if(a.startsWith('seen384/')){const [,feed,id]=a.split('/');return flag384(feed,+id)}
