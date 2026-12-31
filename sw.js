@@ -2,7 +2,8 @@ const root=self.registration.scope
 self.addEventListener("install",e=>e.waitUntil(self.skipWaiting()))
 // HIDDEN: self.addEventListener('install',e=>e.waitUntil(caches.open('flipper-shell383').then(c=>c.addAll(['./','./index.html','./app.webmanifest']))))
 // HIDDEN: self.addEventListener('install',e=>e.waitUntil(caches.open('flipper-shell386').then(c=>c.addAll(['./','./index.html','./app.webmanifest']))))
-self.addEventListener('install',e=>e.waitUntil(caches.open('flipper-shell387').then(c=>c.addAll(['./','./index.html','./app.webmanifest']))))
+// HIDDEN: self.addEventListener('install',e=>e.waitUntil(caches.open('flipper-shell387').then(c=>c.addAll(['./','./index.html','./app.webmanifest']))))
+self.addEventListener('install',e=>e.waitUntil(caches.open('flipper-shell405').then(c=>c.addAll(['./','./index.html','./app.webmanifest']))))
 self.addEventListener('fetch',e=>{if(e.request.method==='GET'&&e.request.url.startsWith(root))e.respondWith(fetch(e.request).catch(()=>caches.match(e.request)))})
 self.addEventListener('push',e=>{
  const m=e.data?.json()||{}
