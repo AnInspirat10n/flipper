@@ -803,9 +803,11 @@ function pic93(x){
 // HIDDEN:  return art(data.images?.[x.name]?x.name:same?.name||base)
  return art(data.images?.[x.name]?x.name:data.images?.[x.name.split(' — ')[0]]?x.name.split(' — ')[0]:same?.name||base)
 }
+function profileValue405(x){return x.kind==='counter'?String(Number(x.price))+'+':money(x.price)}
 function variant93(x){
  const kind=typeName(x)
- const price=x.price==null?'':money(x.price)
+ // HIDDEN: const price=x.price==null?'':money(x.price)
+ const price=x.price==null?'':profileValue405(x)
  return '<div class="top93">'+chip93(kind)+owner93(x)+'</div>'+badges(x)+'<div class="bottom93"><div><strong class="'+(x.active?'on93':'off93')+'">'+(x.active?L('Active','Включён'):L('Profile Off','Выключен'))+'</strong><small>'+L('Check Every ','Интервал ')+every93(x.interval)+'</small></div><b class="'+tone93(kind)+'93">'+price+'</b></div>'
 }
 function schedule93(x){
@@ -899,12 +901,14 @@ function profile386(x){
 }
 function recentRows386(profiles){
 // HIDDEN:  return profiles.filter(p=>p.at).sort((a,b)=>b.at-a.at).map(x=>btn('item:profiles:'+data.profiles.indexOf(x),'<div class="hero93">'+pic93(x)+'<b>'+esc(plainName(x))+'</b></div>'+variant93(x)+'<small>'+fmtDate(x.at)+'</small>','recent386 variant93')).join('')
- return profiles.filter(p=>p.at).sort((a,b)=>b.at-a.at).map(x=>btn('item:profiles:'+data.profiles.indexOf(x),'<div class="top93">'+chip93(typeName(x))+owner93(x)+'</div><div class="hero93">'+pic93(x)+'<b>'+esc(plainName(x))+'</b></div>'+badges(x)+'<div class="facts94"><span class="'+(x.active?'on93':'off93')+'">'+(x.active?'Active':'Profile Off')+'</span><span>Check Every '+every93(x.interval)+'</span><time>'+fmtDate(x.at)+'</time><b class="'+tone93(typeName(x))+'93">'+(x.price==null?'':money(x.price))+'</b></div>','recent386 variant93 recent94')).join('')
+ // HIDDEN: return profiles.filter(p=>p.at).sort((a,b)=>b.at-a.at).map(x=>btn('item:profiles:'+data.profiles.indexOf(x),'<div class="top93">'+chip93(typeName(x))+owner93(x)+'</div><div class="hero93">'+pic93(x)+'<b>'+esc(plainName(x))+'</b></div>'+badges(x)+'<div class="facts94"><span class="'+(x.active?'on93':'off93')+'">'+(x.active?'Active':'Profile Off')+'</span><span>Check Every '+every93(x.interval)+'</span><time>'+fmtDate(x.at)+'</time><b class="'+tone93(typeName(x))+'93">'+(x.price==null?'':money(x.price))+'</b></div>','recent386 variant93 recent94')).join('')
+ return profiles.filter(p=>p.at).sort((a,b)=>b.at-a.at).map(x=>btn('item:profiles:'+data.profiles.indexOf(x),'<div class="top93">'+chip93(typeName(x))+owner93(x)+'</div><div class="hero93">'+pic93(x)+'<b>'+esc(plainName(x))+'</b></div>'+badges(x)+'<div class="facts94"><span class="'+(x.active?'on93':'off93')+'">'+(x.active?'Active':'Profile Off')+'</span><span>Check Every '+every93(x.interval)+'</span><time>'+fmtDate(x.at)+'</time><b class="'+tone93(typeName(x))+'93">'+(x.price==null?'':profileValue405(x))+'</b></div>','recent386 variant93 recent94')).join('')
 }
 function priceMetrics386(x){
  const edit=mode==='live'&&data.controls
  const cell=(title,v,id)=>{const inner='<small>'+title +'</small><b>'+esc(v)+'</b>';return id?btn('adjust386/'+id,inner):'<div>'+inner+'</div>'}
- return '<div class="metrics edit386">'+(x.kind==='appear'&&x.price==null?'':cell(x.kind==='sell'?L('Minimum Sale Price','Минимальная цена продажи'):L('Price Limit','Лимит цены'),money(x.price),edit&&x.kind==='sell'?'amount':''))+
+ // HIDDEN: return '<div class="metrics edit386">'+(x.kind==='appear'&&x.price==null?'':cell(x.kind==='counter'?L('Minimum Counter','Минимум счётчика'):x.kind==='sell'?L('Minimum Sale Price','Минимальная цена продажи'):L('Price Limit','Лимит цены'),money(x.price),edit&&x.kind==='sell'?'amount':''))+
+ return '<div class="metrics edit386">'+(x.kind==='appear'&&x.price==null?'':cell(x.kind==='counter'?L('Minimum Counter','Минимум счётчика'):x.kind==='sell'?L('Minimum Sale Price','Минимальная цена продажи'):L('Price Limit','Лимит цены'),profileValue405(x),edit&&x.kind==='sell'?'amount':''))+
  cell(L('Check Every','Интервал проверок'),x.interval%60===0?x.interval/60+L(' h',' ч'):x.interval+L(' min',' мин'),edit&&data.features>=381?'minutes':'')+'</div><small>'+L('Last Check','Проверка')+'  '+fmtDate(x.at)+'</small>'
 }
 function inspect(k,i){
@@ -919,7 +923,18 @@ if(x.net!=null)h+=line(L('You receive','К получению'),money(x.net))
 if(x.target)h+=line(k==='history'?L('New Price','Новая цена'):L('Proposed','Предложено'),money(x.target))
 if(k==='profiles'){
 // HIDDEN: h+=priceMetrics386(x)
+if(x.itemType==='gem'){
+ h+=line(L('Item Type','Тип предмета'),L('Standalone Gem','Отдельный гем'))
+ if(['listings','counter','buyorder'].includes(x.kind))h+=line(L('Daily quantity','Количество в сутки'),L('Unlimited','Без лимита'))
+}
 h+=priceMetrics386(x)+schedule93(x)
+if(x.kind==='counter'&&x.scanDepth){
+ h+=line(L('Scan Depth','Глубина поиска'),String(x.scanDepth))
+ if(x.scanInfo)h+=line(L('Last scan','Последний обход'),esc(x.scanInfo))
+ const steps=(x.priceSteps||[]).map(([v,p])=>Number(v)+'+ ≤ '+money(p)).join(' · ')
+ const cap=x.marketCap==null?L('Market price','Рыночная цена'):money(x.marketCap)
+ h+=line('Count Auto-Buy',x.autoEnabled?(x.marketMode?cap:steps||'—'):L('Off','Выкл'))
+}
 
 // Position details follow the controls.
 }
@@ -930,7 +945,8 @@ if(mode==='live'&&data.controls&&r){
  h+=btn(r.phoneQueue?'do:cancel':'do:check',r.phoneQueue?L('Cancel Check','Отменить проверку'):L('Check Now','Проверить сейчас'),'full cta')
  if(data.features>=381)h+='<details class="depth adjust"><summary>'+I("interval")+''+L('Change Check Interval','Изменить интервал')+'</summary><label>'+L('Minutes','Минуты')+'<input id="minutes" inputmode="numeric" value="'+esc(r.interval)+'"></label>'+btn('do:interval',L('Save interval','Сохранить интервал'),'full cta')+'</details>'
  if(r.kind==='sell')h+='<details class="depth adjust"><summary>'+I("price")+''+L('Change Minimum Sale Price','Изменить минимум продажи')+'</summary><label>'+L('Buyer pays at least, ₽','Покупатель платит не меньше, ₽')+'<input id="amount" inputmode="decimal" value="'+esc(r.price??'')+'"></label>'+btn('do:floor',L('Save minimum','Сохранить минимум'),'full cta')+'</details>'
- if(r.kind==='listings')h+='<select id="kin">'+[0,1,2,3,4,5].map(v=>'<option value="'+v+'" '+(v===(r.kinetic||0)?'selected':'')+'>'+(v?'Kinetic ≥ '+v:L('Off','Выкл'))+'</option>').join('')+'</select>'+btn('do:kinetic',L('Apply Kinetic','Применить Kinetic'),'full')
+ // HIDDEN: if(r.kind==='listings')h+='<select id="kin">'+[0,1,2,3,4,5].map(v=>'<option value="'+v+'" '+(v===(r.kinetic||0)?'selected':'')+'>'+(v?'Kinetic ≥ '+v:L('Off','Выкл'))+'</option>').join('')+'</select>'+btn('do:kinetic',L('Apply Kinetic','Применить Kinetic'),'full')
+ if(r.kind==='listings'&&!r.gem)h+='<select id="kin">'+[0,1,2,3,4,5].map(v=>'<option value="'+v+'" '+(v===(r.kinetic||0)?'selected':'')+'>'+(v?'Kinetic ≥ '+v:L('Off','Выкл'))+'</option>').join('')+'</select>'+btn('do:kinetic',L('Apply Kinetic','Применить Kinetic'),'full')
  }
 }
 if(k==='offers')h+='<div data-key="'+x.marker+'"><div class="offerActions">'+offerActions(x)+'</div></div>'
@@ -1983,6 +1999,17 @@ function historyPanel(){
  if(data.features>=384)h+='<div class="feeds387">'+['purchases','auto','below','counter'].map(k=>btn('feed384/'+k,feedName(k),historyView===k?'chosen':'')).join('')+'</div>'
 // HIDDEN:  h+='<div class="accounts387">'+btn('select0',L('All','Все'),!acct?'chosen':'')+data.accounts.map(a=>btn('select'+a.id,esc(a.name),acct===a.id?'chosen':'')).join('')+'</div></section>'
  h+='<div class="accounts387">'+btn('select0',L('All','Все'),!acct?'chosen':'')+data.accounts.map(a=>btn('select'+a.id,esc(a.name),owner90(a.id)+(acct===a.id?' chosen':''))).join('')+'</div></section>'
+ if(data.counter406){
+  if(data.migration406)h+='<p>Migration · feniskovaa read-only · mLsR</p>'
+  const selected=on&&ledger.category==='counters'
+  h+='<section class="history387"><b>'+L('Gem counters','Счётчики гемов')+'</b><div class="accounts387">'+
+    [['listed',L('Listed','На продаже')],['bought',L('Buys','Покупки')],['sold',L('Sales · net','Продажи · чистыми')]].map(([k,t])=>btn('g406/'+k,t,(k==='listed'?historyView==='g406':selected&&ledger.kind===k)?'chosen':'')).join('')+'</div></section>'
+  if(historyView==='g406')return h+data.counter406.filter(g=>!acct||g.a===acct).map(g=>{
+   const name=esc(data.accounts.find(a=>a.id===g.a)?.name||g.a)
+   return '<section class="steam"><h3>'+name+(g.valid?' · '+g.rows.length:'')+'</h3>'+
+    (!g.valid?'<p>'+L('No complete listing snapshot','Нет полной сверки лотов')+'</p>':'<small>'+L('Snapshot','Сверка')+' · '+fmtDate(g.at)+'</small>'+g.rows.map(x=>'<div class="offerBox row92"><b>'+esc(x.name)+'</b><div class="between"><strong>× '+(x.count??'—')+'</strong><b>'+(x.price==null?'—':money(x.price))+'</b></div>'+(x.cost!=null?'<small>'+L('Bought ','Куплен за ')+money(x.cost)+' · </small>':'')+(x.net!=null?'<small>'+L('Net ','Чистыми ')+money(x.net)+'</small>':'')+'</div>').join(''))+'</section>'
+  }).join('')
+ }
  if(['purchases','auto','below','counter'].includes(historyView))return h+archive384.map(event384).join('')+(feedInfo?'<p>'+esc(feedInfo)+'</p>':older384?btn('older384','Load More','full'):archive384.length?'':empty384())
  if(data.features>=382)h+=btn('monthly',I('market')+'Monthly Moves','full secondary')
  if(!on)return h+rows(data.history.filter(matches),'history')
@@ -1996,8 +2023,10 @@ function historyPanel(){
  if(!book||ledgerStamp!==signature()){if(!ledgerBusy)queueMicrotask(loadTrades);return h+'<p class="emptyState">'+L('Loading…','Загрузка…')+'</p>'}
  const body=book.rows.map((x,i)=>{
  const sale=x.kind==='sold'
+// HIDDEN:  // HIDDEN:  return btn('trade:'+i,'<div class="between"><strong class="'+(sale?'sold92':'running92')+'">'+(sale?L('Sold','Продано'):L('Purchased','Куплено'))+'</strong><span class="owner '+owner90(x.a)+'">'+account(x.a)+'</span></div>'+item88(x)+price88(x)+(x.listed?'<small>'+L('Listed ','Выставлен ')+fmtDate(x.listed)+'</small>':'')+(sale&&x.gem?'<small>'+soldAgo(x.at)+'</small>':''),'offerBox row92')
+ const detail=ledger.category==='counters'?'<div class="between"><strong>'+L('Counter ','Счётчик ')+(x.count??'—')+'</strong></div>'+(sale?'<small>'+(x.profit==null?L('No verified cost','Нет подтверждённой цены покупки'):L('Bought ','Куплен за ')+money(x.cost)+' · '+L('Profit ','Прибыль ')+(x.profit>0?'+':'')+money(x.profit))+'</small>':''):''
 // HIDDEN:  return btn('trade:'+i,'<div class="between"><strong class="'+(sale?'sold92':'running92')+'">'+(sale?L('Sold','Продано'):L('Purchased','Куплено'))+'</strong><span class="owner '+owner90(x.a)+'">'+account(x.a)+'</span></div>'+item88(x)+price88(x)+(x.listed?'<small>'+L('Listed ','Выставлен ')+fmtDate(x.listed)+'</small>':'')+(sale&&x.gem?'<small>'+soldAgo(x.at)+'</small>':''),'offerBox row92')
- return btn('trade:'+i,'<div class="hero93">'+pic93(x)+'<b>'+esc(plainName(x))+' '+owner93(x)+'</b></div>'+badges(x)+'<div class="between '+(sale?'sold94':'paid94')+'"><b>'+(sale?'− Sold':'+ Purchased')+'</b><strong>'+money(x.price)+'</strong></div><time>'+fmtDate(x.at)+'</time>','offerBox row92 trade94')
+ return btn('trade:'+i,'<div class="hero93">'+pic93(x)+'<b>'+esc(plainName(x))+' '+owner93(x)+'</b></div>'+badges(x)+detail+'<div class="between '+(sale?'sold94':'paid94')+'"><b>'+(sale?'− Sold':'+ Purchased')+'</b><strong>'+money(x.price)+'</strong></div><time>'+fmtDate(x.at)+'</time>','offerBox row92 trade94')
  }).join('')
  return h+'<section class="steam">'+pager(book)+(body||'<p>'+L('No matching trades','Сделок не найдено')+'</p>')+(book.rows.length>8?pager(book):'')+'</section>'
 }
@@ -2264,6 +2293,13 @@ if(a==='applyLedger'||a==='resetLedger'){
  }
  dialog.close();ledger=next;ledgerError='';book=null;return render()
 }
+if(a.startsWith('g406/')){
+ const kind=a.slice(5)
+ historyView=kind==='listed'?'g406':'trades'
+ ledger={...baseLedger(),category:'counters',kind,from:''}
+ book=null;ledgerError='';return render(true)
+}
+if(a==='ledgerTab'&&ledger.category==='counters'){ledger=baseLedger();book=null}
 if(a==='eventTab'||a==='ledgerTab'){historyView=a==='eventTab'?'events':'trades';return render()}
 if(a.startsWith('pg')){ledger.page=Number(a.slice(2));scrollTo(0,0);return render()}
 if(a.startsWith('trade:')){
