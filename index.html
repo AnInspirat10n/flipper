@@ -616,7 +616,19 @@ body #view#view .wallets .wallet b{color:#fcf9ff!important}
 .huntGrid95 :is(input,select){display:block;width:100%;margin-top:5px;font:600 16px system-ui}
 body #sheet#sheet .hunt95 button{margin:0!important;min-height:44px!important}
 .hunt95 .between b{white-space:nowrap}
-</style>
+
+body #view#view .wallet.chosen .owner.purple90{color:#321050!important;background:#dfc4ff!important;font-weight:800}
+body #view#view .wallet.chosen:has(.purple90){border:2px solid #bd91f4!important;background:#392451!important;color:white!important}
+body :is(#sheet,#view):is(#sheet,#view) :is(.sold94,.sold94 b,.sold94 strong){color:#94da64!important}
+body #view#view .offerBox:has(.overview408){min-height:0!important;height:auto!important;padding-block:9px!important;gap:6px!important;align-content:start;touch-action:pan-y}
+body #view#view .offerBox:has(.overview408 .purple90){border:1.5px solid #a17ad8!important}
+body #view#view .offerBox:has(.overview408 .orange90){border:1.5px solid #dd904a!important}
+body #view#view .offerBox:has(.overview408) .openLot{min-height:0!important;height:auto!important;margin:0!important}
+body #view#view .overview408 .head88{display:flex!important;flex-wrap:wrap;justify-content:space-between;gap:4px!important;margin:0!important;padding:0!important}
+body #view#view .overview408 .head88 strong{flex:1 1 auto;min-width:0}
+body #view#view .overview408 .side90 time:empty,body #view#view .lotButtons:empty{display:none!important}
+body #view#view .offerBox:has(.overview408) .lotButtons{margin:4px 0 0!important;min-height:0!important}
+</style></style>
 <span id="pull" hidden></span><dialog id="reportPane"></dialog><header id="top"></header><aside id="jobs" role="status" hidden></aside><main id="view"></main><footer id="bottom"></footer><dialog id="sheet"></dialog><input type="file" id="file" accept=".json,application/json" hidden>
 <script>
 'use strict'
@@ -666,7 +678,8 @@ else h+='<h2>'+(tab===6?recentTitle():titles()[tab])+'</h2><div class="tabs">'+a
 if(tab===1){
 // HIDDEN: h+='<div class="search387"><input id="query"  type="search" placeholder="'+L('Search items or gems...','Предмет или гем...')+'" value="'+esc(q)+'">'+btn('wipe387','×','clear387','aria-label="Clear Search"')+'</div><div class="tabs">'+[L('Profiles','Профили'),L('My listings','Мои лоты')].map((x,i)=>btn('part'+i,x,part===i?'chosen':'')).join('')+'</div><div id="results"></div>'
 h+='<div class="search387"><input id="query"  type="search" placeholder="'+L('Search items or gems...','Предмет или гем...')+'" value="'+esc(q)+'">'+btn('wipe387','×','clear387','aria-label="Clear Search"')+'</div><div class="tabs">'+[L('Profiles','Профили'),L('My listings','Мои лоты')].map((x,i)=>btn('part'+i,x,part===i?'chosen':'')).join('')+'</div><div id="results"></div>'
-if(Array.isArray(data.hunts95))h=h.replace('<div id="results"></div>',btn('hunt95','Autograph Gem   '+data.hunts95.filter(x=>x.enabled).length+' Active','full secondary')+'<div id="results"></div>')
+// HIDDEN: if(Array.isArray(data.hunts95))h=h.replace('<div id="results"></div>',btn('hunt95','Autograph Gem   '+data.hunts95.filter(x=>x.enabled).length+' Active','full secondary')+'<div id="results"></div>')
+if(Array.isArray(data.hunts95))h=h.replace('<div id="results"></div>',btn('hunt95','Autograph Gem<br><small>'+(data.hunts95.map(x=>account(x.a)+' · '+(x.enabled?'Enabled':'Disabled')).join('<br>')||'Add Profile')+'</small>','full secondary')+'<div id="results"></div>')
 }else if(tab===2)h+=(mode==='live'&&data.controls?'':accessGuide())+inboxRows(offers)
 else if(tab===3){
  const active=offers.filter(x=>['running','waiting','submitted'].includes(x.status))
@@ -853,7 +866,8 @@ function item88(x){return '<div class="body88"><div><b>'+esc(plainName(x))+'</b>
 function compact90(x,title){
 // HIDDEN:  return '<div class="compact90">'+(title?head88(x,title):'')+'<div class="body90"><b>'+esc(plainName(x))+'</b>'+(!title?' <span class="owner '+owner90(x.a)+'">'+account(x.a)+'</span>':'')+badges(x)+'</div><div class="side90"><b>'+(x.price==null?'':money(x.price))+'</b><time>'+fmtDate(x.at)+'</time></div></div>'
  const who=title?'':owner93(x)
- return '<div class="compact90">'+(title?head88(x,title):'')+'<div class="body90">'+(tab===0?who+' ':'')+'<b>'+esc(plainName(x))+'</b>'+(tab!==0?' '+who:'')+'</div><div class="side90"><b>'+(x.price==null?'':money(x.price))+'</b><time>'+fmtDate(x.at)+'</time></div>'+badges(x)+'</div>'
+// HIDDEN:  return '<div class="compact90">'+(title?head88(x,title):'')+'<div class="body90">'+(tab===0?who+' ':'')+'<b>'+esc(plainName(x))+'</b>'+(tab!==0?' '+who:'')+'</div><div class="side90"><b>'+(x.price==null?'':money(x.price))+'</b><time>'+fmtDate(x.at)+'</time></div>'+badges(x)+'</div>'
+ return '<div class="compact90 '+(tab===0?'overview408':'')+'">'+(title?head88(x,title):'')+'<div class="body90">'+(tab===0?who+' ':'')+'<b>'+esc(plainName(x))+'</b>'+(tab!==0?' '+who:'')+'</div><div class="side90"><b>'+(x.price==null?'':money(x.price))+'</b><time>'+fmtDate(x.at)+'</time></div>'+badges(x)+'</div>'
 }
 function price88(x){return '<div class="foot89"><div class="price88">'+(x.price==null?'':money(x.price))+(x.target?' → <b>'+money(x.target)+'</b>':'')+'</div><time>'+(x.at?fmtDate(x.at):'')+'</time></div>'}
 
@@ -1061,7 +1075,8 @@ async function send387(op,r,x,token,value,custom){
  else if(!(response.ok&&(await response.json()).accepted))throw Error()
 // HIDDEN:  else message(({ack:L("I'll check shortly","Скоро проверю"),resend:L('Reminder sent','Напоминание отправлено'),check:L('Check queued','Проверка в очереди'),keep:L('Price kept','Цена сохранена'),interval:L('Interval updated','Интервал изменён'),floor:L('Minimum updated','Минимум изменён')})[op]||L('Refreshing status…','Обновляем статус…'))
 // HIDDEN:  else message(({pace:L('Schedule Updated','Режим изменён'),ack:L("I'll check shortly","Скоро проверю"),resend:L('Reminder sent','Напоминание отправлено'),check:L('Check queued','Проверка в очереди'),keep:L('Price kept','Цена сохранена'),interval:L('Interval updated','Интервал изменён'),floor:L('Minimum updated','Минимум изменён')})[op]||L('Refreshing status…','Обновляем статус…'))
- else message(({pace:L('Schedule Updated','Режим изменён'),ack:L("I'll check shortly","Скоро проверю"),resend:L('Steam check complete','Проверка Steam завершена'),check:L('Check queued','Проверка в очереди'),keep:L('Price kept','Цена сохранена'),interval:L('Interval updated','Интервал изменён'),floor:L('Minimum updated','Минимум изменён')})[op]||L('Refreshing status…','Обновляем статус…'))
+// HIDDEN:  else message(({pace:L('Schedule Updated','Режим изменён'),ack:L("I'll check shortly","Скоро проверю"),resend:L('Steam check complete','Проверка Steam завершена'),check:L('Check queued','Проверка в очереди'),keep:L('Price kept','Цена сохранена'),interval:L('Interval updated','Интервал изменён'),floor:L('Minimum updated','Минимум изменён')})[op]||L('Refreshing status…','Обновляем статус…'))
+ else if(op!=='ack')message(({pace:L('Schedule Updated','Режим изменён'),ack:L("I'll check shortly","Скоро проверю"),resend:L('Steam check complete','Проверка Steam завершена'),check:L('Check queued','Проверка в очереди'),keep:L('Price kept','Цена сохранена'),interval:L('Interval updated','Интервал изменён'),floor:L('Minimum updated','Минимум изменён')})[op]||L('Refreshing status…','Обновляем статус…'))
  }catch{message(L('Result unknown. Check Telegram before retrying.','Результат неизвестен. Перед повтором проверь Telegram.'))}
  finally{clearInterval(watch);sending=false;pendingLot=null;pendingItem=null;jobsBar();pull.hidden=true;await refresh()}
 }
@@ -1079,7 +1094,8 @@ function plainName(x){
  if(gem88(x)){
   const label=base.replace(/^Inscribed /i,'').replace(/:\s*[\d ,]+$/,'')
   const count=gems94(x).find(g=>g.toLowerCase().startsWith(label.toLowerCase()+':'))?.split(':')[1]?.trim()
-  return label+(count?' '+count:'')
+// HIDDEN:   return label+(count?' '+count:'')
+  return label+(count?': '+count:'')
  }
  return base.replace(/^(?:(?:Inscribed|Corrupted|Genuine|Autographed|Exalted|Unusual|Auspicious|Heroic|Frozen|Cursed|Elder|Infused|Standard)\s+)+/i,'')
 }
@@ -1532,14 +1548,29 @@ document.addEventListener('touchmove',e=>{
 // HIDDEN:  if(e.touches.length!==1||Math.abs(e.touches[0].clientY-y)>Math.abs(dx)){delete card.dataset.hint;card.style.transform='';dragLot=null;return}
  if(e.touches.length!==1||Math.abs(e.touches[0].clientY-y)>Math.abs(dx)){$('gesture94')?.remove();delete card.dataset.hint;card.style.transform='';dragLot=null;return}
 // HIDDEN:  if(Math.abs(dx)>10){touch=null;clearTimeout(timerReport);card.style.transform='translateX('+Math.max(-44,Math.min(44,dx*.46))+'px)';card.dataset.hint=dx>0?(card.querySelector('.pick')?'Select':'Details'):(card.querySelector('.flag384')?'Mark As Read':card.dataset.find?'Review':'Details')}
+// HIDDEN:  if(Math.abs(dx)>10){
+// HIDDEN:   touch=null;clearTimeout(timerReport)
+// HIDDEN:   const read=card.dataset.feed&&card.querySelector('.flag384')
+// HIDDEN:   card.style.transform='translateX('+Math.max(-card.offsetWidth*.65,Math.min(0,dx))+'px)'
+// HIDDEN:   document.getElementById('gesture94')?.remove()
+// HIDDEN:   if(read&&dx< -24){
+// HIDDEN:    const icon=document.createElement('span'),r=card.getBoundingClientRect()
+// HIDDEN:    icon.id='gesture94';icon.innerHTML=shield88;icon.style.left=(r.right+Math.min(-dx,r.width*.65)/2)+'px';icon.style.top=(r.top+r.height/2)+'px';card.after(icon)
+// HIDDEN:   }
+// HIDDEN:  }
+ $('gesture94')?.remove()
+ card.style.transform=''
  if(Math.abs(dx)>10){
-  touch=null;clearTimeout(timerReport)
-  const read=card.dataset.feed&&card.querySelector('.flag384')
-  card.style.transform='translateX('+Math.max(-card.offsetWidth*.65,Math.min(0,dx))+'px)'
-  document.getElementById('gesture94')?.remove()
-  if(read&&dx< -24){
-   const icon=document.createElement('span'),r=card.getBoundingClientRect()
-   icon.id='gesture94';icon.innerHTML=shield88;icon.style.left=(r.right+Math.min(-dx,r.width*.65)/2)+'px';icon.style.top=(r.top+r.height/2)+'px';card.after(icon)
+  touch=null;clearHold()
+  const read=card.dataset.feed&&card.querySelector('.flag384:enabled')
+  if(dx>0&&!read)return
+  const r=card.getBoundingClientRect(),w=Math.min(Math.abs(dx),r.width*.25)
+  card.style.transform='translateX('+(Math.sign(dx)*w)+'px)'
+  if(read){
+   const icon=document.createElement('span')
+   icon.id='gesture94';icon.textContent='✓';icon.setAttribute('aria-hidden','true')
+   Object.assign(icon.style,{left:(dx>0?r.left:r.right-w)+'px',top:r.top+'px',width:w+'px',height:r.height+'px',transform:'none',borderRadius:'12px',overflow:'hidden',background:Math.abs(dx)>=43?'#438b32dd':'#438b325c',fontSize:Math.min(48,w*.75)+'px'})
+   document.body.append(icon)
   }
  }
 },{passive:true})
@@ -1555,7 +1586,8 @@ document.addEventListener('touchend',e=>{
 // HIDDEN:  if(card.dataset.find){const x=data.buys.find(b=>b.ref===card.dataset.find);if(x){if(dx<0)purchaseReview(x,false);else inspect('buys',data.buys.indexOf(x))}return}
 // HIDDEN:  if(card.dataset.feed){const [f,n]=card.dataset.feed.split('/');if(dx>0&&card.querySelector('.pick'))return toggle88(card.dataset.feed);if(dx<0&&card.querySelector('.flag384'))return flag384(f,+n);card.querySelector('.openLot')?.click();return}
 // HIDDEN:  if(dx>0)return lotGroup('pick:'+card.dataset.key)
- if(dx>0)return
+// HIDDEN:  if(dx>0)return
+ if(dx>0&&!(card.dataset.feed&&card.querySelector(".flag384:enabled")))return
  if(card.dataset.feed){const [f,n]=card.dataset.feed.split('/');if(card.querySelector('.flag384'))return flag384(f,+n);card.querySelector('.openLot')?.click();return}
  if(card.dataset.find){const x=data.buys.find(b=>b.ref===card.dataset.find);if(x)purchaseReview(x,false);return}
 
@@ -1657,9 +1689,11 @@ navigator.serviceWorker?.addEventListener('message',e=>{
  refreshingPush();pendingPush=e.data.notice;confirmedPush=e.data.execute?pendingPush:null;refresh()
  }
 })
-async function pushSetup(b){
+// HIDDEN: async function pushSetup(b){
+async function pushSetup(b,repair=false){
  if(b.disabled||mode!=='live'||!data?.pushKey)return
- const c=saved(),enable=!data.pushOn
+// HIDDEN:  const c=saved(),enable=!data.pushOn
+ const c=saved(),enable=repair||!data.pushOn
  const note=$('note')
  b.disabled=true;note.textContent=L('Connecting…','Подключение…')
  try{
@@ -2050,7 +2084,8 @@ document.addEventListener('pointerdown',e=>{
  touch=null;pull.hidden=true;suppressClick=Date.now()+400
  reportText=(tab===6?recentTitle():titles()[tab])+' | '+location.pathname+'\n'+context
  $('reportPane').showModal()
- $('reportPane').innerHTML='<div class="between"><b>'+L('Report','Сообщить о проблеме')+'</b>'+round('closeReport','close','Close')+'</div><p style="white-space:pre-wrap;max-height:23vh;overflow:auto">'+esc(reportText)+'</p><textarea maxlength="800" id="comment" placeholder="'+L('Comment','Комментарий')+'"></textarea><p id="reportStatus"></p>'+btn('saveReport',L('Report','Сохранить отчёт'),'full cta')
+// HIDDEN:  $('reportPane').innerHTML='<div class="between"><b>'+L('Report','Сообщить о проблеме')+'</b>'+round('closeReport','close','Close')+'</div><p style="white-space:pre-wrap;max-height:23vh;overflow:auto">'+esc(reportText)+'</p><textarea maxlength="800" id="comment" placeholder="'+L('Comment','Комментарий')+'"></textarea><p id="reportStatus"></p>'+btn('saveReport',L('Report','Сохранить отчёт'),'full cta')
+ $('reportPane').innerHTML='<div class="between"><b>'+L('Report','Сообщить о проблеме')+'</b>'+round('closeReport','close','Close')+'</div><textarea maxlength="800" id="comment" placeholder="'+L('Comment','Комментарий')+'"></textarea><p id="reportStatus"></p>'+btn('saveReport',L('Report','Сохранить отчёт'),'full cta')
  adaptReport()
  $('comment').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();$('saveReportBtn').click()}})
  $('reportPane').querySelector('[data-a=saveReport]').id='saveReportBtn'
@@ -2081,7 +2116,8 @@ const group=(title,body)=>'<div class="groupBox"><b>'+title+'</b>'+body+'</div>'
 modal(L('Settings','Настройки'),
  (connected&&data.features>=387?btn('prefs387',L('Push Events','События для пушей'),'full secondary'):'')+btn('icons384',L('All Caught Up Icon','All Caught Up  Выбрать иконку'),'full secondary')+
  group(L('Computer','Компьютер')+'  '+(connected?L('Online','Подключён'):saved()?L('Offline','Нет связи'):L('Not paired','Не подключён')),(connected&&data.controls?'<p class="flag">'+L('Phone Controls Enabled','Управление с телефона разрешено')+'</p>':connected?accessGuide():'')+(connected?'':btn('connect',L('Pair with PC','Подключить ПК'),'full cta')))+
- group(L('Bot Notifications','Уведомления бота')+'  '+(online?data.channel!=='telegram'&&data.pushOn&&window.Notification?.permission==='granted'?L('On','Включены'):L('Off','Выключены'):L('Unavailable','Нет связи')),routes()+(online?btn('webpush',data.pushOn?L('Turn off notifications','Выключить уведомления'):L('Turn on notifications','Включить уведомления'),data.pushOn?'full':'full cta'):'')+btn('test',L('Test Notification','Тест на телефоне'),'full')+'<p id="note"></p>')+
+// HIDDEN:  group(L('Bot Notifications','Уведомления бота')+'  '+(online?data.channel!=='telegram'&&data.pushOn&&window.Notification?.permission==='granted'?L('On','Включены'):L('Off','Выключены'):L('Unavailable','Нет связи')),routes()+(online?btn('webpush',data.pushOn?L('Turn off notifications','Выключить уведомления'):L('Turn on notifications','Включить уведомления'),data.pushOn?'full':'full cta'):'')+btn('test',L('Test Notification','Тест на телефоне'),'full')+'<p id="note"></p>')+
+ group(L('Bot Notifications','Уведомления бота')+'  '+(online?data.channel!=='telegram'&&data.pushOn&&window.Notification?.permission==='granted'?L('On','Включены'):L('Off','Выключены'):L('Unavailable','Нет связи')),routes()+(online&&data.pushOn?btn('repair408',L('Reconnect & Test Push','Переподключить и проверить пуши'),'full secondary'):'')+(online?btn('webpush',data.pushOn?L('Turn off notifications','Выключить уведомления'):L('Turn on notifications','Включить уведомления'),data.pushOn?'full':'full cta'):'')+btn('test',L('Test Notification','Тест на телефоне'),'full')+'<p id="note"></p>')+
  btn('lang',ru?'Switch to English':'Показать на русском','full')+btn('clearImages',L('Clear app cache','Очистить кэш приложения'),'full')+
 // HIDDEN:  '<details class="advanced"><summary>' +L('Advanced Settings','Показать доп. настройки')+'</summary>'+btn('import',L('Open saved snapshot','Открыть снимок'),'full')+(install?btn('install',L('Install','Установить'),'full'):'')+(saved()?'<p>'+L('Disconnect removes the pairing from this phone. Your bot keeps running.','Отключение удалит привязку этого телефона. Бот продолжит работу.')+'</p>'+btn('forget',L('Disconnect phone','Отключить телефон'),'full danger'):'')+'</details>'+label('Steam Flipper | 3.92'))
  '<details class="advanced"><summary>' +L('Advanced Settings','Показать доп. настройки')+'</summary>'+btn('import',L('Open saved snapshot','Открыть снимок'),'full')+(install?btn('install',L('Install','Установить'),'full'):'')+(saved()?'<p>'+L('Disconnect removes the pairing from this phone. Your bot keeps running.','Отключение удалит привязку этого телефона. Бот продолжит работу.')+'</p>'+btn('forget',L('Disconnect phone','Отключить телефон'),'full danger'):'')+'</details>'+label('Steam Flipper | 3.95'))
@@ -2176,9 +2212,11 @@ function showHunt95(){
  const rows=data.hunts95,ctrl=mode==='live'&&data.controls
  const html=rows.map(x=>{
  const action=(op,title,style='secondary')=>btn('hunt95/'+op+'/'+x.id+'/'+x.rev,title,'full '+style)
- return '<section class="hunt95" data-hunt="'+esc(x.id)+'"><div class="between">'+owner93(x)+chip93(x.enabled?x.auto?'Auto-Buy':'Alerts':'Off')+'</div><strong>'+esc(x.quality)+'   '+money(x.limit/100)+'</strong><small>'+esc(x.status)+'</small>'+
+// HIDDEN:  return '<section class="hunt95" data-hunt="'+esc(x.id)+'"><div class="between">'+owner93(x)+chip93(x.enabled?x.auto?'Auto-Buy':'Alerts':'Off')+'</div><strong>'+esc(x.quality)+'   '+money(x.limit/100)+'</strong><small>'+esc(x.status)+'</small>'+
+ return '<section class="hunt95" data-hunt="'+esc(x.id)+'"><div class="between">'+owner93(x)+chip93(x.enabled?x.auto?'Auto-Buy':'Alerts':'Off')+'</div><strong>'+esc(x.quality)+'   '+money(x.limit/100)+'</strong><small>'+String(x.status||'No scan data').split(/ · (?=Next |Migration → |Last full scan )/).map(esc).join('<br>')+'</small>'+
  (ctrl?'<div class="huntGrid95"><label>Limit ₽<input class="amount95" inputmode="decimal" value="'+(x.limit/100).toFixed(2)+'"></label><label>Check Every<select class="interval95">'+[15,30,60].map(n=>'<option value="'+n+'" '+(n===x.interval?'selected':'')+'>'+n+' min</option>').join('')+'</select></label></div>'+
- action('save','Save & Stop')+(x.enabled?action('stop','Stop Profile','decline')+action('check','Check Now'):action('manual','Start Alerts'))+(!x.auto&&x.limit?action('auto','Start Rune Auto-Buy','approve'):''):'')+
+// HIDDEN:  action('save','Save & Stop')+(x.enabled?action('stop','Stop Profile','decline')+action('check','Check Now'):action('manual','Start Alerts'))+(!x.auto&&x.limit?action('auto','Start Rune Auto-Buy','approve'):''):'')+
+ action('save','Save & Disable')+(x.enabled?action('stop','Disable Profile','decline')+action('check','Check Now'):action('manual','Enable Alerts'))+(!x.auto&&x.limit?action('auto','Start Rune Auto-Buy','approve'):''):'')+
  (x.recent||[]).map(l=>'<div class="between"><span>'+esc(l.kind==='rune'?'Rune':'Item')+'   '+esc(l.name)+'</span><b>'+money(l.cents/100)+'</b></div>').join('')+'</section>'
  }).join('')
  modal('Autograph Gem','<p>Auto-Buy covers standalone runes up to the saved limit. Items below it send alerts only.</p>'+html+
@@ -2329,6 +2367,8 @@ if(a==='pair'){const value=$('link').value.trim().split('#connect=').pop();$('sh
 if(a==='reload')return refresh(candidate)
 if(a==='import'){$('sheet').close();return $('file').click()}
 if(a==='install'){await install?.prompt();install=null;return settings()}
+// HIDDEN: if(a==='webpush')return pushSetup(e.target.closest('button'))
+if(a==='repair408')return pushSetup(e.target.closest('button'),true)
 if(a==='webpush')return pushSetup(e.target.closest('button'))
 if(a==='test'){
 try{if(await Notification.requestPermission()!=='granted')throw Error()
