@@ -633,11 +633,24 @@ body #view#view .offerBox:has(.overview408) .lotButtons{margin:4px 0 0!important
 #pull .owl410{display:block;width:38px;height:36px;animation:hop410 .85s ease-in-out infinite}
 .owl410 g{transform-origin:center;animation:wink410 2s infinite}
 @media(prefers-reduced-motion:reduce){#pull .owl410,.owl410 g{animation:none}}
-</style>@keyframes hop410{50%{transform:translateY(-4px) rotate(5deg)}}
+/* HIDDEN: duplicate owl animation outside style
+@keyframes hop410{50%{transform:translateY(-4px) rotate(5deg)}}
 @keyframes wink410{0%,86%,100%{transform:scaleY(1)}92%{transform:scaleY(.08)}}
 #pull .owl410{display:block;width:38px;height:36px;animation:hop410 .85s ease-in-out infinite}
 .owl410 g{transform-origin:center;animation:wink410 2s infinite}
 @media(prefers-reduced-motion:reduce){#pull .owl410,.owl410 g{animation:none}}
+ */
+#pull:has(.owl410):not([hidden]){display:grid!important;place-items:center;position:fixed!important;inset:50% auto auto 50%!important;transform:translate(-50%,-50%)!important;margin:0!important;padding:12px!important;width:70px!important;height:70px!important;pointer-events:none;z-index:100}
+#pull .owl410{width:46px;height:44px;margin:auto}
+.lane411{position:relative;overflow:hidden;isolation:isolate;border-radius:16px;margin:9px 0;touch-action:pan-y pinch-zoom}
+body #view .lane411>.offerBox{margin:0!important;width:100%;position:relative;transition:transform 175ms cubic-bezier(.16,.8,.26,1)!important}
+body #view .lane411.moving>.offerBox{transition:none!important;will-change:transform}
+.lane411:before,.lane411:after{position:absolute;inset:0 50% 0 0;display:flex;align-items:center;padding:0 6%;color:white;font:600 28px system-ui;z-index:-1;opacity:0;pointer-events:none}
+.lane411:before{content:"↗";background:#674298}
+.lane411:after{content:"✓";background:#397832;inset:0 0 0 50%;justify-content:flex-end}
+.lane411.right:before,.lane411.left:after{opacity:.72}
+.lane411.ready.right:before,.lane411.ready.left:after{opacity:1}
+@media(prefers-reduced-motion:reduce){body #view .lane411>.offerBox{transition:none!important}}
 </style>
 <span id="pull" hidden></span><dialog id="reportPane"></dialog><header id="top"></header><aside id="jobs" role="status" hidden></aside><main id="view"></main><footer id="bottom"></footer><dialog id="sheet"></dialog><input type="file" id="file" accept=".json,application/json" hidden>
 <script>
@@ -1290,11 +1303,16 @@ function offerBox(x){
  const queued=pendingActions.some(j=>j.x.marker===x.marker)
  const working=isMine(x)||x.status==='running'
  const status=waiting||(!queued&&!working&&x.status==='open')?'':'<span class="phase '+(working?'working90':'')+'">'+esc(queued?L('Queued','В очереди'):working?L('In Progress','В работе'):stage(x))+'</span>'
- return '<article class="offerBox rail387 '+tone387(title)+' '+(picked.has(x.marker)?'picked':'')+'" data-key="'+x.marker+'">'+btn('item:offers:'+data.offers.indexOf(x),
+// HIDDEN:  return '<article class="offerBox rail387 '+tone387(title)+' '+(picked.has(x.marker)?'picked':'')+'" data-key="'+x.marker+'">'+btn('item:offers:'+data.offers.indexOf(x),
+// HIDDEN:  head88(x,title,status)+
+// HIDDEN:  item88({...x,filter:x.filter||data.profiles.find(r=>r.id===x.rid&&r.a===x.a)?.filter})+
+// HIDDEN:  price88(x),'openLot')+
+// HIDDEN:  '<div class="offerActions">'+offerActions(x)+'</div>'+lotTools(x)+'</article>'
+ return '<div class="lane411"><article class="offerBox rail387 '+tone387(title)+' '+(picked.has(x.marker)?'picked':'')+'" data-key="'+x.marker+'">'+btn('item:offers:'+data.offers.indexOf(x),
  head88(x,title,status)+
  item88({...x,filter:x.filter||data.profiles.find(r=>r.id===x.rid&&r.a===x.a)?.filter})+
  price88(x),'openLot')+
- '<div class="offerActions">'+offerActions(x)+'</div>'+lotTools(x)+'</article>'
+ '<div class="offerActions">'+offerActions(x)+'</div>'+lotTools(x)+'</article></div>'
 }
 function filterTag(x){
  if(!x.filter&&!x.kinetic)return ''
@@ -1406,9 +1424,12 @@ function heading387(t){
 }
 
 function buyCard387(x){
- return '<article class="offerBox find387 '+tone387(x.kind)+'" data-find="'+esc(x.ref)+'">'+btn('item:buys:'+data.buys.indexOf(x),
+// HIDDEN:  return '<article class="offerBox find387 '+tone387(x.kind)+'" data-find="'+esc(x.ref)+'">'+btn('item:buys:'+data.buys.indexOf(x),
+// HIDDEN:  compact90(x,x.kind),'openLot')+
+// HIDDEN:  '<div class="lotButtons">'+(mode==='live'&&data.controls&&!x.readOnly?btn('quickBuy:'+x.ref,L('Buy','Купить')+' '+money(x.price),'approve'):'')+'</div></article>'
+ return '<div class="lane411"><article class="offerBox find387 '+tone387(x.kind)+'" data-find="'+esc(x.ref)+'">'+btn('item:buys:'+data.buys.indexOf(x),
  compact90(x,x.kind),'openLot')+
- '<div class="lotButtons">'+(mode==='live'&&data.controls&&!x.readOnly?btn('quickBuy:'+x.ref,L('Buy','Купить')+' '+money(x.price),'approve'):'')+'</div></article>'
+ '<div class="lotButtons">'+(mode==='live'&&data.controls&&!x.readOnly?btn('quickBuy:'+x.ref,L('Buy','Купить')+' '+money(x.price),'approve'):'')+'</div></article></div>'
 }
 function inboxRows(offers){
  if(mode==='live'&&(err||fresh387))return '<div class="emptyState">'+(err?L('Reconnect to refresh','Нет связи'):L('Refreshing…','Обновляю…'))+'</div>'
@@ -1553,61 +1574,107 @@ function lotTools(x){
  const i=data.offers.indexOf(x),p=data.profiles.findIndex(v=>v.id===x.rid&&v.a===x.a)
  return select+'<div class="batch">'+(tray?.right?btn('pick:'+key,L('Select','Выбор'))+btn('item:offers:'+i,L('Details','Детали')):(p>=0?btn('item:profiles:'+p,L('Profile','Профиль')):'')+steamLink(x))+btn('trayClose','×')+'</div>'
 }
-document.addEventListener('touchstart',e=>{
- const card=e.target.closest?.('.offerBox[data-key],.offerBox[data-feed],.offerBox[data-find]')
- dragLot=card&&e.touches.length===1?[card,e.touches[0].clientX,e.touches[0].clientY]:null
-},{passive:true})
-document.addEventListener('touchmove',e=>{
- if(!dragLot)return
- const [card,x,y]=dragLot,dx=e.touches[0].clientX-x
-// HIDDEN:  if(e.touches.length!==1||Math.abs(e.touches[0].clientY-y)>Math.abs(dx)){delete card.dataset.hint;card.style.transform='';dragLot=null;return}
- if(e.touches.length!==1||Math.abs(e.touches[0].clientY-y)>Math.abs(dx)){$('gesture94')?.remove();delete card.dataset.hint;card.style.transform='';dragLot=null;return}
-// HIDDEN:  if(Math.abs(dx)>10){touch=null;clearTimeout(timerReport);card.style.transform='translateX('+Math.max(-44,Math.min(44,dx*.46))+'px)';card.dataset.hint=dx>0?(card.querySelector('.pick')?'Select':'Details'):(card.querySelector('.flag384')?'Mark As Read':card.dataset.find?'Review':'Details')}
+// HIDDEN: document.addEventListener('touchstart',e=>{
+// HIDDEN:  const card=e.target.closest?.('.offerBox[data-key],.offerBox[data-feed],.offerBox[data-find]')
+// HIDDEN:  dragLot=card&&e.touches.length===1?[card,e.touches[0].clientX,e.touches[0].clientY]:null
+// HIDDEN: },{passive:true})
+// HIDDEN: document.addEventListener('touchmove',e=>{
+// HIDDEN:  if(!dragLot)return
+// HIDDEN:  const [card,x,y]=dragLot,dx=e.touches[0].clientX-x
+// HIDDEN: // HIDDEN:  if(e.touches.length!==1||Math.abs(e.touches[0].clientY-y)>Math.abs(dx)){delete card.dataset.hint;card.style.transform='';dragLot=null;return}
+// HIDDEN:  if(e.touches.length!==1||Math.abs(e.touches[0].clientY-y)>Math.abs(dx)){$('gesture94')?.remove();delete card.dataset.hint;card.style.transform='';dragLot=null;return}
+// HIDDEN: // HIDDEN:  if(Math.abs(dx)>10){touch=null;clearTimeout(timerReport);card.style.transform='translateX('+Math.max(-44,Math.min(44,dx*.46))+'px)';card.dataset.hint=dx>0?(card.querySelector('.pick')?'Select':'Details'):(card.querySelector('.flag384')?'Mark As Read':card.dataset.find?'Review':'Details')}
+// HIDDEN: // HIDDEN:  if(Math.abs(dx)>10){
+// HIDDEN: // HIDDEN:   touch=null;clearTimeout(timerReport)
+// HIDDEN: // HIDDEN:   const read=card.dataset.feed&&card.querySelector('.flag384')
+// HIDDEN: // HIDDEN:   card.style.transform='translateX('+Math.max(-card.offsetWidth*.65,Math.min(0,dx))+'px)'
+// HIDDEN: // HIDDEN:   document.getElementById('gesture94')?.remove()
+// HIDDEN: // HIDDEN:   if(read&&dx< -24){
+// HIDDEN: // HIDDEN:    const icon=document.createElement('span'),r=card.getBoundingClientRect()
+// HIDDEN: // HIDDEN:    icon.id='gesture94';icon.innerHTML=shield88;icon.style.left=(r.right+Math.min(-dx,r.width*.65)/2)+'px';icon.style.top=(r.top+r.height/2)+'px';card.after(icon)
+// HIDDEN: // HIDDEN:   }
+// HIDDEN: // HIDDEN:  }
+// HIDDEN:  $('gesture94')?.remove()
+// HIDDEN:  card.style.transform=''
 // HIDDEN:  if(Math.abs(dx)>10){
-// HIDDEN:   touch=null;clearTimeout(timerReport)
-// HIDDEN:   const read=card.dataset.feed&&card.querySelector('.flag384')
-// HIDDEN:   card.style.transform='translateX('+Math.max(-card.offsetWidth*.65,Math.min(0,dx))+'px)'
-// HIDDEN:   document.getElementById('gesture94')?.remove()
-// HIDDEN:   if(read&&dx< -24){
-// HIDDEN:    const icon=document.createElement('span'),r=card.getBoundingClientRect()
-// HIDDEN:    icon.id='gesture94';icon.innerHTML=shield88;icon.style.left=(r.right+Math.min(-dx,r.width*.65)/2)+'px';icon.style.top=(r.top+r.height/2)+'px';card.after(icon)
+// HIDDEN:   touch=null;clearHold()
+// HIDDEN:   const read=card.dataset.feed&&card.querySelector('.flag384:enabled')
+// HIDDEN:   if(dx>0&&!read)return
+// HIDDEN:   const r=card.getBoundingClientRect(),w=Math.min(Math.abs(dx),r.width*.25)
+// HIDDEN:   card.style.transform='translateX('+(Math.sign(dx)*w)+'px)'
+// HIDDEN:   if(read){
+// HIDDEN:    const icon=document.createElement('span')
+// HIDDEN:    icon.id='gesture94';icon.textContent='✓';icon.setAttribute('aria-hidden','true')
+// HIDDEN:    Object.assign(icon.style,{left:(dx>0?r.left:r.right-w)+'px',top:r.top+'px',width:w+'px',height:r.height+'px',transform:'none',borderRadius:'12px',overflow:'hidden',background:Math.abs(dx)>=43?'#438b32dd':'#438b325c',fontSize:Math.min(48,w*.75)+'px'})
+// HIDDEN:    document.body.append(icon)
 // HIDDEN:   }
 // HIDDEN:  }
- $('gesture94')?.remove()
- card.style.transform=''
- if(Math.abs(dx)>10){
-  touch=null;clearHold()
-  const read=card.dataset.feed&&card.querySelector('.flag384:enabled')
-  if(dx>0&&!read)return
-  const r=card.getBoundingClientRect(),w=Math.min(Math.abs(dx),r.width*.25)
-  card.style.transform='translateX('+(Math.sign(dx)*w)+'px)'
-  if(read){
-   const icon=document.createElement('span')
-   icon.id='gesture94';icon.textContent='✓';icon.setAttribute('aria-hidden','true')
-   Object.assign(icon.style,{left:(dx>0?r.left:r.right-w)+'px',top:r.top+'px',width:w+'px',height:r.height+'px',transform:'none',borderRadius:'12px',overflow:'hidden',background:Math.abs(dx)>=43?'#438b32dd':'#438b325c',fontSize:Math.min(48,w*.75)+'px'})
-   document.body.append(icon)
-  }
- }
+// HIDDEN: },{passive:true})
+// HIDDEN: // HIDDEN: document.addEventListener('touchcancel',()=>{if(dragLot){delete dragLot[0].dataset.hint;dragLot[0].style.transform=''};dragLot=null})
+// HIDDEN: document.addEventListener('touchcancel',()=>{if(dragLot){$('gesture94')?.remove();delete dragLot[0].dataset.hint;dragLot[0].style.transform=''};dragLot=null})
+// HIDDEN: document.addEventListener('touchend',e=>{
+// HIDDEN:  if(!dragLot)return
+// HIDDEN: // HIDDEN:  const [card,x,y]=dragLot;dragLot=null;delete card.dataset.hint;card.style.transform=''
+// HIDDEN:  const [card,x,y]=dragLot;dragLot=null;$('gesture94')?.remove();delete card.dataset.hint;card.style.transform=''
+// HIDDEN:  const dx=e.changedTouches[0].clientX-x
+// HIDDEN:  if(Math.abs(dx)<43||Math.abs(e.changedTouches[0].clientY-y)>Math.abs(dx)*.65)return
+// HIDDEN:  suppressClick=Date.now()+320
+// HIDDEN: // HIDDEN:  if(card.dataset.find){const x=data.buys.find(b=>b.ref===card.dataset.find);if(x){if(dx<0)purchaseReview(x,false);else inspect('buys',data.buys.indexOf(x))}return}
+// HIDDEN: // HIDDEN:  if(card.dataset.feed){const [f,n]=card.dataset.feed.split('/');if(dx>0&&card.querySelector('.pick'))return toggle88(card.dataset.feed);if(dx<0&&card.querySelector('.flag384'))return flag384(f,+n);card.querySelector('.openLot')?.click();return}
+// HIDDEN: // HIDDEN:  if(dx>0)return lotGroup('pick:'+card.dataset.key)
+// HIDDEN: // HIDDEN:  if(dx>0)return
+// HIDDEN:  if(dx>0&&!(card.dataset.feed&&card.querySelector(".flag384:enabled")))return
+// HIDDEN:  if(card.dataset.feed){const [f,n]=card.dataset.feed.split('/');if(card.querySelector('.flag384'))return flag384(f,+n);card.querySelector('.openLot')?.click();return}
+// HIDDEN:  if(card.dataset.find){const x=data.buys.find(b=>b.ref===card.dataset.find);if(x)purchaseReview(x,false);return}
+// HIDDEN: 
+// HIDDEN: 
+// HIDDEN:  const idx=data.offers.findIndex(x=>x.marker===card.dataset.key);if(idx>=0)inspect('offers',idx)
+// HIDDEN: },{passive:true})
+
+function cancel411(){
+ const d=dragLot;if(!d)return
+ dragLot=null;cancelAnimationFrame(d.frame)
+ d.lane.classList.remove('moving','ready')
+ d.card.style.transform=''
+ setTimeout(()=>{if(dragLot?.card!==d.card)d.lane.classList.remove('left','right')},185)
+}
+function draw411(d){
+ d.frame=0
+ const x=Math.max(-d.w/2,Math.min(d.w/2,d.dx))
+ d.card.style.transform='translate3d('+x+'px,0,0)'
+ d.lane.classList.toggle('right',x>0)
+ d.lane.classList.toggle('left',x<0)
+ d.lane.classList.toggle('ready',Math.abs(x)>=d.w/4)
+}
+document.addEventListener('touchstart',e=>{
+ cancel411()
+ const lane=e.target.closest?.('.lane411')
+ if(!lane||e.touches.length!==1||dialog.open)return
+ const card=lane.querySelector('.offerBox'),p=e.touches[0]
+ dragLot={card,lane,x:p.clientX,y:p.clientY,w:card.getBoundingClientRect().width,read:card.querySelector('.flag384:enabled'),dx:0}
 },{passive:true})
-// HIDDEN: document.addEventListener('touchcancel',()=>{if(dragLot){delete dragLot[0].dataset.hint;dragLot[0].style.transform=''};dragLot=null})
-document.addEventListener('touchcancel',()=>{if(dragLot){$('gesture94')?.remove();delete dragLot[0].dataset.hint;dragLot[0].style.transform=''};dragLot=null})
+document.addEventListener('touchmove',e=>{
+ const d=dragLot;if(!d)return
+ if(e.touches.length!==1)return cancel411()
+ const p=e.touches[0],dx=p.clientX-d.x,dy=p.clientY-d.y
+ if(!d.started){
+  if(Math.max(Math.abs(dx),Math.abs(dy))<6)return
+  if(Math.abs(dx)<=Math.abs(dy)||dx<0&&!d.read)return cancel411()
+  d.started=true;touch=null;clearHold();d.lane.classList.add('moving')
+ }
+ d.dx=d.read?dx:Math.max(0,dx)
+ if(!d.frame)d.frame=requestAnimationFrame(()=>draw411(d))
+},{capture:true,passive:true})
+document.addEventListener('touchcancel',cancel411)
 document.addEventListener('touchend',e=>{
- if(!dragLot)return
-// HIDDEN:  const [card,x,y]=dragLot;dragLot=null;delete card.dataset.hint;card.style.transform=''
- const [card,x,y]=dragLot;dragLot=null;$('gesture94')?.remove();delete card.dataset.hint;card.style.transform=''
- const dx=e.changedTouches[0].clientX-x
- if(Math.abs(dx)<43||Math.abs(e.changedTouches[0].clientY-y)>Math.abs(dx)*.65)return
- suppressClick=Date.now()+320
-// HIDDEN:  if(card.dataset.find){const x=data.buys.find(b=>b.ref===card.dataset.find);if(x){if(dx<0)purchaseReview(x,false);else inspect('buys',data.buys.indexOf(x))}return}
-// HIDDEN:  if(card.dataset.feed){const [f,n]=card.dataset.feed.split('/');if(dx>0&&card.querySelector('.pick'))return toggle88(card.dataset.feed);if(dx<0&&card.querySelector('.flag384'))return flag384(f,+n);card.querySelector('.openLot')?.click();return}
-// HIDDEN:  if(dx>0)return lotGroup('pick:'+card.dataset.key)
-// HIDDEN:  if(dx>0)return
- if(dx>0&&!(card.dataset.feed&&card.querySelector(".flag384:enabled")))return
- if(card.dataset.feed){const [f,n]=card.dataset.feed.split('/');if(card.querySelector('.flag384'))return flag384(f,+n);card.querySelector('.openLot')?.click();return}
- if(card.dataset.find){const x=data.buys.find(b=>b.ref===card.dataset.find);if(x)purchaseReview(x,false);return}
-
-
- const idx=data.offers.findIndex(x=>x.marker===card.dataset.key);if(idx>=0)inspect('offers',idx)
+ const d=dragLot;if(!d)return
+ const dx=e.changedTouches[0].clientX-d.x
+ cancel411()
+ if(!d.started||!d.card.isConnected)return
+ suppressClick=Date.now()+300
+ if(Math.abs(dx)<d.w/4)return
+ if(dx>0)d.card.querySelector('.openLot')?.click()
+ else if(d.read)d.read.click()
 },{passive:true})
 async function lotGroup(a){
  const list=data.offers.filter(x=>picked.has(x.marker)&&belongs(x))
@@ -1935,7 +2002,8 @@ function counter384(x){
  }).join('')
 // HIDDEN:  return '<article class="offerBox"><div class="between"><b>'+esc(plainName(x))+'</b><span class="owner '+owner90(x.a)+'">'+account(x.a)+'</span></div>'+badges({...x,filter:''})+
 // HIDDEN:  rows+'<small>'+(x.at?fmtDate(x.at):'Imported')+'</small><details><summary>Details</summary><div style="white-space:pre-line">'+esc(x.context)+'</div></details><div class="lotButtons">'+readButton(x)+'</div></article>'
- return '<article class="offerBox rail387 '+(chosen88.has(key)?'picked':'')+'" data-feed="'+esc(key)+'">'+rows+readButton(x)+(!x.read?btn('edge88/'+key,'','pick','aria-label="Select event"'):'')+'</article>'
+// HIDDEN:  return '<article class="offerBox rail387 '+(chosen88.has(key)?'picked':'')+'" data-feed="'+esc(key)+'">'+rows+readButton(x)+(!x.read?btn('edge88/'+key,'','pick','aria-label="Select event"'):'')+'</article>'
+ return '<div class="lane411"><article class="offerBox rail387 '+(chosen88.has(key)?'picked':'')+'" data-feed="'+esc(key)+'">'+rows+readButton(x)+(!x.read?btn('edge88/'+key,'','pick','aria-label="Select event"'):'')+'</article></div>'
 
 }
 
@@ -1966,10 +2034,14 @@ function event384(x){
  const key=x.feed+'/'+x.event,rail=(tab===2||tab===0)&&!x.read
  const title=auto?event88(x.kind||'buy_auto'):feedName(x.feed)
  const content=compact90(x,auto?'':title)
- return '<article class="offerBox '+tone387(title)+(rail?' rail387 ':' ')+(chosen88.has(key)?'picked':'')+'" data-feed="'+esc(key)+'">'+
+// HIDDEN:  return '<article class="offerBox '+tone387(title)+(rail?' rail387 ':' ')+(chosen88.has(key)?'picked':'')+'" data-feed="'+esc(key)+'">'+
+// HIDDEN:  (auto?btn('auto384/'+x.event,content,'openLot'):active?btn('item:buys:'+data.buys.indexOf(active),content,'openLot'):btn('detail88/'+key,content,'openLot'))+
+// HIDDEN:  '<div class="lotButtons">'+(auto?'':(active&&data.controls?btn('quickBuy:'+active.ref,'Buy '+money(active.price),'approve'):'')+steamLink(x,false,true))+readButton(x)+'</div>'+
+// HIDDEN:  (rail?btn('edge88/'+key,'','pick','aria-label="Select event" aria-pressed="'+chosen88.has(key)+'"'):'')+'</article>'
+ return '<div class="lane411"><article class="offerBox '+tone387(title)+(rail?' rail387 ':' ')+(chosen88.has(key)?'picked':'')+'" data-feed="'+esc(key)+'">'+
  (auto?btn('auto384/'+x.event,content,'openLot'):active?btn('item:buys:'+data.buys.indexOf(active),content,'openLot'):btn('detail88/'+key,content,'openLot'))+
  '<div class="lotButtons">'+(auto?'':(active&&data.controls?btn('quickBuy:'+active.ref,'Buy '+money(active.price),'approve'):'')+steamLink(x,false,true))+readButton(x)+'</div>'+
- (rail?btn('edge88/'+key,'','pick','aria-label="Select event" aria-pressed="'+chosen88.has(key)+'"'):'')+'</article>'
+ (rail?btn('edge88/'+key,'','pick','aria-label="Select event" aria-pressed="'+chosen88.has(key)+'"'):'')+'</article></div>'
 }
 
 function linkedBelow(x){
@@ -2115,7 +2187,8 @@ document.addEventListener('pointerdown',e=>{
 document.addEventListener('pointermove',e=>{if(originReport&&Math.hypot(e.clientX-originReport[0],e.clientY-originReport[1])>9)clearHold()})
 for(const event of ['pointerup','pointercancel','scroll'])document.addEventListener(event,clearHold,true)
 document.addEventListener('contextmenu',e=>{if(!e.target.closest('input,textarea'))e.preventDefault()})
-document.addEventListener('click',e=>{if(Date.now()<suppressClick&&!e.target.closest('#reportPane')){e.stopImmediatePropagation();e.preventDefault()}},true)
+// HIDDEN: document.addEventListener('click',e=>{if(Date.now()<suppressClick&&!e.target.closest('#reportPane')){e.stopImmediatePropagation();e.preventDefault()}},true)
+document.addEventListener('click',e=>{if(e.isTrusted&&Date.now()<suppressClick&&!e.target.closest('#reportPane')){e.stopImmediatePropagation();e.preventDefault()}},true)
 
 const categories387={auto:'Auto Buy',manual:'Item Purchased',below:'Below Your Price',near:'Near Your Price',limit:'Fire / Under Limit',counter:'Counters',dethroned:'Dethroned',earn:'Earn More',bulk:'Bulk',confirm:'Steam Confirmation',order:'Buy Order',other:'Other Updates'}
 function prefs387(){
@@ -2141,7 +2214,8 @@ modal(L('Settings','Настройки'),
  btn('lang',ru?'Switch to English':'Показать на русском','full')+btn('clearImages',L('Clear app cache','Очистить кэш приложения'),'full')+
 // HIDDEN:  '<details class="advanced"><summary>' +L('Advanced Settings','Показать доп. настройки')+'</summary>'+btn('import',L('Open saved snapshot','Открыть снимок'),'full')+(install?btn('install',L('Install','Установить'),'full'):'')+(saved()?'<p>'+L('Disconnect removes the pairing from this phone. Your bot keeps running.','Отключение удалит привязку этого телефона. Бот продолжит работу.')+'</p>'+btn('forget',L('Disconnect phone','Отключить телефон'),'full danger'):'')+'</details>'+label('Steam Flipper | 3.92'))
 // HIDDEN:  '<details class="advanced"><summary>' +L('Advanced Settings','Показать доп. настройки')+'</summary>'+btn('import',L('Open saved snapshot','Открыть снимок'),'full')+(install?btn('install',L('Install','Установить'),'full'):'')+(saved()?'<p>'+L('Disconnect removes the pairing from this phone. Your bot keeps running.','Отключение удалит привязку этого телефона. Бот продолжит работу.')+'</p>'+btn('forget',L('Disconnect phone','Отключить телефон'),'full danger'):'')+'</details>'+label('Steam Flipper | 3.95'))
- '<details class="advanced"><summary>' +L('Advanced Settings','Показать доп. настройки')+'</summary>'+btn('import',L('Open saved snapshot','Открыть снимок'),'full')+(install?btn('install',L('Install','Установить'),'full'):'')+(saved()?'<p>'+L('Disconnect removes the pairing from this phone. Your bot keeps running.','Отключение удалит привязку этого телефона. Бот продолжит работу.')+'</p>'+btn('forget',L('Disconnect phone','Отключить телефон'),'full danger'):'')+'</details>'+label('Steam Flipper · PWA 4.10'))
+// HIDDEN:  '<details class="advanced"><summary>' +L('Advanced Settings','Показать доп. настройки')+'</summary>'+btn('import',L('Open saved snapshot','Открыть снимок'),'full')+(install?btn('install',L('Install','Установить'),'full'):'')+(saved()?'<p>'+L('Disconnect removes the pairing from this phone. Your bot keeps running.','Отключение удалит привязку этого телефона. Бот продолжит работу.')+'</p>'+btn('forget',L('Disconnect phone','Отключить телефон'),'full danger'):'')+'</details>'+label('Steam Flipper · PWA 4.10'))
+ '<details class="advanced"><summary>' +L('Advanced Settings','Показать доп. настройки')+'</summary>'+btn('import',L('Open saved snapshot','Открыть снимок'),'full')+(install?btn('install',L('Install','Установить'),'full'):'')+(saved()?'<p>'+L('Disconnect removes the pairing from this phone. Your bot keeps running.','Отключение удалит привязку этого телефона. Бот продолжит работу.')+'</p>'+btn('forget',L('Disconnect phone','Отключить телефон'),'full danger'):'')+'</details>'+label('Steam Flipper · PWA 4.11'))
 }
 function connect(){
 modal(L('Pair with PC','Подключение ПК'),'<p>'+L('Paste the private link from MOBILE.bat within five minutes.','Вставь личную ссылку из MOBILE.bat в течение пяти минут.')+'</p><input type="password" id="link" autocomplete="off" placeholder="https://…/flipper/#connect=…">'+btn('pair',L('Connect','Подключить'),'cta full'))
