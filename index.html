@@ -643,11 +643,13 @@ body #view#view .offerBox:has(.overview408) .lotButtons{margin:4px 0 0!important
 #pull:has(.owl410):not([hidden]){display:grid!important;place-items:center;position:fixed!important;inset:50% auto auto 50%!important;transform:translate(-50%,-50%)!important;margin:0!important;padding:12px!important;width:70px!important;height:70px!important;pointer-events:none;z-index:100}
 #pull .owl410{width:46px;height:44px;margin:auto}
 .lane411{position:relative;overflow:hidden;isolation:isolate;border-radius:16px;margin:9px 0;touch-action:pan-y pinch-zoom}
-body #view .lane411>.offerBox{margin:0!important;width:100%;position:relative;transition:transform 175ms cubic-bezier(.16,.8,.26,1)!important}
+/* HIDDEN: body #view .lane411>.offerBox{margin:0!important;width:100%;position:relative;transition:transform 175ms cubic-bezier(.16,.8,.26,1)!important} */
+body #view .lane411>.offerBox{margin:0!important;width:100%;position:relative;transition:transform 260ms cubic-bezier(.2,.75,.25,1)!important}
 body #view .lane411.moving>.offerBox{transition:none!important;will-change:transform}
 .lane411:before,.lane411:after{position:absolute;inset:0 50% 0 0;display:flex;align-items:center;padding:0 6%;color:white;font:600 28px system-ui;z-index:-1;opacity:0;pointer-events:none}
 /* HIDDEN: .lane411:before{content:"↗";background:#674298} */
-.lane411:before{content:"✓";background:#397832}
+/* HIDDEN: .lane411:before{content:"✓";background:#397832} */
+.lane411:before{content:"✓";background:transparent}
 body #view#view .lane411:has(.meta415)>.offerBox{border:1px solid var(--edge415)!important;background:linear-gradient(115deg,var(--wash415),#15141c 78%)!important}
 .lane411:has(.purple90){--edge415:#9664ce;--wash415:#31203f;--ink415:#dab8ff}
 .lane411:has(.orange90){--edge415:#ce8140;--wash415:#392619;--ink415:#ffc78e}
@@ -656,12 +658,20 @@ body #view#view[data-tab] .lane411 .meta415 time{display:block!important;color:#
 body #view#view .lane411:has(.meta415) .foot89 time,body #view#view .lane411:has(.meta415) .head88 .owner{display:none!important}
 body #view#view .lane411:has(.meta415) button.pick{background:transparent!important;border:none!important}
 #undo415{position:fixed;bottom:calc(84px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:min(92%,420px);display:grid;gap:5px;z-index:30000;pointer-events:none}
-#undo415>div{pointer-events:auto;display:flex;align-items:center;justify-content:space-between;gap:6px;padding:6px 10px 6px 16px;background:#253522;color:#efffe9;border:1px solid #648950;border-radius:16px;box-shadow:0 6px 24px #0006;font:600 14px system-ui}
-#undo415 button{color:#c4ff9f;background:none;border:0;min-height:40px;font-weight:700;padding:0 10px;width:auto}
-.lane411:after{content:"✓";background:#397832;inset:0 0 0 50%;justify-content:flex-end}
+/* HIDDEN: #undo415>div{pointer-events:auto;display:flex;align-items:center;justify-content:space-between;gap:6px;padding:6px 10px 6px 16px;background:#253522;color:#efffe9;border:1px solid #648950;border-radius:16px;box-shadow:0 6px 24px #0006;font:600 14px system-ui} */
+#undo415>div{pointer-events:auto;display:flex;align-items:center;justify-content:space-between;gap:6px;padding:6px 10px 6px 16px;background:#24222e;color:#faf8ff;border:1px solid #494555;border-radius:16px;box-shadow:0 6px 24px #0006;font:600 14px system-ui}
+/* HIDDEN: #undo415 button{color:#c4ff9f;background:none;border:0;min-height:40px;font-weight:700;padding:0 10px;width:auto} */
+#undo415 button{color:#d2bbff;background:none;border:0;min-height:40px;font-weight:700;padding:0 10px;width:auto}
+/* HIDDEN: .lane411:after{content:"✓";background:#397832;inset:0 0 0 50%;justify-content:flex-end} */
+.lane411:after{content:"✓";background:transparent;inset:0 0 0 50%;justify-content:flex-end}
 .lane411.right:before,.lane411.left:after{opacity:.72}
 .lane411.ready.right:before,.lane411.ready.left:after{opacity:1}
-@media(prefers-reduced-motion:reduce){body #view .lane411>.offerBox{transition:none!important}}
+.lane411:before,.lane411:after{color:var(--ink415,#eeeaf6);padding:0 2%;font-size:22px;transition:opacity .14s ease,transform .18s ease;transform:scale(.82);transform-origin:left center}
+.lane411:after{transform-origin:right center}
+.lane411.ready:before,.lane411.ready:after{transform:scale(1)}
+.lane411.leaving{pointer-events:none;min-height:0;overflow:hidden}
+@media(prefers-reduced-motion:no-preference){#undo415>div{animation:noticeIn .2s ease-out}@keyframes noticeIn{from{opacity:0;transform:translateY(6px)}}}
+@media(prefers-reduced-motion:reduce){.lane411:before,.lane411:after{transition:none}body #view .lane411>.offerBox{transition:none!important}}
 </style>
 <span id="pull" hidden></span><dialog id="reportPane"></dialog><header id="top"></header><aside id="jobs" role="status" hidden></aside><main id="view"></main><footer id="bottom"></footer><dialog id="sheet"></dialog><input type="file" id="file" accept=".json,application/json" hidden>
 <script>
@@ -1688,13 +1698,16 @@ document.addEventListener('touchcancel',cancel411)
 document.addEventListener('touchend',e=>{
  const d=dragLot;if(!d)return
  const dx=e.changedTouches[0].clientX-d.x
- cancel411()
- if(!d.started||!d.card.isConnected)return
+// HIDDEN:  cancel411()
+// HIDDEN:  if(!d.started||!d.card.isConnected)return
+ if(!d.started||!d.card.isConnected)return cancel411()
  suppressClick=Date.now()+300
 // HIDDEN:  if(Math.abs(dx)<d.w/4)return
 // HIDDEN:  if(dx>0)d.card.querySelector('.openLot')?.click()
 // HIDDEN:  else if(d.read)d.read.click()
- if(Math.abs(dx)+.001<d.w*.10||!d.read)return
+// HIDDEN:  if(Math.abs(dx)+.001<d.w*.10||!d.read)return
+ if(Math.abs(dx)+.001<d.w*.10||!d.read||!saved()?.token||pending415.has(d.card.dataset.feed)||reading94.has(d.card.dataset.feed))return cancel411()
+ cancelAnimationFrame(d.frame);d.dx=dx;draw411(d);dragLot=null
  const [feed,id]=d.card.dataset.feed.split('/')
  defer415(feed,+id,d.lane,Math.sign(dx))
 },{passive:true})
@@ -2125,16 +2138,34 @@ function defer415(feed,event,lane,sign){
  const job={token,bar};pending415.set(key,job)
  const finish=commit=>{
   if(pending415.get(key)!==job)return
-  clearTimeout(job.timer);pending415.delete(key);bar.remove()
+// HIDDEN:   clearTimeout(job.timer);pending415.delete(key);bar.remove()
+  clearTimeout(job.timer);pending415.delete(key)
+  bar.style.pointerEvents='none';undo.disabled=true
+  if(bar.animate&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
+   bar.animate([{opacity:1},{opacity:0,transform:'translateY(5px)'}],{duration:150,fill:'forwards'}).onfinish=()=>bar.remove()
+  }else bar.remove()
   if(token!==saved()?.token)return
   if(commit)flag384(feed,event);else render()
  }
  undo.onclick=e=>{e.stopPropagation();finish(false)}
  job.timer=setTimeout(()=>finish(true),3000)
  if(lane&&lane.animate&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
-  const height=lane.offsetHeight+'px'
-  const motion=lane.animate([{height,opacity:1},{height,opacity:0,transform:'translateX('+sign*12+'%)',offset:.48},{height:'0px',opacity:0,marginBlock:'0px'}],{duration:240,easing:'ease-out',fill:'forwards'})
-  motion.onfinish=()=>{if(pending415.get(key)===job&&saved()?.token===token)render()}
+// HIDDEN:   const height=lane.offsetHeight+'px'
+// HIDDEN:   const motion=lane.animate([{height,opacity:1},{height,opacity:0,transform:'translateX('+sign*12+'%)',offset:.48},{height:'0px',opacity:0,marginBlock:'0px'}],{duration:240,easing:'ease-out',fill:'forwards'})
+// HIDDEN:   motion.onfinish=()=>{if(pending415.get(key)===job&&saved()?.token===token)render()}
+  const card=lane.querySelector('.offerBox'),height=lane.offsetHeight+'px'
+  lane.classList.add('leaving')
+  const start=card.style.transform||'translate3d(0,0,0)'
+  card.animate([{transform:start},{transform:start+' translateX('+sign*14+'%)'}],{duration:230,easing:'cubic-bezier(.2,.65,.3,1)',fill:'forwards'})
+  lane.animate([{opacity:1},{opacity:0}],{duration:210,easing:'ease-out',fill:'forwards'})
+  const motion=lane.animate([{height},{height:'0px',marginBlock:'0px'}],{delay:100,duration:255,easing:'cubic-bezier(.32,0,.2,1)',fill:'forwards'})
+  job.moving=true
+  motion.onfinish=()=>{
+   job.moving=false
+   if(pending415.get(key)!==job||saved()?.token!==token)return
+   lane.hidden=true
+   if(!dragLot?.started&&![...pending415.values()].some(j=>j.moving))render()
+  }
  }else render()
 }
 const reading94=new Set()
