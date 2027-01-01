@@ -628,7 +628,17 @@ body #view#view .overview408 .head88{display:flex!important;flex-wrap:wrap;justi
 body #view#view .overview408 .head88 strong{flex:1 1 auto;min-width:0}
 body #view#view .overview408 .side90 time:empty,body #view#view .lotButtons:empty{display:none!important}
 body #view#view .offerBox:has(.overview408) .lotButtons{margin:4px 0 0!important;min-height:0!important}
-</style></style>
+@keyframes hop410{50%{transform:translateY(-4px) rotate(5deg)}}
+@keyframes wink410{0%,86%,100%{transform:scaleY(1)}92%{transform:scaleY(.08)}}
+#pull .owl410{display:block;width:38px;height:36px;animation:hop410 .85s ease-in-out infinite}
+.owl410 g{transform-origin:center;animation:wink410 2s infinite}
+@media(prefers-reduced-motion:reduce){#pull .owl410,.owl410 g{animation:none}}
+</style>@keyframes hop410{50%{transform:translateY(-4px) rotate(5deg)}}
+@keyframes wink410{0%,86%,100%{transform:scaleY(1)}92%{transform:scaleY(.08)}}
+#pull .owl410{display:block;width:38px;height:36px;animation:hop410 .85s ease-in-out infinite}
+.owl410 g{transform-origin:center;animation:wink410 2s infinite}
+@media(prefers-reduced-motion:reduce){#pull .owl410,.owl410 g{animation:none}}
+</style>
 <span id="pull" hidden></span><dialog id="reportPane"></dialog><header id="top"></header><aside id="jobs" role="status" hidden></aside><main id="view"></main><footer id="bottom"></footer><dialog id="sheet"></dialog><input type="file" id="file" accept=".json,application/json" hidden>
 <script>
 'use strict'
@@ -983,6 +993,9 @@ for(const pane of [$('sheet'),$('reportPane')]){
  pane.addEventListener('close',()=>{outside=false})
 }
 let selected,sending=false,touch
+function owl410(){
+ pull.innerHTML='<svg class="owl410" viewBox="0 0 40 38" role="img" aria-label="'+L('Updating','Обновление')+'"><path fill="#bf9df5" d="M3 3l10 5q7-3 14 0L37 3l-2 13q5 19-15 20Q0 35 5 16z"/><g fill="#fff"><circle cx="13" cy="18" r="7"/><circle cx="27" cy="18" r="7"/><circle fill="#241739" cx="14" cy="18" r="4"/><circle fill="#241739" cx="26" cy="18" r="4"/></g><path fill="#ffb653" d="M16 24h8l-4 5z"/></svg>'
+}
 const dialog=$('sheet'),pull=$('pull')
 let parent92=null
 function nested92(open,back){
@@ -1018,7 +1031,8 @@ document.addEventListener('touchcancel',()=>{touch=null;pull.hidden=true})
 document.addEventListener('touchend',async e=>{
  if(!touch)return
  const d=e.changedTouches[0].clientY-touch.clientY;touch=null
- if(d>76){pull.textContent=L('Updating…','Обновление…');try{await refresh()}finally{pull.hidden=true}}
+// HIDDEN:  if(d>76){pull.textContent=L('Updating…','Обновление…');try{await refresh()}finally{pull.hidden=true}}
+ if(d>76){owl410();try{await refresh()}finally{pull.hidden=true}}
  pull.hidden=true
 })
 async function command(op,label,approved=false){
@@ -1355,7 +1369,8 @@ function holdRelist(x){
  })
 }
 function refreshingPush(){
- pull.hidden=false;pull.textContent=L('Updating…','Обновление…')
+// HIDDEN:  pull.hidden=false;pull.textContent=L('Updating…','Обновление…')
+ pull.hidden=false;owl410()
 }
 
 
@@ -1960,11 +1975,16 @@ function event384(x){
 function linkedBelow(x){
  return data.unread?.counter?.find(r=>!r.read&&r.name===x.name&&r.finds.some(([n,lid,p])=>lid===x.lid&&p===x.price))||data.unread?.below?.find(r=>r.a===x.a&&r.lid===x.lid&&r.price===x.price&&!r.read)
 }
+function liveBelow410(x){
+ return (data.buys||[]).some(b=>!b.readOnly&&b.a===x.a&&b.lid===x.lid&&b.price===x.price&&b.name===x.name&&Number(data.ts)-Number(b.at)<300)
+}
 function unread384(){
  return ['auto','below','counter'].map(k=>{
-  const xs=(data.unread?.[k]||[]).filter(x=>!x.read&&belongs(x))
+// HIDDEN:   const xs=(data.unread?.[k]||[]).filter(x=>!x.read&&belongs(x))
+  const xs=(data.unread?.[k]||[]).filter(x=>!x.read&&belongs(x)&&(tab!==0||k!=='below'||liveBelow410(x)))
   if(!xs.length)return ''
-  return '<div class="group88"><h2>'+feedName(k)+': '+xs.length+(data.unread[k].length>30?'+':'')+'</h2>'+(k==='auto'&&mode==='live'?btn('all88',shield88+'Read All','flag384'):'')+'</div>'+xs.slice(0,5).map(event384).join('')+
+// HIDDEN:   return '<div class="group88"><h2>'+feedName(k)+': '+xs.length+(data.unread[k].length>30?'+':'')+'</h2>'+(k==='auto'&&mode==='live'?btn('all88',shield88+'Read All','flag384'):'')+'</div>'+xs.slice(0,5).map(event384).join('')+
+  return '<div class="group88"><h2>'+feedName(k)+': '+xs.length+((tab===0&&k==='below'?xs.length:data.unread[k].length)>30?'+':'')+'</h2>'+(k==='auto'&&mode==='live'?btn('all88',shield88+'Read All','flag384'):'')+'</div>'+xs.slice(0,5).map(event384).join('')+
    (xs.length>5?btn('feed384/'+k,'History','full'):'')
  }).join('')
 }
@@ -2120,7 +2140,8 @@ modal(L('Settings','Настройки'),
  group(L('Bot Notifications','Уведомления бота')+'  '+(online?data.channel!=='telegram'&&data.pushOn&&window.Notification?.permission==='granted'?L('On','Включены'):L('Off','Выключены'):L('Unavailable','Нет связи')),routes()+(online&&data.pushOn?btn('repair408',L('Reconnect & Test Push','Переподключить и проверить пуши'),'full secondary'):'')+(online?btn('webpush',data.pushOn?L('Turn off notifications','Выключить уведомления'):L('Turn on notifications','Включить уведомления'),data.pushOn?'full':'full cta'):'')+btn('test',L('Test Notification','Тест на телефоне'),'full')+'<p id="note"></p>')+
  btn('lang',ru?'Switch to English':'Показать на русском','full')+btn('clearImages',L('Clear app cache','Очистить кэш приложения'),'full')+
 // HIDDEN:  '<details class="advanced"><summary>' +L('Advanced Settings','Показать доп. настройки')+'</summary>'+btn('import',L('Open saved snapshot','Открыть снимок'),'full')+(install?btn('install',L('Install','Установить'),'full'):'')+(saved()?'<p>'+L('Disconnect removes the pairing from this phone. Your bot keeps running.','Отключение удалит привязку этого телефона. Бот продолжит работу.')+'</p>'+btn('forget',L('Disconnect phone','Отключить телефон'),'full danger'):'')+'</details>'+label('Steam Flipper | 3.92'))
- '<details class="advanced"><summary>' +L('Advanced Settings','Показать доп. настройки')+'</summary>'+btn('import',L('Open saved snapshot','Открыть снимок'),'full')+(install?btn('install',L('Install','Установить'),'full'):'')+(saved()?'<p>'+L('Disconnect removes the pairing from this phone. Your bot keeps running.','Отключение удалит привязку этого телефона. Бот продолжит работу.')+'</p>'+btn('forget',L('Disconnect phone','Отключить телефон'),'full danger'):'')+'</details>'+label('Steam Flipper | 3.95'))
+// HIDDEN:  '<details class="advanced"><summary>' +L('Advanced Settings','Показать доп. настройки')+'</summary>'+btn('import',L('Open saved snapshot','Открыть снимок'),'full')+(install?btn('install',L('Install','Установить'),'full'):'')+(saved()?'<p>'+L('Disconnect removes the pairing from this phone. Your bot keeps running.','Отключение удалит привязку этого телефона. Бот продолжит работу.')+'</p>'+btn('forget',L('Disconnect phone','Отключить телефон'),'full danger'):'')+'</details>'+label('Steam Flipper | 3.95'))
+ '<details class="advanced"><summary>' +L('Advanced Settings','Показать доп. настройки')+'</summary>'+btn('import',L('Open saved snapshot','Открыть снимок'),'full')+(install?btn('install',L('Install','Установить'),'full'):'')+(saved()?'<p>'+L('Disconnect removes the pairing from this phone. Your bot keeps running.','Отключение удалит привязку этого телефона. Бот продолжит работу.')+'</p>'+btn('forget',L('Disconnect phone','Отключить телефон'),'full danger'):'')+'</details>'+label('Steam Flipper · PWA 4.10'))
 }
 function connect(){
 modal(L('Pair with PC','Подключение ПК'),'<p>'+L('Paste the private link from MOBILE.bat within five minutes.','Вставь личную ссылку из MOBILE.bat в течение пяти минут.')+'</p><input type="password" id="link" autocomplete="off" placeholder="https://…/flipper/#connect=…">'+btn('pair',L('Connect','Подключить'),'cta full'))
