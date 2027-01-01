@@ -646,7 +646,18 @@ body #view#view .offerBox:has(.overview408) .lotButtons{margin:4px 0 0!important
 body #view .lane411>.offerBox{margin:0!important;width:100%;position:relative;transition:transform 175ms cubic-bezier(.16,.8,.26,1)!important}
 body #view .lane411.moving>.offerBox{transition:none!important;will-change:transform}
 .lane411:before,.lane411:after{position:absolute;inset:0 50% 0 0;display:flex;align-items:center;padding:0 6%;color:white;font:600 28px system-ui;z-index:-1;opacity:0;pointer-events:none}
-.lane411:before{content:"↗";background:#674298}
+/* HIDDEN: .lane411:before{content:"↗";background:#674298} */
+.lane411:before{content:"✓";background:#397832}
+body #view#view .lane411:has(.meta415)>.offerBox{border:1px solid var(--edge415)!important;background:linear-gradient(115deg,var(--wash415),#15141c 78%)!important}
+.lane411:has(.purple90){--edge415:#9664ce;--wash415:#31203f;--ink415:#dab8ff}
+.lane411:has(.orange90){--edge415:#ce8140;--wash415:#392619;--ink415:#ffc78e}
+body #view#view .lane411 .meta415{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;font:600 12px/1.3 system-ui;color:var(--ink415,#ccc)}
+body #view#view[data-tab] .lane411 .meta415 time{display:block!important;color:#c4bece;font-weight:500}
+body #view#view .lane411:has(.meta415) .foot89 time,body #view#view .lane411:has(.meta415) .head88 .owner{display:none!important}
+body #view#view .lane411:has(.meta415) button.pick{background:transparent!important;border:none!important}
+#undo415{position:fixed;bottom:calc(84px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:min(92%,420px);display:grid;gap:5px;z-index:30000;pointer-events:none}
+#undo415>div{pointer-events:auto;display:flex;align-items:center;justify-content:space-between;gap:6px;padding:6px 10px 6px 16px;background:#253522;color:#efffe9;border:1px solid #648950;border-radius:16px;box-shadow:0 6px 24px #0006;font:600 14px system-ui}
+#undo415 button{color:#c4ff9f;background:none;border:0;min-height:40px;font-weight:700;padding:0 10px;width:auto}
 .lane411:after{content:"✓";background:#397832;inset:0 0 0 50%;justify-content:flex-end}
 .lane411.right:before,.lane411.left:after{opacity:.72}
 .lane411.ready.right:before,.lane411.ready.left:after{opacity:1}
@@ -890,7 +901,9 @@ function compact90(x,title){
 // HIDDEN:  return '<div class="compact90">'+(title?head88(x,title):'')+'<div class="body90"><b>'+esc(plainName(x))+'</b>'+(!title?' <span class="owner '+owner90(x.a)+'">'+account(x.a)+'</span>':'')+badges(x)+'</div><div class="side90"><b>'+(x.price==null?'':money(x.price))+'</b><time>'+fmtDate(x.at)+'</time></div></div>'
  const who=title?'':owner93(x)
 // HIDDEN:  return '<div class="compact90">'+(title?head88(x,title):'')+'<div class="body90">'+(tab===0?who+' ':'')+'<b>'+esc(plainName(x))+'</b>'+(tab!==0?' '+who:'')+'</div><div class="side90"><b>'+(x.price==null?'':money(x.price))+'</b><time>'+fmtDate(x.at)+'</time></div>'+badges(x)+'</div>'
- return '<div class="compact90 '+(tab===0?'overview408':'')+'">'+(title?head88(x,title):'')+'<div class="body90">'+(tab===0?who+' ':'')+'<b>'+esc(plainName(x))+'</b>'+(tab!==0?' '+who:'')+'</div><div class="side90"><b>'+(x.price==null?'':money(x.price))+'</b><time>'+fmtDate(x.at)+'</time></div>'+badges(x)+'</div>'
+// HIDDEN:  return '<div class="compact90 '+(tab===0?'overview408':'')+'">'+(title?head88(x,title):'')+'<div class="body90">'+(tab===0?who+' ':'')+'<b>'+esc(plainName(x))+'</b>'+(tab!==0?' '+who:'')+'</div><div class="side90"><b>'+(x.price==null?'':money(x.price))+'</b><time>'+fmtDate(x.at)+'</time></div>'+badges(x)+'</div>'
+ const meta='<div class="meta415 '+owner90(x.a)+'"><time>'+fmtDate(x.at)+'</time><span>'+account(x.a)+'</span></div>'
+ return '<div class="compact90 '+(tab===0?'overview408':'')+'">'+meta+(title?head88(x,title):'')+'<div class="body90"><b>'+esc(plainName(x))+'</b></div><div class="side90"><b>'+(x.price==null?'':money(x.price))+'</b></div>'+badges(x)+'</div>' 
 }
 function price88(x){return '<div class="foot89"><div class="price88">'+(x.price==null?'':money(x.price))+(x.target?' → <b>'+money(x.target)+'</b>':'')+'</div><time>'+(x.at?fmtDate(x.at):'')+'</time></div>'}
 
@@ -1309,7 +1322,8 @@ function offerBox(x){
 // HIDDEN:  price88(x),'openLot')+
 // HIDDEN:  '<div class="offerActions">'+offerActions(x)+'</div>'+lotTools(x)+'</article>'
  return '<div class="lane411"><article class="offerBox rail387 '+tone387(title)+' '+(picked.has(x.marker)?'picked':'')+'" data-key="'+x.marker+'">'+btn('item:offers:'+data.offers.indexOf(x),
- head88(x,title,status)+
+ // HIDDEN: head88(x,title,status)+
+ '<div class="meta415 '+owner90(x.a)+'"><time>'+(x.at?fmtDate(x.at):'')+'</time><span>'+account(x.a)+'</span></div>'+head88(x,title,status)+
  item88({...x,filter:x.filter||data.profiles.find(r=>r.id===x.rid&&r.a===x.a)?.filter})+
  price88(x),'openLot')+
  '<div class="offerActions">'+offerActions(x)+'</div>'+lotTools(x)+'</article></div>'
@@ -1435,13 +1449,16 @@ function inboxRows(offers){
  if(mode==='live'&&(err||fresh387))return '<div class="emptyState">'+(err?L('Reconnect to refresh','Нет связи'):L('Refreshing…','Обновляю…'))+'</div>'
  for(const key of picked)if(!data.offers.some(x=>x.marker===key))picked.delete(key)
  const list=(tab===2?data.offers.filter(belongs):offers).filter(x=>!hiddenApprovals.has(x.marker))
- const buys=(data.buys||[]).filter(belongs).filter(x=>!readFinds384.has(x.ref)&&!linkedBelow(x))
+// HIDDEN:  const buys=(data.buys||[]).filter(belongs).filter(x=>!readFinds384.has(x.ref)&&!linkedBelow(x))
+ const buys=(data.buys||[]).filter(belongs).filter(x=>!readFinds384.has(x.ref)&&!linkedBelow(x)&&!(tab===0&&/below/i.test(x.kind)))
 // HIDDEN:  const needs=list.filter(x=>x.actionable||x.status==='waiting'),rest=list.filter(x=>!needs.includes(x))
  const needs=list.filter(x=>x.actionable||x.verification||x.status==='waiting'),rest=list.filter(x=>!needs.includes(x))
  let h=buys.map(buyCard387).join('')
  if(needs.length||h)h='<h2>'+L('Price Review','Проверка цены')+': '+(needs.length+buys.length)+'</h2>'+h+needs.map(offerBox).join('')
  if(tab===2||tab===0){
-  h+=orderRows()+unread384()
+// HIDDEN:   h+=orderRows()+unread384()
+  if(tab!==0)h+=orderRows()
+  h+=unread384()
   if(data.features<384){
    const old=(data.history||[]).filter(x=>x.kind==='buy_auto'&&belongs(x)&&!sessionStorage.getItem('auto387.'+x.event)).slice(0,5)
    if(old.length)h+='<h2>Auto Buy</h2>'+old.map(x=>'<article class="offerBox gain387">'+btn('item:history:'+data.history.indexOf(x),esc(x.name)+'  '+money(x.price),'full')+btn('local387/'+x.event,'Mark As Read','full secondary')+'</article>').join('')
@@ -1644,7 +1661,8 @@ function draw411(d){
  d.card.style.transform='translate3d('+x+'px,0,0)'
  d.lane.classList.toggle('right',x>0)
  d.lane.classList.toggle('left',x<0)
- d.lane.classList.toggle('ready',Math.abs(x)>=d.w/4)
+// HIDDEN:  d.lane.classList.toggle('ready',Math.abs(x)>=d.w/4)
+ d.lane.classList.toggle('ready',Math.abs(x)>=d.w*.10)
 }
 document.addEventListener('touchstart',e=>{
  cancel411()
@@ -1659,7 +1677,8 @@ document.addEventListener('touchmove',e=>{
  const p=e.touches[0],dx=p.clientX-d.x,dy=p.clientY-d.y
  if(!d.started){
   if(Math.max(Math.abs(dx),Math.abs(dy))<6)return
-  if(Math.abs(dx)<=Math.abs(dy)||dx<0&&!d.read)return cancel411()
+// HIDDEN:   if(Math.abs(dx)<=Math.abs(dy)||dx<0&&!d.read)return cancel411()
+  if(Math.abs(dx)<=Math.abs(dy)||!d.read||!d.card.dataset.feed)return cancel411()
   d.started=true;touch=null;clearHold();d.lane.classList.add('moving')
  }
  d.dx=d.read?dx:Math.max(0,dx)
@@ -1672,9 +1691,12 @@ document.addEventListener('touchend',e=>{
  cancel411()
  if(!d.started||!d.card.isConnected)return
  suppressClick=Date.now()+300
- if(Math.abs(dx)<d.w/4)return
- if(dx>0)d.card.querySelector('.openLot')?.click()
- else if(d.read)d.read.click()
+// HIDDEN:  if(Math.abs(dx)<d.w/4)return
+// HIDDEN:  if(dx>0)d.card.querySelector('.openLot')?.click()
+// HIDDEN:  else if(d.read)d.read.click()
+ if(Math.abs(dx)+.001<d.w*.10||!d.read)return
+ const [feed,id]=d.card.dataset.feed.split('/')
+ defer415(feed,+id,d.lane,Math.sign(dx))
 },{passive:true})
 async function lotGroup(a){
  const list=data.offers.filter(x=>picked.has(x.marker)&&belongs(x))
@@ -2009,13 +2031,15 @@ function counter384(x){
 
 
 const chosen88=new Set(),shield88='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 21 6v6q-1 7-9 10Q4 19 3 12V6Z M8 12l3 3 5-6"/></svg> '
-function events88(){return Object.values(data?.unread||{}).flat().filter(x=>!x.read&&belongs(x))}
+// HIDDEN: function events88(){return Object.values(data?.unread||{}).flat().filter(x=>!x.read&&belongs(x))}
+function events88(){return Object.values(data?.unread||{}).flat().filter(x=>!x.read&&belongs(x)&&!pending415.has(x.feed+'/'+x.event))}
 function toggle88(k){if(chosen88.has(k))chosen88.delete(k);else chosen88.add(k);render()}
 async function read88(all){
  const xs=events88().filter(x=>all?x.feed==='auto':chosen88.has(x.feed+'/'+x.event))
  if(!xs.length)return
  if(!all){for(const x of xs)flag384(x.feed,x.event);return}
  const account=tab===0?acct:inboxAccounts.size?[...inboxAccounts][0]:0
+ if(pending415.size)return message('Wait for Undo to finish')
  if(!confirm('Read All?\nAuto Buy'+(account?' '+data.accounts.find(a=>a.id===account)?.name:'')))return
  if(!data.readAuto88){if(data.unread.auto.length>30)return message('Update the bot to 3.88 to mark all');for(const x of xs)flag384(x.feed,x.event);return}
  const token=saved()?.token,through=Math.max(...xs.map(x=>x.event))
@@ -2053,7 +2077,9 @@ function liveBelow410(x){
 function unread384(){
  return ['auto','below','counter'].map(k=>{
 // HIDDEN:   const xs=(data.unread?.[k]||[]).filter(x=>!x.read&&belongs(x))
-  const xs=(data.unread?.[k]||[]).filter(x=>!x.read&&belongs(x)&&(tab!==0||k!=='below'||liveBelow410(x)))
+// HIDDEN:   const xs=(data.unread?.[k]||[]).filter(x=>!x.read&&belongs(x)&&(tab!==0||k!=='below'||liveBelow410(x)))
+  if(tab===0&&k==='below')return ''
+  const xs=(data.unread?.[k]||[]).filter(x=>!x.read&&belongs(x)&&!pending415.has(x.feed+'/'+x.event))
   if(!xs.length)return ''
 // HIDDEN:   return '<div class="group88"><h2>'+feedName(k)+': '+xs.length+(data.unread[k].length>30?'+':'')+'</h2>'+(k==='auto'&&mode==='live'?btn('all88',shield88+'Read All','flag384'):'')+'</div>'+xs.slice(0,5).map(event384).join('')+
   return '<div class="group88"><h2>'+feedName(k)+': '+xs.length+((tab===0&&k==='below'?xs.length:data.unread[k].length)>30?'+':'')+'</h2>'+(k==='auto'&&mode==='live'?btn('all88',shield88+'Read All','flag384'):'')+'</div>'+xs.slice(0,5).map(event384).join('')+
@@ -2088,6 +2114,29 @@ async function archiveLoad(k,more=false){
 // HIDDEN:   render();syncStatus()
 // HIDDEN:  }).catch(()=>message('Could not mark as read'))
 // HIDDEN: }
+const pending415=new Map()
+function defer415(feed,event,lane,sign){
+ const key=feed+'/'+event,token=saved()?.token
+ if(!token||pending415.has(key)||reading94.has(key))return
+ let stack=$('undo415')
+ if(!stack){stack=document.createElement('div');stack.id='undo415';stack.setAttribute('role','status');document.body.append(stack)}
+ const bar=document.createElement('div'),undo=document.createElement('button')
+ bar.textContent='✓ Mark as read';undo.textContent=L('Undo','Вернуть');bar.append(undo);stack.append(bar)
+ const job={token,bar};pending415.set(key,job)
+ const finish=commit=>{
+  if(pending415.get(key)!==job)return
+  clearTimeout(job.timer);pending415.delete(key);bar.remove()
+  if(token!==saved()?.token)return
+  if(commit)flag384(feed,event);else render()
+ }
+ undo.onclick=e=>{e.stopPropagation();finish(false)}
+ job.timer=setTimeout(()=>finish(true),3000)
+ if(lane&&lane.animate&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
+  const height=lane.offsetHeight+'px'
+  const motion=lane.animate([{height,opacity:1},{height,opacity:0,transform:'translateX('+sign*12+'%)',offset:.48},{height:'0px',opacity:0,marginBlock:'0px'}],{duration:240,easing:'ease-out',fill:'forwards'})
+  motion.onfinish=()=>{if(pending415.get(key)===job&&saved()?.token===token)render()}
+ }else render()
+}
 const reading94=new Set()
 function flag384(feed,event){
  const token=saved()?.token,key=feed+'/'+event
@@ -2136,7 +2185,8 @@ function historyPanel(){
     (!g.valid?'<p>'+L('No complete listing snapshot','Нет полной сверки лотов')+'</p>':'<small>'+L('Snapshot','Сверка')+' · '+fmtDate(g.at)+'</small>'+g.rows.map(x=>'<div class="offerBox row92"><b>'+esc(x.name)+'</b><div class="between"><strong>× '+(x.count??'—')+'</strong><b>'+(x.price==null?'—':money(x.price))+'</b></div>'+(x.cost!=null?'<small>'+L('Bought ','Куплен за ')+money(x.cost)+' · </small>':'')+(x.net!=null?'<small>'+L('Net ','Чистыми ')+money(x.net)+'</small>':'')+'</div>').join(''))+'</section>'
   }).join('')
  }
- if(['purchases','auto','below','counter'].includes(historyView))return h+archive384.map(event384).join('')+(feedInfo?'<p>'+esc(feedInfo)+'</p>':older384?btn('older384','Load More','full'):archive384.length?'':empty384())
+// HIDDEN:  if(['purchases','auto','below','counter'].includes(historyView))return h+archive384.map(event384).join('')+(feedInfo?'<p>'+esc(feedInfo)+'</p>':older384?btn('older384','Load More','full'):archive384.length?'':empty384())
+ if(['purchases','auto','below','counter'].includes(historyView))return h+archive384.filter(x=>!pending415.has(x.feed+'/'+x.event)).map(event384).join('')+(feedInfo?'<p>'+esc(feedInfo)+'</p>':older384?btn('older384','Load More','full'):archive384.length?'':empty384())
  if(data.features>=382)h+=btn('monthly',I('market')+'Monthly Moves','full secondary')
  if(!on)return h+rows(data.history.filter(matches),'history')
  if(mode!=='live'||!data.ledgerTicket)return h+'<p>'+L('Connect to desktop 3.80 for Steam history.','Для истории Steam подключи бота 3.80.')+'</p>'
@@ -2188,7 +2238,7 @@ document.addEventListener('pointermove',e=>{if(originReport&&Math.hypot(e.client
 for(const event of ['pointerup','pointercancel','scroll'])document.addEventListener(event,clearHold,true)
 document.addEventListener('contextmenu',e=>{if(!e.target.closest('input,textarea'))e.preventDefault()})
 // HIDDEN: document.addEventListener('click',e=>{if(Date.now()<suppressClick&&!e.target.closest('#reportPane')){e.stopImmediatePropagation();e.preventDefault()}},true)
-document.addEventListener('click',e=>{if(e.isTrusted&&Date.now()<suppressClick&&!e.target.closest('#reportPane')){e.stopImmediatePropagation();e.preventDefault()}},true)
+document.addEventListener('click',e=>{if(e.isTrusted&&Date.now()<suppressClick&&!e.target.closest('#reportPane,#undo415')){e.stopImmediatePropagation();e.preventDefault()}},true)
 
 const categories387={auto:'Auto Buy',manual:'Item Purchased',below:'Below Your Price',near:'Near Your Price',limit:'Fire / Under Limit',counter:'Counters',dethroned:'Dethroned',earn:'Earn More',bulk:'Bulk',confirm:'Steam Confirmation',order:'Buy Order',other:'Other Updates'}
 function prefs387(){
@@ -2215,7 +2265,7 @@ modal(L('Settings','Настройки'),
 // HIDDEN:  '<details class="advanced"><summary>' +L('Advanced Settings','Показать доп. настройки')+'</summary>'+btn('import',L('Open saved snapshot','Открыть снимок'),'full')+(install?btn('install',L('Install','Установить'),'full'):'')+(saved()?'<p>'+L('Disconnect removes the pairing from this phone. Your bot keeps running.','Отключение удалит привязку этого телефона. Бот продолжит работу.')+'</p>'+btn('forget',L('Disconnect phone','Отключить телефон'),'full danger'):'')+'</details>'+label('Steam Flipper | 3.92'))
 // HIDDEN:  '<details class="advanced"><summary>' +L('Advanced Settings','Показать доп. настройки')+'</summary>'+btn('import',L('Open saved snapshot','Открыть снимок'),'full')+(install?btn('install',L('Install','Установить'),'full'):'')+(saved()?'<p>'+L('Disconnect removes the pairing from this phone. Your bot keeps running.','Отключение удалит привязку этого телефона. Бот продолжит работу.')+'</p>'+btn('forget',L('Disconnect phone','Отключить телефон'),'full danger'):'')+'</details>'+label('Steam Flipper | 3.95'))
 // HIDDEN:  '<details class="advanced"><summary>' +L('Advanced Settings','Показать доп. настройки')+'</summary>'+btn('import',L('Open saved snapshot','Открыть снимок'),'full')+(install?btn('install',L('Install','Установить'),'full'):'')+(saved()?'<p>'+L('Disconnect removes the pairing from this phone. Your bot keeps running.','Отключение удалит привязку этого телефона. Бот продолжит работу.')+'</p>'+btn('forget',L('Disconnect phone','Отключить телефон'),'full danger'):'')+'</details>'+label('Steam Flipper · PWA 4.10'))
- '<details class="advanced"><summary>' +L('Advanced Settings','Показать доп. настройки')+'</summary>'+btn('import',L('Open saved snapshot','Открыть снимок'),'full')+(install?btn('install',L('Install','Установить'),'full'):'')+(saved()?'<p>'+L('Disconnect removes the pairing from this phone. Your bot keeps running.','Отключение удалит привязку этого телефона. Бот продолжит работу.')+'</p>'+btn('forget',L('Disconnect phone','Отключить телефон'),'full danger'):'')+'</details>'+label('Steam Flipper · PWA 4.11'))
+ '<details class="advanced"><summary>' +L('Advanced Settings','Показать доп. настройки')+'</summary>'+btn('import',L('Open saved snapshot','Открыть снимок'),'full')+(install?btn('install',L('Install','Установить'),'full'):'')+(saved()?'<p>'+L('Disconnect removes the pairing from this phone. Your bot keeps running.','Отключение удалит привязку этого телефона. Бот продолжит работу.')+'</p>'+btn('forget',L('Disconnect phone','Отключить телефон'),'full danger'):'')+'</details>'+label('Steam Flipper · PWA 4.15'))
 }
 function connect(){
 modal(L('Pair with PC','Подключение ПК'),'<p>'+L('Paste the private link from MOBILE.bat within five minutes.','Вставь личную ссылку из MOBILE.bat в течение пяти минут.')+'</p><input type="password" id="link" autocomplete="off" placeholder="https://…/flipper/#connect=…">'+btn('pair',L('Connect','Подключить'),'cta full'))
@@ -2357,13 +2407,14 @@ if(a==='clear88'){chosen88.clear();return render()}
 if(a.startsWith('hunt95'))return controlHunt95(a,e.target.closest('button'))
 if(a==='read88'||a==='all88')return read88(a==='all88')
 if(a.startsWith('detail88/')){const x=[...events88(),...archive384].find(x=>'detail88/'+x.feed+'/'+x.event===a);if(x)modal(profile386(x),price88(x)+positionPanel(x)+readButton(x));return}
-// HIDDEN: if(a.startsWith('seen384/')){const [,feed,id]=a.split('/');return flag384(feed,+id)}
+// HIDDEN: // HIDDEN: if(a.startsWith('seen384/')){const [,feed,id]=a.split('/');return flag384(feed,+id)}
+if(a.startsWith('seen384/')){const [,feed,id]=a.split('/');if(dialog.open)dialog.close();return defer415(feed,+id,document.querySelector('[data-feed="'+feed+'/'+id+'"]')?.closest('.lane411'),1)}
 if(a.startsWith('counter94/')){
  const x=[...(data.unread?.counter||[]),...archive384].find(x=>x.feed==='counter'&&String(x.event)===a.split('/')[2])
  if(x)return modal(profile386({...x,filter:''}),'<time>'+fmtDate(x.at)+'</time><div style="white-space:pre-line">'+esc(x.context||'')+'</div>')
  return
 }
-if(a.startsWith('seen384/')){const [,feed,id]=a.split('/');return flag384(feed,+id)}
+// HIDDEN: if(a.startsWith('seen384/')){const [,feed,id]=a.split('/');return flag384(feed,+id)}
 if(a.startsWith('auto384/')){const x=[...(data.unread?.auto||[]),...archive384].find(x=>['auto','purchases'].includes(x.feed)&&x.event===+a.slice(8));if(x)return purchaseCard(x);return}
 if(a.startsWith('feed384/'))return archiveLoad(a.slice(8))
 if(a==='older384')return archiveLoad(historyView,true)
