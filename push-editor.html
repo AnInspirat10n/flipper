@@ -111,7 +111,8 @@ const catalog=[
  ['below','Below Your Price','Below Your Price','{item}\n{price} / {account}','review','read'],
  ['near','Near Your Price','Near Your Price','{item}\n{price} / {account}','review','read'],
  ['limit','Fire / Under Limit','Under Limit','{item}\n{price} / {account}','review','read'],
- ['counter','Counters','Counter / {value}','{item}\n{price} / {account}','review','read'],
+// HIDDEN:  ['counter','Counters','Counter / {value}','{item}\n{price} / {account}','review','read'],
+ ['counter','Counters','{item}','Counter: {value}\n{price} / {account}','review','read'],
  ['dethroned','Dethroned','Dethroned / {account}','{item}\n{price}','relist','read'],
  ['earn','Earn More','Earn More / {account}','{item}\n{price}','relist','read'],
  ['bulk','Bulk','Bulk / {account}','{item}\nListings: {count}','bulk','read'],
@@ -138,13 +139,24 @@ function validate(record){
  for(const id of Object.keys(defaults)){
   const s=o[id]
   if(!s||typeof s.title!=='string'||typeof s.body!=='string'||!Array.isArray(s.buttons)||s.buttons.some(b=>!b||typeof b.title!=='string'||!Object.hasOwn(actions,b.action)))throw Error()
-  result[id]={title:s.title,body:s.body,buttons:s.buttons.map(b=>({action:b.action,title:b.title}))}
+// HIDDEN:   result[id]={title:s.title,body:s.body,buttons:s.buttons.map(b=>({action:b.action,title:b.title}))}
+  result[id]=withCounter(id,{title:s.title,body:s.body,buttons:s.buttons.map(b=>({action:b.action,title:b.title}))})
  }
  return result
 }
 let templates=clone(defaults),current='auto',target=$('body'),historyList=[],editing=null
 const model=()=>templates[current]
-const json=()=>JSON.stringify({version:1,templates},null,2)
+// HIDDEN: const json=()=>JSON.stringify({version:1,templates},null,2)
+// Keep the counter in the description, including imports and saved 4.23 drafts.
+function withCounter(id,s){
+ if(id!=='counter')return s
+ const legacy=s.title==='Counter / {value}'&&s.body==='{item}\n{price} / {account}'
+ if(legacy)return {...s,title:defaults.counter.title,body:defaults.counter.body}
+ const title=s.title.replace(/(?:Counter\s*[:/]?\s*)?\{value\}/gi,'').trim().replace(/^[\s/:-]+|[\s/:-]+$/g,'')||'{item}'
+ const body=s.body.includes('{value}')?s.body:'Counter: {value}'+(s.body?'\n'+s.body:'')
+ return {...s,title,body}
+}
+const json=()=>JSON.stringify({version:1,templates:{...templates,counter:withCounter('counter',templates.counter)}},null,2)
 const fill=s=>s.replace(/\{(item|account|price|count|value)\}/g,(_,k)=>example[k])
 function status(text,bad=false){$('save').textContent=text;$('save').classList.toggle('bad',bad)}
 function save(){
@@ -163,12 +175,15 @@ function checkpoint(el=null){
 function node(tag,text){const n=document.createElement(tag);if(text!=null)n.textContent=text;return n}
 function button(text,fn,c=''){const b=node('button',text);b.type='button';b.onclick=fn;b.className=c;return b}
 function preview(){
- const s=model()
+// HIDDEN:  const s=model()
+ const s=withCounter(current,model())
  $('headline').textContent=fill(s.title)
  $('text').textContent=fill(s.body)
  $('btns').replaceChildren()
  for(const b of s.buttons)$('btns').append(button(fill(b.title)||'Без названия',()=>{$('hint').textContent=hints[b.action]}))
+// HIDDEN:  const warnings=[]
  const warnings=[]
+ if(current==='counter'&&(s.body!==model().body||s.title!==model().title))warnings.push('Значение счётчика попадёт в описание при сохранении.')
  if(current==='sold')warnings.push('Уведомления о продаже отключены в sw.js.')
  if(s.buttons.length>2)warnings.push('Больше двух кнопок могут не поместиться на телефоне.')
  if(!s.title.trim()||s.buttons.some(b=>!b.title.trim()))warnings.push('Есть пустой заголовок или подпись.')
@@ -215,7 +230,14 @@ $('phead').prepend(document.querySelector('.logo').cloneNode(true))
 $('choose').onchange=e=>show(e.target.value)
 for(const field of ['title','body']){
  const el=$(field);el.onfocus=()=>target=el
+// HIDDEN:  el.oninput=()=>{checkpoint(el);model()[field]=el.value;remember()}
  el.oninput=()=>{checkpoint(el);model()[field]=el.value;remember()}
+ el.onchange=()=>{
+  if(current!=='counter')return
+  const s=withCounter(current,model())
+  Object.assign(model(),s)
+  $('title').value=s.title;$('body').value=s.body;remember()
+ }
 }
 for(const [id,caption] of Object.entries(captions)){
  const label=node('label',caption),input=node('input')

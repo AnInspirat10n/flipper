@@ -752,17 +752,20 @@ input::placeholder,textarea::placeholder{color:#b4b1c7!important;opacity:1!impor
 #view .offerBox:not(.picked,.selected):active{border-color:var(--light423)!important}
 #view .wallet{position:relative!important;display:grid!important;align-content:center!important;justify-items:start!important;gap:5px!important;text-align:left!important;min-width:0!important;min-height:78px!important;padding:12px!important;border-color:var(--edge423)!important}
 #view .wallet.chosen{border-color:var(--light423)!important;background:var(--tap423)!important;box-shadow:inset 0 0 0 1px var(--light423)!important}
-#view .wallet:after{content:'›'!important;position:absolute!important;right:11px!important;top:7px!important;font:600 19px/1.3 system-ui!important;color:var(--light423)!important}
+/* HIDDEN: #view .wallet:after{content:'›'!important;position:absolute!important;right:11px!important;top:7px!important;font:600 19px/1.3 system-ui!important;color:var(--light423)!important} */
+#view .wallet:after{content:none!important;position:absolute!important;right:11px!important;top:7px!important;font:600 19px/1.3 system-ui!important;color:var(--light423)!important}
 #view .wallet.chosen:after{content:'✓'!important;font-size:15px!important;top:10px!important}
 #view .wallet b{font:720 clamp(16px,5vw,25px)/1.2 system-ui!important;letter-spacing:-.4px!important;overflow-wrap:anywhere!important;white-space:normal!important}
 #view .wallet .by423{max-width:100%!important;padding-right:17px!important}
-#view .balance423{margin:0 0 9px!important;font:700 19px/1.3 system-ui!important;letter-spacing:-.35px!important}
+/* HIDDEN: #view .balance423{margin:0 0 9px!important;font:700 19px/1.3 system-ui!important;letter-spacing:-.35px!important} */
+#view .wallet .balance423{margin:0!important;color:var(--muted423)!important;font:550 13px/1.2 system-ui!important;letter-spacing:normal!important}
 #view .stats,#view .health .metrics{background:none!important;gap:6px!important;padding:0!important;border:none!important}
 #view .health{padding:9px!important}
 #view :is(.stats,.health .metrics)>button{min-height:63px!important;background:var(--card423)!important;border:1px solid var(--edge423)!important;border-radius:12px!important;padding:7px 3px!important}
 #view .health .metrics>button{background:var(--canvas423)!important}
 #view :is(.stats,.health .metrics)>button small{color:var(--muted423)!important;font:550 clamp(11px,3.3vw,14px)/1.25 system-ui!important;white-space:normal!important}
-#view :is(.stats,.health .metrics)>button b:after,.healthTitle small:after{content:' ›'!important;color:var(--light423)!important;font-weight:500!important;font-size:.95em!important}
+/* HIDDEN: #view :is(.stats,.health .metrics)>button b:after,.healthTitle small:after{content:' ›'!important;color:var(--light423)!important;font-weight:500!important;font-size:.95em!important} */
+#view :is(.stats,.health .metrics)>button b:after,.healthTitle small:after{content:none!important}
 #view .healthTitle{min-height:40px!important}
 #view .jump button{border-radius:13px!important;background:var(--tap423)!important;border:1px solid var(--edge423)!important}
 #view .accountBar{display:flex!important;align-items:center!important;flex-wrap:wrap!important;gap:7px!important}
@@ -795,7 +798,9 @@ input::placeholder,textarea::placeholder{color:#b4b1c7!important;opacity:1!impor
 .chip93.filter93{--fg93:#e3c6ff!important;--bg93:#503468!important}
 #view .table423 thead{top:calc(58px + env(safe-area-inset-top))!important}
 #sheet .fields423>.adjust423[open] label{display:block!important;color:var(--muted423)!important}
-#view .family387:after{content:'›'!important;font-size:21px!important;color:var(--light423)!important}
+/* HIDDEN: #view .family387:after{content:'›'!important;font-size:21px!important;color:var(--light423)!important} */
+#view .family387:after{content:none!important}
+#view .family387{grid-template-columns:74px minmax(0,1fr)!important}
 #view .family387 small{color:var(--muted423)!important}
 .fields423,.positions423,.scan423{display:grid!important;gap:8px!important;margin:14px 0 8px!important;min-width:0!important}
 .fields423>div,.fields423 .editRow423{display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;align-items:center!important;gap:10px!important;width:100%!important;text-align:left!important;font:550 14px/1.38 system-ui!important;padding:10px 0!important;color:var(--muted423)!important}
@@ -862,7 +867,10 @@ input::placeholder,textarea::placeholder{color:#b4b1c7!important;opacity:1!impor
 .motion423,.motion423>span,.update423{display:grid!important;place-items:center!important;margin:auto!important;color:var(--light423)!important;pointer-events:none!important}
 .motion423{--ink:var(--light423)!important;width:74px!important;height:70px!important}
 .motion423 svg{display:block!important;width:48px!important;height:48px!important;margin:0!important;padding:0!important;box-shadow:none!important;background:none!important;animation:none!important}
-.motion423 .glider422{width:68px!important;height:58px!important}
+/* HIDDEN: .motion423 .glider422{width:68px!important;height:58px!important} */
+.motion423:has(>.glider422){width:120px!important;height:102px!important}
+.motion423 .glider422{width:100%!important;height:100%!important}
+.gallery423 .motion423:has(>.glider422){width:min(82px,100%)!important;height:70px!important;transform:none!important}
 .update423{padding:10px 0!important;font:600 13px/1.3 system-ui!important}
 #pull:has(.update423):not([hidden]){display:grid!important;place-items:center!important;position:fixed!important;inset:50% auto auto 50%!important;transform:translate(-50%,-50%)!important;width:auto!important;height:auto!important;min-width:122px!important;padding:3px 14px 8px!important;margin:0!important;border:1px solid var(--edge423)!important;box-shadow:0 12px 32px #0005!important;background:var(--canvas423)!important;border-radius:24px!important;pointer-events:none!important;z-index:101!important}
 .orbit423,.radar423{width:48px!important;height:48px!important;border-radius:50%!important;border:2px solid var(--edge423)!important;position:relative!important}
@@ -871,7 +879,8 @@ input::placeholder,textarea::placeholder{color:#b4b1c7!important;opacity:1!impor
 .orbit423 svg{width:23px!important;height:23px!important}
 .radar423{background:radial-gradient(circle,currentColor 7%,transparent 9% 36%,var(--edge423) 37% 40%,transparent 41%)!important}
 .radar423:before{background:conic-gradient(transparent 62%,var(--glow))!important;animation-duration:1.9s!important}
-.wave423,.dots423{display:flex!important;align-items:center!important;gap:5px!important;height:44px!important}
+/* HIDDEN: .wave423,.dots423{display:flex!important;align-items:center!important;gap:5px!important;height:44px!important} */
+.motion423>.wave423,.motion423>.dots423{display:flex!important;align-items:center!important;gap:5px!important;height:44px!important}
 .wave423 i,.dots423 i{display:block!important;background:var(--light423)!important;height:30px!important;width:5px!important;border-radius:8px!important;animation:wave423 1.1s ease-in-out infinite!important;animation-delay:calc(-.15s * var(--i))!important}
 .dots423 i{width:8px!important;height:8px!important;animation-name:dots423!important}
 .flip423{animation:flip423 2.2s cubic-bezier(.68,.03,.24,.99) infinite!important}
@@ -934,7 +943,8 @@ let h=warn()
 if(tab===0){
 // HIDDEN: h+='<div class="wallets">'+accounts.map(a=>btn('acct'+a.id,esc(a.name)+'<b>'+money(a.balance)+'</b>','wallet '+(acct===a.id?'chosen':''))).join('')+'</div><div class="stats">'+[[1,profiles.filter(p=>p.active).length,L('Active Profiles','Активные профили')],[5,lots.length,L('Total Listings','Всего лотов')],[2,pendingCount(matches),titles()[2]]].map(([n,x,t])=>btn(n===2?'openInbox90':'tab'+n,'<small>'+t+'</small><b>'+x+'</b>')).join('')+'</div>'
 // HIDDEN: h+='<div class="wallets">'+accounts.map(a=>btn('acct'+a.id,owner93({a:a.id})+'<b>'+money(a.balance)+'</b>','wallet '+(acct===a.id?'chosen':''))).join('')+'</div><div class="stats">'+[[1,profiles.filter(p=>p.active).length,L('Active Profiles','Активные профили')],[5,lots.length,L('Total Listings','Всего лотов')],[2,pendingCount(matches),titles()[2]]].map(([n,x,t])=>btn(n===2?'openInbox90':'tab'+n,'<small>'+t+'</small><b>'+x+'</b>')).join('')+'</div>'
-h+='<h2 class="balance423">'+L('Balance','Баланс')+'</h2><div class="wallets">'+accounts.map(a=>btn('acct'+a.id,owner93({a:a.id})+'<b>'+money(a.balance)+'</b>','wallet '+(acct===a.id?'chosen':''),'aria-pressed="'+(acct===a.id)+'"')).join('')+'</div><div class="stats">'+[[1,profiles.filter(p=>p.active).length,L('Active Profiles','Активные профили')],[5,lots.length,L('Total Listings','Всего лотов')],[2,pendingCount(matches),titles()[2]]].map(([n,x,t])=>btn(n===2?'openInbox90':'tab'+n,'<small>'+t+'</small><b>'+x+'</b>')).join('')+'</div>'
+// HIDDEN: h+='<h2 class="balance423">'+L('Balance','Баланс')+'</h2><div class="wallets">'+accounts.map(a=>btn('acct'+a.id,owner93({a:a.id})+'<b>'+money(a.balance)+'</b>','wallet '+(acct===a.id?'chosen':''),'aria-pressed="'+(acct===a.id)+'"')).join('')+'</div><div class="stats">'+[[1,profiles.filter(p=>p.active).length,L('Active Profiles','Активные профили')],[5,lots.length,L('Total Listings','Всего лотов')],[2,pendingCount(matches),titles()[2]]].map(([n,x,t])=>btn(n===2?'openInbox90':'tab'+n,'<small>'+t+'</small><b>'+x+'</b>')).join('')+'</div>'
+h+='<div class="wallets">'+accounts.map(a=>btn('acct'+a.id,owner93({a:a.id})+'<small class="balance423">'+L('Balance','Баланс')+'</small><b>'+money(a.balance)+'</b>','wallet '+(acct===a.id?'chosen':''),'aria-pressed="'+(acct===a.id)+'"')).join('')+'</div><div class="stats">'+[[1,profiles.filter(p=>p.active).length,L('Active Profiles','Активные профили')],[5,lots.length,L('Total Listings','Всего лотов')],[2,pendingCount(matches),titles()[2]]].map(([n,x,t])=>btn(n===2?'openInbox90':'tab'+n,'<small>'+t+'</small><b>'+x+'</b>')).join('')+'</div>'
 h+=engine()+'<div class="jump">'+btn('openInbox90',I('inbox')+'<span>Inbox</span><b>'+pendingCount(matches)+'</b>','secondary')+btn('events387',I('recent')+'<span>'+L('Recent Events','Последние события')+'</span><b>'+data.history.filter(matches).length+'</b>','secondary')+'</div>'+inboxRows(offers)
 }else{
 if(tab===6)h+=btn('back385',L('Back','Назад'),'secondary')
@@ -2872,7 +2882,8 @@ modal(L('Settings','Настройки'),group(L('Theme','Тема'),'<div class
 // HIDDEN:  '<details class="advanced"><summary>' +L('Advanced Settings','Показать доп. настройки')+'</summary>'+btn('import',L('Open saved snapshot','Открыть снимок'),'full')+(install?btn('install',L('Install','Установить'),'full'):'')+(saved()?'<p>'+L('Disconnect removes the pairing from this phone. Your bot keeps running.','Отключение удалит привязку этого телефона. Бот продолжит работу.')+'</p>'+btn('forget',L('Disconnect phone','Отключить телефон'),'full danger'):'')+'</details>'+label('Steam Flipper | 3.95'))
 // HIDDEN:  '<details class="advanced"><summary>' +L('Advanced Settings','Показать доп. настройки')+'</summary>'+btn('import',L('Open saved snapshot','Открыть снимок'),'full')+(install?btn('install',L('Install','Установить'),'full'):'')+(saved()?'<p>'+L('Disconnect removes the pairing from this phone. Your bot keeps running.','Отключение удалит привязку этого телефона. Бот продолжит работу.')+'</p>'+btn('forget',L('Disconnect phone','Отключить телефон'),'full danger'):'')+'</details>'+label('Steam Flipper · PWA 4.10'))
 // HIDDEN:  '<details class="advanced"><summary>' +L('Advanced Settings','Показать доп. настройки')+'</summary>'+btn('import',L('Open saved snapshot','Открыть снимок'),'full')+(install?btn('install',L('Install','Установить'),'full'):'')+(saved()?'<p>'+L('Disconnect removes the pairing from this phone. Your bot keeps running.','Отключение удалит привязку этого телефона. Бот продолжит работу.')+'</p>'+btn('forget',L('Disconnect phone','Отключить телефон'),'full danger'):'')+'</details>'+label('Steam Flipper · PWA 4.15'))
- '<details class="advanced"><summary>' +L('Advanced Settings','Показать доп. настройки')+'</summary>'+btn('import',L('Open saved snapshot','Открыть снимок'),'full')+(install?btn('install',L('Install','Установить'),'full'):'')+(saved()?'<p>'+L('Disconnect removes the pairing from this phone. Your bot keeps running.','Отключение удалит привязку этого телефона. Бот продолжит работу.')+'</p>'+btn('forget',L('Disconnect phone','Отключить телефон'),'full danger'):'')+'</details>'+label('Steam Flipper PWA 4.23'))
+// HIDDEN:  '<details class="advanced"><summary>' +L('Advanced Settings','Показать доп. настройки')+'</summary>'+btn('import',L('Open saved snapshot','Открыть снимок'),'full')+(install?btn('install',L('Install','Установить'),'full'):'')+(saved()?'<p>'+L('Disconnect removes the pairing from this phone. Your bot keeps running.','Отключение удалит привязку этого телефона. Бот продолжит работу.')+'</p>'+btn('forget',L('Disconnect phone','Отключить телефон'),'full danger'):'')+'</details>'+label('Steam Flipper PWA 4.23'))
+ '<details class="advanced"><summary>' +L('Advanced Settings','Показать доп. настройки')+'</summary>'+btn('import',L('Open saved snapshot','Открыть снимок'),'full')+(install?btn('install',L('Install','Установить'),'full'):'')+(saved()?'<p>'+L('Disconnect removes the pairing from this phone. Your bot keeps running.','Отключение удалит привязку этого телефона. Бот продолжит работу.')+'</p>'+btn('forget',L('Disconnect phone','Отключить телефон'),'full danger'):'')+'</details>'+label('Steam Flipper PWA 4.24'))
 }
 function connect(){
 modal(L('Pair with PC','Подключение ПК'),'<p>'+L('Paste the private link from MOBILE.bat within five minutes.','Вставь личную ссылку из MOBILE.bat в течение пяти минут.')+'</p><input type="password" id="link" autocomplete="off" placeholder="https://…/flipper/#connect=…">'+btn('pair',L('Connect','Подключить'),'cta full'))

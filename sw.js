@@ -4,15 +4,41 @@ self.addEventListener("install",e=>e.waitUntil(self.skipWaiting()))
 // HIDDEN: self.addEventListener('install',e=>e.waitUntil(caches.open('flipper-shell386').then(c=>c.addAll(['./','./index.html','./app.webmanifest']))))
 // HIDDEN: self.addEventListener('install',e=>e.waitUntil(caches.open('flipper-shell387').then(c=>c.addAll(['./','./index.html','./app.webmanifest']))))
 // HIDDEN: self.addEventListener('install',e=>e.waitUntil(caches.open('flipper-shell405').then(c=>c.addAll(['./','./index.html','./app.webmanifest']))))
-self.addEventListener('install',e=>e.waitUntil(caches.open('flipper-shell423').then(c=>c.addAll(['./','./index.html','./app.webmanifest','./push-editor.html'].map(path=>new Request(new URL(path,root),{cache:'reload'}))))))
+// HIDDEN: self.addEventListener('install',e=>e.waitUntil(caches.open('flipper-shell423').then(c=>c.addAll(['./','./index.html','./app.webmanifest','./push-editor.html'].map(path=>new Request(new URL(path,root),{cache:'reload'}))))))
+self.addEventListener('install',e=>e.waitUntil(caches.open('flipper-shell424').then(c=>c.addAll(['./','./index.html','./app.webmanifest','./push-editor.html'].map(path=>new Request(new URL(path,root),{cache:'reload'}))))))
 self.addEventListener('fetch',e=>{if(e.request.method==='GET'&&e.request.url.startsWith(root))e.respondWith(fetch(e.request).catch(()=>caches.match(e.request)))})
+// HIDDEN: self.addEventListener('push',e=>{
+// Keep quantities and bulk sizes separate from a gem's counter.
+function counterDescription(m){
+ const category=[m.category,m.kind,m.feed,m.type].some(k=>/^counters?$/i.test(k))
+ const title=String(m.title||''),body=String(m.body||'')
+ const titleCount=/(?:^|\s)(?:counter|сч[её]тчик)\s*[:/#=]?\s*(\d+(?:[ ,\u00a0\u202f]\d{3})*)(?![\d.,]|[ \u00a0\u202f]\d{3}|\s*₽)/i
+ const match=title.match(titleCount)
+ const hasLabel=/(?:^|\s)(?:counters?|сч[её]тчик)(?=$|[\s:/#=])/i
+ const numeric=v=>typeof v==='number'&&Number.isSafeInteger(v)&&v>=0||typeof v==='string'&&/^\d+(?:[ ,\u00a0\u202f]\d{3})*$/.test(v)
+ const value=[m.counter,m.counterValue,m.counter_value,match?.[1],...(category||hasLabel.test(title)?[m.value,...(m.bulk?[]:[m.count])]:[])].find(numeric)
+ if(value==null&&!category&&!hasLabel.test(title))return
+ const line=value==null?'Counter':'Counter: '+value
+ if(match||hasLabel.test(title)){
+  const rest=title.replace(match?.[0]||hasLabel.exec(title)[0],' ').replace(/^[\s/:-]+|[\s/:-]+$/g,'').trim()
+  m.title=rest||m.item||m.name||'Steam Flipper'
+ }
+ if(titleCount.test(body))return
+ if(hasLabel.test(body)){
+  if(value!=null)m.body=body.replace(/(?:counters?|сч[её]тчик)[ \t]*[:=]?[ \t]*/i,line+' ').trim()
+  return
+ }
+ m.body=line+(body?'\n'+body:'')
+}
 self.addEventListener('push',e=>{
  const m=e.data?.json()||{}
  if(typeof m.title==='string'){
   m.title=m.title.replace(/^\[([^\]]+)\]\s+(.+)$/,'$2 $1').replace(/\s*[|·]\s*/g,' ')
   m.body=String(m.body||'').replace(/[ \t]*[|·][ \t]*/g,' ')
  }
+// HIDDEN:  if(m.trade==='sold'||/^SOLD[ |]/.test(m.title||''))return
  if(m.trade==='sold'||/^SOLD[ |]/.test(m.title||''))return
+ counterDescription(m)
  const notice=m.notice||(m.inbox?'inbox':m.history?'history':m.id?m.account+'.'+m.id:'inbox')
  // HIDDEN: purchase acknowledgement was Cheers
  // HIDDEN: MARK AS READ
@@ -72,7 +98,8 @@ self.addEventListener('fetch',e=>{
 })
 self.addEventListener('activate',e=>e.waitUntil((async()=>{
 // HIDDEN:  for(const key of await caches.keys())if(['flipper-shell382','flipper-shell381','flipper-shell380','flipper-shell379','flipper-shell375','flipper-shell371','flipper-demo1','flipper-demo2'].includes(key))await caches.delete(key)
- for(const key of await caches.keys())if(['flipper-shell405','flipper-shell382','flipper-shell381','flipper-shell380','flipper-shell379','flipper-shell375','flipper-shell371','flipper-demo1','flipper-demo2'].includes(key))await caches.delete(key)
+// HIDDEN:  for(const key of await caches.keys())if(['flipper-shell405','flipper-shell382','flipper-shell381','flipper-shell380','flipper-shell379','flipper-shell375','flipper-shell371','flipper-demo1','flipper-demo2'].includes(key))await caches.delete(key)
+ for(const key of await caches.keys())if(['flipper-shell423','flipper-shell405','flipper-shell382','flipper-shell381','flipper-shell380','flipper-shell379','flipper-shell375','flipper-shell371','flipper-demo1','flipper-demo2'].includes(key))await caches.delete(key)
  for(const n of await self.registration.getNotifications())if(/^SOLD\b/.test(n.title)||n.data?.notice==='history')n.close()
  await self.clients.claim()
 })()))
