@@ -676,8 +676,32 @@ body #view#view .lane411:has(.meta415) button.pick{background:transparent!import
 html{--glow:#9267ef;--surface:#151321;--ink:#dbcaff}
 body{background:radial-gradient(ellipse at 8% -10%,color-mix(in srgb,var(--glow) 19%,transparent),transparent 58%),linear-gradient(145deg,var(--surface),#08090f) fixed!important;-webkit-tap-highlight-color:transparent}
 body #sheet,body .groupBox,body .box{background-color:var(--surface)!important}
-body #view .lane411:before,body #view .lane411:after{background:linear-gradient(90deg,#63c4524a,#63c4520a);color:#b4eda5}
-body #view .lane411:after{background:linear-gradient(270deg,#63c4524a,#63c4520a)}
+/* HIDDEN: body #view .lane411:before,body #view .lane411:after{background:linear-gradient(90deg,#63c4524a,#63c4520a);color:#b4eda5} */
+/* HIDDEN: body #view .lane411:after{background:linear-gradient(270deg,#63c4524a,#63c4520a)} */
+body #view .lane411{--swipe426:hsl(151 100% 46%);--strength426:0;--dot426:0px;--scale426:.6;--edge426:0%;--radius426:0%}
+body #view .lane411.left{--edge426:100%}
+body #view .lane411:before,body #view .lane411:after{
+ inset:50% auto auto 0;width:28px;height:28px;padding:0;display:grid;place-items:center;justify-content:center;
+ border-radius:50%;font:900 19px/1 system-ui;color:#062b1a;background:var(--swipe426);
+ box-shadow:0 0 0 5px #00eb791a,0 0 20px 4px #00eb7955;transform-origin:center;
+ transform:translate3d(calc(var(--dot426) - 50%),-50%,0) scale(var(--scale426));opacity:0;
+ transition:opacity .14s ease,transform .28s cubic-bezier(.18,.8,.2,1)
+}
+body #view .lane411:after{left:auto;right:0;transform:translate3d(calc(50% - var(--dot426)),-50%,0) scale(var(--scale426))}
+body #view .lane411.right:before,body #view .lane411.left:after{opacity:var(--strength426)}
+body #view .lane411.moving:is(.left,.right):before,body #view .lane411.moving:is(.left,.right):after{transition:none}
+body #view .lane411>.offerBox[data-feed]:before{
+ content:"";position:absolute;inset:0;z-index:3;pointer-events:none;border-radius:inherit;
+ background:radial-gradient(ellipse var(--radius426) 100% at var(--edge426) 50%,#00eb7957,transparent 100%);
+ box-shadow:inset 0 0 0 1.5px var(--swipe426),inset 0 0 18px #00eb791a;
+ opacity:0;transition:opacity .17s ease-out
+}
+body #view .lane411:is(.moving,.leaving)>.offerBox[data-feed]:before{opacity:var(--strength426);transition:none}
+body #view .lane411.leaving>.offerBox[data-feed]:before{animation:confirm426 .24s ease-out both}
+@keyframes confirm426{to{opacity:1;background-size:165% 100%}}
+@media(prefers-reduced-motion:reduce){
+ body #view .lane411:before,body #view .lane411:after,body #view .lane411>.offerBox[data-feed]:before{animation:none!important;transition:none!important}
+}
 body #sheet#sheet button[data-a="close"]:not(.round),body #sheet#sheet button[data-a="reviewPurchase"],body #sheet#sheet button[data-a="confirmPurchase"]{display:flex!important;width:100%!important;max-width:none!important;grid-column:1/-1;white-space:nowrap!important;align-items:center;justify-content:center;margin:8px 0!important;min-height:46px}
 body #view .owner.orb422,body #sheet .owner.orb422{display:inline-grid!important;place-items:center;min-width:26px!important;width:26px!important;height:26px;border-radius:50%!important;padding:0!important;font:bold 13px system-ui;vertical-align:middle}
 body #view button.orange90.chosen,body #view .orange90[aria-pressed=true]{background:#ffc18a!important;color:#351903!important}
@@ -724,7 +748,15 @@ html{--canvas423:color-mix(in srgb,var(--surface) 95%,white)!important;--card423
 body{background:radial-gradient(ellipse at 12% 0%,color-mix(in srgb,var(--glow) 11%,transparent),transparent 42%) var(--canvas423) fixed!important;color:var(--ink423)!important;--muted:var(--muted423)!important;--accent:var(--light423)!important;--green:var(--win423)!important;font-family:system-ui,sans-serif!important;font-variant-numeric:tabular-nums!important}
 #top,#bottom,#bottom nav{background:var(--canvas423)!important;color:var(--ink423)!important;box-shadow:none!important}
 #top{border-bottom:1px solid #ffffff14!important}
-#bottom{border-top:1px solid var(--edge423)!important}
+/* HIDDEN: #bottom{border-top:1px solid var(--edge423)!important} */
+#bottom{border:0!important}
+#bottom:empty{display:none!important}
+#bottom nav{border-top:1px solid var(--edge423)!important}
+body:has(#view>.loader .motion423){min-height:100dvh!important;display:flex!important;flex-direction:column!important;padding-bottom:env(safe-area-inset-bottom)!important}
+body:has(#view>.loader .motion423) :is(#top,#view){width:100%!important}
+#view:has(>.loader .motion423){display:grid!important;place-items:center!important;flex:1!important}
+#view>.loader:has(.motion423){margin:0 auto!important;padding:16px 0 7dvh!important}
+#view>.loader:has(.motion423) h2{margin:10px 0 0!important}
 #top .brand,#top .brand svg{background:none!important;box-shadow:none!important;filter:none!important;border:0!important}
 #top .brand em{color:var(--light423)!important}
 #top .brand svg{width:34px!important;height:34px!important}
@@ -2006,16 +2038,29 @@ function cancel411(){
  dragLot=null;cancelAnimationFrame(d.frame)
  d.lane.classList.remove('moving','ready')
  d.card.style.transform=''
- setTimeout(()=>{if(dragLot?.card!==d.card)d.lane.classList.remove('left','right')},185)
+// HIDDEN:  setTimeout(()=>{if(dragLot?.card!==d.card)d.lane.classList.remove('left','right')},185)
+ d.lane.style.removeProperty('--strength426')
+ d.lane.style.removeProperty('--dot426')
+ d.lane.style.removeProperty('--scale426')
+ setTimeout(()=>{if(dragLot?.card!==d.card&&!d.lane.classList.contains('leaving'))d.lane.classList.remove('left','right')},280)
 }
 function draw411(d){
  d.frame=0
- const x=Math.max(-d.w/2,Math.min(d.w/2,d.dx))
+// HIDDEN:  const x=Math.max(-d.w/2,Math.min(d.w/2,d.dx))
+ const distance=Math.abs(d.dx),threshold=d.w*.10
+ const progress=Math.min(1,distance/threshold)
+ const extra=Math.max(0,distance-threshold)
+ const x=Math.sign(d.dx)*(Math.min(distance,threshold)+d.w*.35*Math.tanh(extra/(d.w*.35)))
+ d.lane.style.setProperty('--strength426',String(progress))
+ d.lane.style.setProperty('--dot426',Math.min(46,Math.abs(x)/2)+'px')
+ d.lane.style.setProperty('--scale426',String(.5+progress*.5))
+ d.lane.style.setProperty('--radius426',(22+Math.min(1,Math.abs(x)/d.w*3)*70)+'%')
  d.card.style.transform='translate3d('+x+'px,0,0)'
  d.lane.classList.toggle('right',x>0)
  d.lane.classList.toggle('left',x<0)
 // HIDDEN:  d.lane.classList.toggle('ready',Math.abs(x)>=d.w/4)
- d.lane.classList.toggle('ready',Math.abs(x)>=d.w*.10)
+// HIDDEN:  d.lane.classList.toggle('ready',Math.abs(x)>=d.w*.10)
+ d.lane.classList.toggle('ready',distance+.001>=threshold)
 }
 document.addEventListener('touchstart',e=>{
  cancel411()
@@ -2032,7 +2077,8 @@ document.addEventListener('touchmove',e=>{
   if(Math.max(Math.abs(dx),Math.abs(dy))<6)return
 // HIDDEN:   if(Math.abs(dx)<=Math.abs(dy)||dx<0&&!d.read)return cancel411()
   if(Math.abs(dx)<=Math.abs(dy)||!d.read||!d.card.dataset.feed)return cancel411()
-  d.started=true;touch=null;clearHold();d.lane.classList.add('moving')
+// HIDDEN:   d.started=true;touch=null;clearHold();d.lane.classList.add('moving')
+  d.started=true;touch=null;pull.hidden=true;clearHold();d.lane.classList.add('moving')
  }
  d.dx=d.read?dx:Math.max(0,dx)
  if(!d.frame)d.frame=requestAnimationFrame(()=>draw411(d))
@@ -2732,9 +2778,12 @@ function defer415(feed,event,lane,sign){
   const card=lane.querySelector('.offerBox'),height=lane.offsetHeight+'px'
   lane.classList.add('leaving')
   const start=card.style.transform||'translate3d(0,0,0)'
-  card.animate([{transform:start},{transform:start+' translateX('+sign*14+'%)'}],{duration:230,easing:'cubic-bezier(.2,.65,.3,1)',fill:'forwards'})
-  lane.animate([{opacity:1},{opacity:0}],{duration:210,easing:'ease-out',fill:'forwards'})
-  const motion=lane.animate([{height},{height:'0px',marginBlock:'0px'}],{delay:100,duration:255,easing:'cubic-bezier(.32,0,.2,1)',fill:'forwards'})
+// HIDDEN:   card.animate([{transform:start},{transform:start+' translateX('+sign*14+'%)'}],{duration:230,easing:'cubic-bezier(.2,.65,.3,1)',fill:'forwards'})
+// HIDDEN:   lane.animate([{opacity:1},{opacity:0}],{duration:210,easing:'ease-out',fill:'forwards'})
+// HIDDEN:   const motion=lane.animate([{height},{height:'0px',marginBlock:'0px'}],{delay:100,duration:255,easing:'cubic-bezier(.32,0,.2,1)',fill:'forwards'})
+  card.animate([{transform:start,opacity:1},{transform:start+' translateX('+sign*26+'%) scale(.96)',opacity:0}],{duration:235,easing:'cubic-bezier(.22,.63,.36,1)',fill:'forwards'})
+  lane.animate([{opacity:1},{opacity:0}],{delay:115,duration:150,easing:'ease-in',fill:'forwards'})
+  const motion=lane.animate([{height},{height:'0px',marginBlock:'0px'}],{delay:135,duration:235,easing:'cubic-bezier(.32,0,.2,1)',fill:'forwards'})
   job.moving=true
   motion.onfinish=()=>{
    job.moving=false
@@ -2891,7 +2940,8 @@ modal(L('Settings','Настройки'),group(L('Theme','Тема'),'<div class
 // HIDDEN:  '<details class="advanced"><summary>' +L('Advanced Settings','Показать доп. настройки')+'</summary>'+btn('import',L('Open saved snapshot','Открыть снимок'),'full')+(install?btn('install',L('Install','Установить'),'full'):'')+(saved()?'<p>'+L('Disconnect removes the pairing from this phone. Your bot keeps running.','Отключение удалит привязку этого телефона. Бот продолжит работу.')+'</p>'+btn('forget',L('Disconnect phone','Отключить телефон'),'full danger'):'')+'</details>'+label('Steam Flipper · PWA 4.15'))
 // HIDDEN:  '<details class="advanced"><summary>' +L('Advanced Settings','Показать доп. настройки')+'</summary>'+btn('import',L('Open saved snapshot','Открыть снимок'),'full')+(install?btn('install',L('Install','Установить'),'full'):'')+(saved()?'<p>'+L('Disconnect removes the pairing from this phone. Your bot keeps running.','Отключение удалит привязку этого телефона. Бот продолжит работу.')+'</p>'+btn('forget',L('Disconnect phone','Отключить телефон'),'full danger'):'')+'</details>'+label('Steam Flipper PWA 4.23'))
 // HIDDEN:  '<details class="advanced"><summary>' +L('Advanced Settings','Показать доп. настройки')+'</summary>'+btn('import',L('Open saved snapshot','Открыть снимок'),'full')+(install?btn('install',L('Install','Установить'),'full'):'')+(saved()?'<p>'+L('Disconnect removes the pairing from this phone. Your bot keeps running.','Отключение удалит привязку этого телефона. Бот продолжит работу.')+'</p>'+btn('forget',L('Disconnect phone','Отключить телефон'),'full danger'):'')+'</details>'+label('Steam Flipper PWA 4.24'))
- '<details class="advanced"><summary>' +L('Advanced Settings','Показать доп. настройки')+'</summary>'+btn('import',L('Open saved snapshot','Открыть снимок'),'full')+(install?btn('install',L('Install','Установить'),'full'):'')+(saved()?'<p>'+L('Disconnect removes the pairing from this phone. Your bot keeps running.','Отключение удалит привязку этого телефона. Бот продолжит работу.')+'</p>'+btn('forget',L('Disconnect phone','Отключить телефон'),'full danger'):'')+'</details>'+label('Steam Flipper PWA 4.25'))
+// HIDDEN:  '<details class="advanced"><summary>' +L('Advanced Settings','Показать доп. настройки')+'</summary>'+btn('import',L('Open saved snapshot','Открыть снимок'),'full')+(install?btn('install',L('Install','Установить'),'full'):'')+(saved()?'<p>'+L('Disconnect removes the pairing from this phone. Your bot keeps running.','Отключение удалит привязку этого телефона. Бот продолжит работу.')+'</p>'+btn('forget',L('Disconnect phone','Отключить телефон'),'full danger'):'')+'</details>'+label('Steam Flipper PWA 4.25'))
+ '<details class="advanced"><summary>' +L('Advanced Settings','Показать доп. настройки')+'</summary>'+btn('import',L('Open saved snapshot','Открыть снимок'),'full')+(install?btn('install',L('Install','Установить'),'full'):'')+(saved()?'<p>'+L('Disconnect removes the pairing from this phone. Your bot keeps running.','Отключение удалит привязку этого телефона. Бот продолжит работу.')+'</p>'+btn('forget',L('Disconnect phone','Отключить телефон'),'full danger'):'')+'</details>'+label('Steam Flipper PWA 4.26'))
 }
 function connect(){
 modal(L('Pair with PC','Подключение ПК'),'<p>'+L('Paste the private link from MOBILE.bat within five minutes.','Вставь личную ссылку из MOBILE.bat в течение пяти минут.')+'</p><input type="password" id="link" autocomplete="off" placeholder="https://…/flipper/#connect=…">'+btn('pair',L('Connect','Подключить'),'cta full'))
