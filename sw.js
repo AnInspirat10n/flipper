@@ -3,7 +3,8 @@ self.addEventListener("install",e=>e.waitUntil(self.skipWaiting()))
 // HIDDEN: self.addEventListener('install',e=>e.waitUntil(caches.open('flipper-shell383').then(c=>c.addAll(['./','./index.html','./app.webmanifest']))))
 // HIDDEN: self.addEventListener('install',e=>e.waitUntil(caches.open('flipper-shell386').then(c=>c.addAll(['./','./index.html','./app.webmanifest']))))
 // HIDDEN: self.addEventListener('install',e=>e.waitUntil(caches.open('flipper-shell387').then(c=>c.addAll(['./','./index.html','./app.webmanifest']))))
-self.addEventListener('install',e=>e.waitUntil(caches.open('flipper-shell405').then(c=>c.addAll(['./','./index.html','./app.webmanifest']))))
+// HIDDEN: self.addEventListener('install',e=>e.waitUntil(caches.open('flipper-shell405').then(c=>c.addAll(['./','./index.html','./app.webmanifest']))))
+self.addEventListener('install',e=>e.waitUntil(caches.open('flipper-shell423').then(c=>c.addAll(['./','./index.html','./app.webmanifest','./push-editor.html'].map(path=>new Request(new URL(path,root),{cache:'reload'}))))))
 self.addEventListener('fetch',e=>{if(e.request.method==='GET'&&e.request.url.startsWith(root))e.respondWith(fetch(e.request).catch(()=>caches.match(e.request)))})
 self.addEventListener('push',e=>{
  const m=e.data?.json()||{}
@@ -47,6 +48,8 @@ self.addEventListener('notificationclick',e=>{
  const id=e.action==='relist'||e.action==='bulk'?e.action+'.'+target:e.action==='card'||e.action==='review'||target?.startsWith('purchase.')?target:'inbox'
  const url=root+(id?'#notice='+encodeURIComponent(id):'')
  e.waitUntil((async()=>{for(const w of await clients.matchAll({type:'window',includeUncontrolled:true})){
+// HIDDEN:  if(w.url.startsWith(root)&&id){w.postMessage({notice:id,execute:e.action==='relist'||e.action==='bulk'});return w.focus()}
+ if(w.url.split(/[?#]/)[0]===root+'push-editor.html')continue
  if(w.url.startsWith(root)&&id){w.postMessage({notice:id,execute:e.action==='relist'||e.action==='bulk'});return w.focus()}
  if(w.url.startsWith(root)&&w.navigate){try{let page=await w.navigate(url);if(page)return page.focus()}catch{}}
  }
@@ -68,7 +71,8 @@ self.addEventListener('fetch',e=>{
  }))
 })
 self.addEventListener('activate',e=>e.waitUntil((async()=>{
- for(const key of await caches.keys())if(['flipper-shell382','flipper-shell381','flipper-shell380','flipper-shell379','flipper-shell375','flipper-shell371','flipper-demo1','flipper-demo2'].includes(key))await caches.delete(key)
+// HIDDEN:  for(const key of await caches.keys())if(['flipper-shell382','flipper-shell381','flipper-shell380','flipper-shell379','flipper-shell375','flipper-shell371','flipper-demo1','flipper-demo2'].includes(key))await caches.delete(key)
+ for(const key of await caches.keys())if(['flipper-shell405','flipper-shell382','flipper-shell381','flipper-shell380','flipper-shell379','flipper-shell375','flipper-shell371','flipper-demo1','flipper-demo2'].includes(key))await caches.delete(key)
  for(const n of await self.registration.getNotifications())if(/^SOLD\b/.test(n.title)||n.data?.notice==='history')n.close()
  await self.clients.claim()
 })()))

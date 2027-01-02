@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#191a26"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>Пуши / Steam Flipper</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--base:#191a26;--card:#252736;--edge:#45495d;--light:#ddd1ff;--muted:#bfc3d6;--ink:#faf9ff;--accent:#bb9bff;--green:#73e8b6}
+body{margin:0;background:var(--base);color:var(--ink);font:15px/1.5 system-ui,sans-serif}
+header,main{max-width:1180px;margin:auto;padding:20px clamp(14px,3vw,36px)}
+header,.line,.actions,.phead,.tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header,.line,.phead{justify-content:space-between}
+header{border-bottom:1px solid var(--edge)}
+.brand{display:flex;align-items:center;gap:10px;font-size:19px;letter-spacing:-.7px;font-weight:750}
+.brand span{color:var(--accent)}
+.logo{width:32px;height:32px;flex:none}
+button,input,textarea,select{font:inherit;color:inherit}
+button,summary,select{cursor:pointer}
+button{border:1px solid #53586f;background:#36394c;border-radius:11px;padding:9px 13px;font-size:14px;font-weight:620;min-height:42px}
+button:disabled{opacity:.45;cursor:default}
+button:hover:not(:disabled),button:focus-visible{border-color:var(--accent);filter:brightness(1.09)}
+:focus-visible{outline:2px solid var(--light);outline-offset:3px}
+button.primary{color:#211938;background:var(--light);border-color:transparent}
+button.remove{color:#ff979d;background:#492832;border-color:#804551}
+button.subtle{background:none;color:var(--light);border-color:var(--edge)}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(24px,4vw,36px);line-height:1.2;letter-spacing:-1px;margin:6px 0}
+h2{font-size:19px;letter-spacing:-.4px}
+h3{font-size:15px}
+p,small,.muted{color:var(--muted)}
+small{font-size:13px}
+.intro{margin:5px 0 23px;max-width:800px}
+.layout{display:grid;grid-template-columns:212px minmax(0,1.12fr) minmax(300px,.98fr);align-items:start;gap:18px}
+.scenarios{display:grid;gap:5px}
+.scenarios button{width:100%;display:flex;align-items:center;gap:10px;text-align:left;background:none;border-color:transparent;color:var(--muted);font-weight:550}
+.scenarios button:before{content:'';width:7px;height:7px;border-radius:50%;background:#72778d;flex:none}
+.scenarios button[aria-pressed=true]{background:#393350;color:#fff;border-color:#75629d}
+.scenarios button[aria-pressed=true]:before{background:var(--accent)}
+.scenarios button.changed:before{background:var(--green)}
+section.panel,aside{border:1px solid var(--edge);background:var(--card);border-radius:20px;padding:clamp(14px,1.6vw,22px);min-width:0}
+aside{position:sticky;top:15px}
+.grid{display:grid;gap:16px}
+label{display:grid;gap:6px;font-size:14px;font-weight:600;min-width:0}
+input,textarea,select{display:block;width:100%;min-width:0;font:400 16px/1.4 system-ui;padding:11px 12px;border:1px solid #595d77;border-radius:11px;background:var(--base)}
+textarea{resize:vertical;min-height:110px}
+.actionRow{display:grid;gap:9px;border-top:1px solid var(--edge);padding:12px 0}
+.actionRow:first-child{padding-top:0;border-top:0}
+.actionRow button{font-size:13px;min-height:38px;padding:7px 10px}
+.actions{gap:7px}
+.tools button{font-size:13px;min-height:36px;padding:6px 10px}
+.help{font-size:13px;line-height:1.5}
+#save{font-size:13px;color:var(--green)}
+#save.bad,#warning{color:#ffcb8d}
+.preview{display:grid;gap:9px;min-width:0;background:#37394b;padding:17px;border-radius:23px;border:1px solid #ffffff20;box-shadow:0 12px 32px #0001;overflow-wrap:anywhere;transition:background .2s}
+.preview.light{background:#f2f1f8;color:#161724}
+.preview.light .phead,.preview.light #text{color:#4b4c5a}
+.preview.light .previewBtns button{color:#563698}
+.phead{font-size:12px;justify-content:flex-start;gap:7px;color:#d9d4ec}
+.phead .logo{width:22px;height:22px}
+.phead span:last-child{margin-left:auto}
+#headline{font-weight:680;line-height:1.32;font-size:16px}
+#text{white-space:pre-wrap;color:#e5e3ef;line-height:1.4}
+.previewBtns{display:flex;flex-wrap:wrap;gap:5px 16px}
+.previewBtns button{padding:5px 0;border:none;background:none;color:#dac2ff;text-align:left;overflow-wrap:anywhere;max-width:100%;min-height:36px}
+.previewBtns:empty,#warning:empty{display:none}
+#mobile{display:none}
+#warning{font-size:13px}
+details{border-top:1px solid var(--edge);padding-top:12px}
+summary{font-weight:620;color:var(--light)}
+details .grid{margin-top:12px;gap:9px}
+[hidden]{display:none}
+@media(max-width:980px){.layout{grid-template-columns:minmax(0,1fr) minmax(290px,1fr)}.scenarios{display:none}#mobile{display:grid;grid-column:1/-1}}
+@media(max-width:700px){.layout{display:flex;flex-direction:column;align-items:stretch;gap:14px}aside{position:static;order:1}section.panel{order:2}header{padding-block:14px}.intro{margin-bottom:16px}.actions{gap:6px}header .actions button{font-size:13px;padding:7px 10px}}
+@media(prefers-reduced-motion:reduce){*{transition:none}}
+</style></head>
+<body>
+<header><div class="brand"><svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><path fill="#dec6ff" d="M9 34 22 13h20V6l14 13-14 13v-7H27l-6 9z"/><path fill="#aa80fc" d="M55 30 42 51H22v7L8 45l14-13v7h15l6-9z"/></svg><div>Steam<span>Flipper</span></div></div>
+<div class="actions"><button id="undo" disabled>Отменить</button><button id="import">Импорт</button><button id="export" class="primary">Скачать JSON</button><input id="file" type="file" accept=".json,application/json" hidden></div></header>
+<main><h1>Редактор пушей</h1>
+<p class="intro">Это макеты с примерами данных. Изменения хранятся в этом браузере. Предпросмотр не отправляет уведомлений и не выполняет торговых действий.</p>
+<div class="layout">
+<nav class="scenarios" id="list" aria-label="Сценарии"></nav>
+<label id="mobile">Сценарий<select id="choose"></select></label>
+<section class="panel grid">
+<div class="line"><h2 id="name"></h2><button class="subtle" id="reset">Сбросить</button></div>
+<small id="save" role="status"></small>
+<label>Заголовок<input id="title" autocomplete="off"></label>
+<label>Описание<textarea id="body" rows="3"></textarea></label>
+<div class="tools" id="tokens" aria-label="Вставить в текст"></div>
+<div class="line"><h2>Кнопки</h2><button id="add">+ Добавить</button></div>
+<div id="items"></div>
+<p class="help">Действие и надпись можно менять независимо. В уведомлении система может скрыть лишние кнопки. Новые действия требуют поддержки приложения.</p>
+</section>
+<aside class="grid">
+<div class="line"><h2>Предпросмотр</h2><button id="light" class="subtle">Светлый фон</button></div>
+<div id="preview" class="preview">
+<div class="phead" id="phead"><span>Steam Flipper</span><span>сейчас</span></div>
+<div><div id="headline"></div><div id="text"></div></div><div class="previewBtns" id="btns"></div></div>
+<p id="warning"></p><p class="help" id="hint"></p>
+<details><summary>Данные для примера</summary><div id="sample" class="grid"></div></details>
+<details><summary>Как устроены сценарии</summary><p class="help">В приложении есть 12 категорий событий. Реальные действия зависят от полученного сообщения. Ниже категорий в списке есть отдельные макеты для разных наборов кнопок и для отключённых уведомлений. Тексты составлены для примера. JSON сохраняет все шаблоны, включая добавленные кнопки. Изменения не влияют на работающий бот.</p></details>
+</aside></div></main><script>
+'use strict'
+const $=id=>document.getElementById(id)
+const actions={read:'Mark As Read',card:'Details',review:'Buy',relist:'Relist',bulk:'Relist × {count}',custom:'Новая кнопка'}
+const hints={read:'Закрывает системное уведомление. Отметку боту не отправляет.',card:'Открывает карточку или указанный раздел.',review:'Открывает проверку покупки.',relist:'В рабочей PWA вызывает перевыставление. Здесь это только пример.',bulk:'В рабочей PWA вызывает групповое перевыставление. Здесь это только пример.',custom:'Пользовательская кнопка. Обработчик ещё не назначен.'}
+const catalog=[
+ ['auto','Auto Buy','Auto Buy / {account}','{item}\nPurchased for {price}','read'],
+ ['manual','Item Purchased','Item Purchased / {account}','{item}\n{price}','read'],
+ ['below','Below Your Price','Below Your Price','{item}\n{price} / {account}','review','read'],
+ ['near','Near Your Price','Near Your Price','{item}\n{price} / {account}','review','read'],
+ ['limit','Fire / Under Limit','Under Limit','{item}\n{price} / {account}','review','read'],
+ ['counter','Counters','Counter / {value}','{item}\n{price} / {account}','review','read'],
+ ['dethroned','Dethroned','Dethroned / {account}','{item}\n{price}','relist','read'],
+ ['earn','Earn More','Earn More / {account}','{item}\n{price}','relist','read'],
+ ['bulk','Bulk','Bulk / {account}','{item}\nListings: {count}','bulk','read'],
+ ['confirm','Steam Confirmation','Steam Confirmation','{item}\n{account}','card','read'],
+ ['order','Buy Order','Buy Order / {account}','{item}\n{price}','card','read'],
+ ['other','Other Updates','Steam Flipper','Updates for {account}','read'],
+ ['buy','Проверка покупки','Buy / {account}','{item}\n{price}','review','read'],
+ ['offer','Один лот','Relist / {account}','{item}\n{price}','relist','read'],
+ ['details','Карточка','Item update','{item}\n{account}','card','read'],
+ ['history','История','Trade history','Updated for {account}','card','read'],
+ ['inbox','Входящие','Inbox / {account}','New messages: {count}','read'],
+ ['test','Тестовый пуш','Steam Flipper','Notifications are enabled','read'],
+ ['sold','Продажа (выкл.)','Sold / {account}','{item}\n{price}']
+]
+const defaults=Object.fromEntries(catalog.map(([id,,title,body,...types])=>[id,{title,body,buttons:types.map(action=>({action,title:actions[action]}))}]))
+const example={item:'A Dire Gaze',account:'Demo',price:'269,98 ₽',count:'12',value:'2 034'}
+const captions={item:'Предмет',account:'Аккаунт',price:'Цена',count:'Количество',value:'Счётчик'}
+const clone=v=>JSON.parse(JSON.stringify(v))
+const key='flipper.push.templates.1'
+function validate(record){
+ const o=record?.templates
+ if(record?.version!==1||!o)throw Error()
+ const result=clone(defaults)
+ for(const id of Object.keys(defaults)){
+  const s=o[id]
+  if(!s||typeof s.title!=='string'||typeof s.body!=='string'||!Array.isArray(s.buttons)||s.buttons.some(b=>!b||typeof b.title!=='string'||!Object.hasOwn(actions,b.action)))throw Error()
+  result[id]={title:s.title,body:s.body,buttons:s.buttons.map(b=>({action:b.action,title:b.title}))}
+ }
+ return result
+}
+let templates=clone(defaults),current='auto',target=$('body'),historyList=[],editing=null
+const model=()=>templates[current]
+const json=()=>JSON.stringify({version:1,templates},null,2)
+const fill=s=>s.replace(/\{(item|account|price|count|value)\}/g,(_,k)=>example[k])
+function status(text,bad=false){$('save').textContent=text;$('save').classList.toggle('bad',bad)}
+function save(){
+ try{localStorage.setItem(key,json());status('Сохранено в этом браузере')}
+ catch{status('Локальное сохранение недоступно. Скачай JSON.',true)}
+ $('undo').disabled=!historyList.length
+ for(const b of $('list').children)b.classList.toggle('changed',JSON.stringify(templates[b.dataset.id])!==JSON.stringify(defaults[b.dataset.id]))
+}
+function checkpoint(el=null){
+ if(el&&el===editing)return
+ editing=el
+ if(el)el.onblur=()=>{editing=null}
+ historyList.push({current,templates:clone(templates)})
+ if(historyList.length>50)historyList.shift()
+}
+function node(tag,text){const n=document.createElement(tag);if(text!=null)n.textContent=text;return n}
+function button(text,fn,c=''){const b=node('button',text);b.type='button';b.onclick=fn;b.className=c;return b}
+function preview(){
+ const s=model()
+ $('headline').textContent=fill(s.title)
+ $('text').textContent=fill(s.body)
+ $('btns').replaceChildren()
+ for(const b of s.buttons)$('btns').append(button(fill(b.title)||'Без названия',()=>{$('hint').textContent=hints[b.action]}))
+ const warnings=[]
+ if(current==='sold')warnings.push('Уведомления о продаже отключены в sw.js.')
+ if(s.buttons.length>2)warnings.push('Больше двух кнопок могут не поместиться на телефоне.')
+ if(!s.title.trim()||s.buttons.some(b=>!b.title.trim()))warnings.push('Есть пустой заголовок или подпись.')
+ $('warning').textContent=warnings.join(' ')
+ $('hint').textContent=s.buttons.length?'Нажми кнопку в макете, чтобы увидеть её назначение.':'Только текст уведомления.'
+}
+function remember(){save();preview()}
+function rows(){
+ const items=$('items'),list=model().buttons
+ items.replaceChildren()
+ if(!list.length)items.append(node('p','Кнопок пока нет.'))
+ list.forEach((b,i)=>{
+  const block=node('div'),line=node('div'),tools=node('div')
+  block.className='actionRow';line.className='line';tools.className='actions'
+  const shift=step=>{checkpoint();list.splice(i+step,0,list.splice(i,1)[0]);rows();remember()}
+  const up=button('↑',()=>shift(-1)),down=button('↓',()=>shift(1))
+  up.disabled=i===0;down.disabled=i===list.length-1
+  up.setAttribute('aria-label','Переместить выше');down.setAttribute('aria-label','Переместить ниже')
+  tools.append(up,down,button('Удалить',()=>{checkpoint();list.splice(i,1);rows();remember()},'remove'))
+  line.append(node('h3','Кнопка '+(i+1)),tools)
+  const name=node('label','Надпись'),input=node('input'),action=node('label','Действие'),select=node('select')
+  input.value=b.title;input.onfocus=()=>target=input
+  input.oninput=()=>{checkpoint(input);b.title=input.value;remember()}
+  for(const [id,title] of Object.entries(actions))select.add(new Option(title+' ('+id+')',id))
+  select.value=b.action
+  select.onchange=()=>{checkpoint();if(b.title===actions[b.action])input.value=b.title=actions[select.value];b.action=select.value;remember()}
+  name.append(input);action.append(select)
+  block.append(line,name,action);items.append(block)
+ })
+}
+function show(id){
+ current=id;editing=null;target=$('body')
+ $('choose').value=id
+ $('name').textContent=catalog.find(c=>c[0]===id)[1]
+ for(const b of $('list').children)b.setAttribute('aria-pressed',String(b.dataset.id===id))
+ $('title').value=model().title;$('body').value=model().body
+ rows();preview()
+}
+for(const [id,label] of catalog){
+ const b=button(label,()=>show(id));b.dataset.id=id
+ $('list').append(b);$('choose').add(new Option(label,id))
+}
+$('phead').prepend(document.querySelector('.logo').cloneNode(true))
+$('choose').onchange=e=>show(e.target.value)
+for(const field of ['title','body']){
+ const el=$(field);el.onfocus=()=>target=el
+ el.oninput=()=>{checkpoint(el);model()[field]=el.value;remember()}
+}
+for(const [id,caption] of Object.entries(captions)){
+ const label=node('label',caption),input=node('input')
+ input.value=example[id];input.oninput=()=>{example[id]=input.value;preview()}
+ label.append(input);$('sample').append(label)
+ const token='{'+id+'}'
+ $('tokens').append(button(token,()=>{
+  if(!target.isConnected)target=$('body')
+  target.focus();target.setRangeText(token,target.selectionStart,target.selectionEnd,'end');target.oninput()
+ },'subtle'))
+}
+$('add').onclick=()=>{checkpoint();model().buttons.push({action:'custom',title:actions.custom});rows();remember();const input=$('items').lastElementChild.querySelector('input');input.focus();input.select()}
+$('light').onclick=()=>{$('light').textContent=$('preview').classList.toggle('light')?'Тёмный фон':'Светлый фон'}
+$('undo').onclick=()=>{const old=historyList.pop();if(!old)return;templates=old.templates;show(old.current);save()}
+$('reset').onclick=()=>{checkpoint();templates[current]=clone(defaults[current]);show(current);save()}
+$('export').onclick=()=>{
+ const link=node('a')
+ link.href=URL.createObjectURL(new Blob([json()],{type:'application/json'}));link.download='steam-flipper-push.json'
+ document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(link.href),3000)
+}
+$('import').onclick=()=>$('file').click()
+$('file').onchange=async e=>{
+ const file=e.target.files[0];e.target.value=''
+ if(!file)return
+ try{
+  const loaded=validate(JSON.parse(await file.text()))
+  checkpoint();templates=loaded;show(current);save()
+ }catch{status('Не удалось прочитать файл шаблонов. Данные не изменены.',true)}
+}
+try{
+ const saved=localStorage.getItem(key)
+ if(saved)templates=validate(JSON.parse(saved))
+ status(saved?'Открыто из этого браузера':'Шаблоны для примера')
+}catch{status('Локальные данные недоступны. Открыты примеры.',true)}
+show(current)
+for(const b of $('list').children)b.classList.toggle('changed',JSON.stringify(templates[b.dataset.id])!==JSON.stringify(defaults[b.dataset.id]))
+</script></body></html>
